@@ -6433,35 +6433,215 @@ build
 
 mais previsível a linguagem se torna.
 
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/eohlczinn/jlscript.dev/main/public/hero-jlscript.png" alt="JLScript — identidade visual oficial" width="100%" />
+
+# JLScript 🇧🇷
+### Atualização do projeto · Novembro de 2026
+
+**Código que fala a sua língua.**
+
+Uma linguagem de programação brasileira, com arquivos `.jls`, sintaxe expressiva e um ecossistema próprio de ferramentas.
+
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-F59E0B?style=flat-square)
+![Origem](https://img.shields.io/badge/origem-Brasil-16A34A?style=flat-square)
+![Extensão](https://img.shields.io/badge/arquivos-.jls-0EA5E9?style=flat-square)
+
+[**Site oficial**](https://jlscript-dev.vercel.app) · [**Documentação**](https://github.com/JLScripter/documentacao_JLScripter) · [**GitHub**](https://github.com/eohlczinn/JLScript)
+
+</div>
+
+---
+
+## 🚀 O que é o JLScript?
+
+O **JLScript** é um projeto de linguagem de programação criado no Brasil por **Lucas Aguiel**. Seu objetivo é facilitar a leitura, o aprendizado e a construção de programas, aproximando conceitos da programação de uma escrita mais intuitiva.
+
+O **JLScripter** é o conjunto de experiências e ferramentas em torno da linguagem: execução de arquivos `.jls`, CLI, terminal, bibliotecas, editor, exemplos e documentação.
+
+> **Estado do projeto:** o JLScript continua em desenvolvimento. Este README separa **recursos descritos na documentação pública** de **funcionalidades aprovadas para desenvolvimento**. Nem todos os exemplos foram verificados em todas as builds.
+
+## ✨ O que o projeto já apresenta
+
+### Linguagem e sintaxe
+
+- **Arquivos `.jls`** para programas JLScript.
+- **Variáveis e constantes** com propostas de palavras-chave como `va`, `let` e `ins`.
+- **Tipos básicos**: números, strings, booleanos e valor nulo.
+- **Operadores aritméticos, comparações e lógica**.
+- **Condições e repetições**: estruturas como `if`/`else`, `while` e `for`, com alternativas em português documentadas.
+- **Funções com parâmetros e retorno**, incluindo a palavra-chave `func`.
+- **Arrays, objetos e strings**, com métodos de manipulação descritos nos materiais do projeto.
+- **Sistema de bibliotecas e importação**, com módulos identificados por `#`.
+
+A documentação pública descreve sintaxe em **português e inglês**. Algumas regras e aliases ainda estão sendo refinados; consulte a versão instalada antes de misturar palavras-chave na mesma estrutura.
+
+### Exemplo de primeiro programa
+
+```jls
+va nome = "Mundo";
+va idade = 19;
+
+if (idade >= 18) {
+    mostrar("Olá, " + nome + "!");
+    mostrar("Acesso permitido.");
+} else {
+    mostrar("Acesso negado.");
+}
+```
+
+### Manipulação de dados
+
+As coleções fazem parte do foco atual de desenvolvimento: adicionar, remover, pesquisar, ordenar, filtrar e transformar dados de forma simples.
+
+Exemplo ilustrativo de sintaxe documentada:
+
+```jls
+va notas = [7, 9, 8];
+notas.adicionar(10);
+mostrar(notas);
+```
+
+**Em revisão:** ampliar `adicionar()` para múltiplos valores, padronizar os retornos dos métodos e corrigir inconsistências entre operações de arrays e objetos. A disponibilidade exata depende da build utilizada.
+
+## 🧰 Ecossistema JLScripter
+
+| Componente | Finalidade | Situação |
+|---|---|---|
+| **JLScript Core** | Análise e execução de programas `.jls` | Base do projeto; em evolução |
+| **CLI `jls`** | Executar programas e acessar comandos do ambiente | Comandos básicos documentados; cobertura depende da versão |
+| **JLShall / JLShell** | Experiência de terminal e execução interativa | Em aprimoramento |
+| **Extensão VS Code** | Destaque de sintaxe, suporte ao editor e ferramentas de desenvolvimento | Em aprimoramento |
+| **Bibliotecas** | JSON, arquivos, UI, estilos, APIs e outras funcionalidades | Recursos em diferentes estágios de maturidade |
+| **Formatter** | Organização e formatação de código | Projeto com página no Marketplace |
+| **JLS AI / Registrar** | Assistência, publicação e distribuição de recursos | Iniciativas em evolução ou planejamento |
+
+### Executando um arquivo
+
+Após instalar uma versão que ofereça o comando `jls`, crie `ola.jls` e utilize:
+
+```bash
+jls run ola.jls
+```
+
+Para consultar a CLI instalada:
+
+```bash
+jls --help
+```
+
+> Os comandos acima estão descritos no README público, mas os executáveis e recursos disponíveis podem variar por versão e distribuição.
+
+## 🔥 Próxima evolução: quatro grupos de sintaxe definidos
+
+A comunidade de desenvolvimento do projeto está consolidando quatro grupos de recursos novos. **A sintaxe abaixo está aprovada como direção de design, mas não deve ser confundida com suporte já lançado ou validado.**
+
+### 1. `->` — Quick Function
+
+Terceira forma de escrever funções, com **retorno automático** da expressão:
+
+```jls
+va dobrar = (numero) -> numero * 2;
+mostrar(dobrar(10)); // 20
+```
+
+O objetivo é facilitar callbacks de arrays e objetos, evitando funções longas para transformações simples.
+
+### 2. `>>` e `<<` — Flow Operators
+
+`>>` será o **operador de pipeline**: envia o valor da esquerda para uma função e passa seu retorno à próxima etapa.
+
+```jls
+va resultado = 10
+    >> somar(5)
+    >> multiplicar(2);
+
+mostrar(resultado); // 30
+```
+
+`<<` será o **operador de extração**: desestrutura propriedades de objetos ou posições de arrays.
+
+```jls
+va usuario = { nome: "Lucas", idade: 19 };
+va { nome, idade } << usuario;
+
+mostrar(nome); // Lucas
+```
+
+A meta é integrar funções nativas, funções próprias, matemática, arrays, objetos e strings ao pipeline, sem criar um operador exclusivo para cada biblioteca.
+
+### 3. `?` — Question Hover
+
+O símbolo `?` será **opcional** no fim de cada condição e **não mudará seu resultado lógico**. Sua função será apoiar a leitura do código no VS Code.
+
+```jls
+va idade = 17;
+
+if (idade >= 18?) {
+    mostrar("Maior");
+} else {
+    mostrar("Menor");
+}
+```
+
+Ao passar o mouse sobre `?`, a extensão deverá mostrar a pergunta:
+
+> **idade é maior ou igual a 18?**
+
+Esse hover deverá ser construído pela análise sintática, sem executar o programa ou depender de IA.
+
+### 4. `>>>` e `<<<` — Bit Operators
+
+Operadores planejados para deslocamento de bits, separados dos operadores de fluxo:
+
+```jls
+mostrar(16 >>> 2); // 4
+mostrar(8 <<< 2);  // 32
+```
+
+A primeira especificação propõe inteiros **sem sinal de 32 bits**, deslocamentos de **0 a 31 posições** e erros explícitos para entradas inválidas.
+
+### Visão geral
+
+| Recurso | Para que serve | Status |
+|---|---|---|
+| `->` | Função curta com retorno automático | **Definido para implementação** |
+| `>>` | Encadear funções e transformações | **Definido para implementação** |
+| `<<` | Extrair dados de arrays e objetos | **Definido para implementação** |
+| `?` | Mostrar perguntas lógicas no hover | **Definido para implementação** |
+| `>>>` / `<<<` | Deslocamento binário | **Definido para implementação** |
+
+## 🛠️ Melhorias em andamento
+
+As frentes priorizadas para o próximo ciclo incluem:
+
+1. **UI e Style:** melhorar a consistência de elementos, propriedades visuais e vinculação de estilos.
+2. **Arrays e objetos:** ampliar comandos e corrigir comportamentos inconsistentes, especialmente adição de múltiplos elementos.
+3. **Funções e pipelines:** implementar e testar `->`, `>>` e `<<` com contratos claros de tipos e retornos.
+4. **Experiência no VS Code:** incluir o Question Hover e aperfeiçoar diagnóstico e sugestões.
+5. **Estabilidade:** fortalecer testes de sintaxe, execução, bibliotecas e regressão.
+6. **Documentação:** alinhar exemplos e referências ao comportamento real das versões distribuídas.
+
+> Bibliotecas como `#ui`, `#style`, `#fs`, `#json`, `#api` e outras fazem parte das iniciativas do ecossistema, mas sua implementação, sintaxe e disponibilidade devem ser verificadas individualmente. A migração de funções matemáticas para o núcleo ainda requer trabalho e validação.
+
+## 📍 Como acompanhar e contribuir
+
+- 🌐 [Site do JLScript](https://jlscript-dev.vercel.app)
+- 📘 [Documentação do JLScripter](https://github.com/JLScripter/documentacao_JLScripter)
+- 💻 [Repositório no GitHub](https://github.com/eohlczinn/JLScript)
+- 🐛 [Issues e sugestões](https://github.com/eohlczinn/JLScript/issues)
+- 🧩 [JLScript Formatter no Marketplace](https://marketplace.visualstudio.com/items?itemName=EohLczin.jlscript-formatter)
+
+Se encontrar um exemplo que não funciona na versão instalada, informe o comando, a versão do executável, o sistema operacional e a mensagem de erro. Isso ajuda a transformar propostas em recursos confiáveis.
+
 ---
 
 <div align="center">
 
-# JLScript não termina no `.jls`.
+**JLScript · Criado no Brasil · Em desenvolvimento**
 
-O código precisa de um ambiente para:
-
-**executar · testar · corrigir · organizar · instalar · compilar · publicar**
-
-E é esse o papel do ecossistema ao redor da linguagem.
-
----
-
-### JLScript 4.2.0
-
-## Fim da Parte 3 — JLShell, CLI, JLS AI e Registry
-
----
-
-**Parte 1**  
-Projeto, história e identidade.
-
-**Parte 2**  
-Sintaxe, lógica e programação.
-
-**Parte 3**  
-Terminal, ferramentas e ecossistema.
+*Uma linguagem evolui quando suas ideias viram funcionalidades úteis, documentadas e testadas.*
 
 </div>
-
 
