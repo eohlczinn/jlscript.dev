@@ -247,7 +247,2094 @@ O projeto explora:
 </details>
 
 ---
+<div align="center">
 
+<img src="./public/jlscript-brand-navbar.png" width="280">
+
+# JLScript — Beyond the Code
+
+### Parte II — História, propósito, projetos e futuro
+
+**Mais do que escrever código.
+Construir novas possibilidades através dele.**
+
+<br>
+
+![Brazil](https://img.shields.io/badge/Desenvolvido_no-Brasil-009739?style=for-the-badge)
+![Language](https://img.shields.io/badge/Programming_Language-JLScript-8B5CF6?style=for-the-badge)
+![AI](https://img.shields.io/badge/Artificial_Intelligence-Ecosystem-0891B2?style=for-the-badge)
+
+<br>
+
+<img src="./src/assets/hero.png" width="100%" alt="Arte de apresentação JLScript">
+
+<br>
+
+[Conhecer a linguagem](./README.md) •
+[História](#-o-início-de-tudo) •
+[Propósito](#-o-propósito-do-jlscript) •
+[Inteligência Artificial](#-jlscript-e-inteligência-artificial) •
+[Projetos](#-projetos-do-ecossistema) •
+[Futuro](#-construindo-o-futuro)
+
+<br>
+
+<a href="https://jlscript-oficial.lucasaguiel5.workers.dev/">
+<img src="https://img.shields.io/badge/EXPLORAR_JLSCRIPT-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white">
+</a>
+
+<a href="https://raw.githubusercontent.com/eohlczinn/jlscript.dev/main/public/downloads/JLScript-Setup-1.0.0.exe">
+<img src="https://img.shields.io/badge/BAIXAR_LINGUAGEM-0078D4?style=for-the-badge&logo=windows&logoColor=white">
+</a>
+
+</div>
+
+---
+
+## 🌌 Uma ideia que se tornou um ecossistema
+
+Toda linguagem de programação começa com uma ideia.
+
+Algumas nascem para resolver problemas industriais.
+Outras surgem dentro de universidades, empresas
+ou centros de pesquisa.
+
+O JLScript nasceu de algo diferente: curiosidade.
+
+A curiosidade de um estudante brasileiro que
+queria compreender não apenas como escrever
+um programa, mas como construir a tecnologia
+responsável por interpretar aquele programa.
+
+O que começou como uma experiência de aprendizado
+foi ganhando identidade, estrutura e novos objetivos.
+
+Variáveis deram origem a funções.
+Funções exigiram sistemas de escopo.
+Os sistemas de escopo exigiram um interpretador
+mais organizado.
+
+O interpretador abriu espaço para bibliotecas.
+
+As bibliotecas permitiram desenvolver aplicações.
+
+E as aplicações criaram a necessidade de ferramentas,
+compilação, interfaces e inteligência artificial.
+
+Hoje, o JLScript representa a evolução dessa ideia.
+
+<div align="center">
+
+<img src="./public/hero-jlscript.png" width="100%">
+
+*Identidade visual do ecossistema JLScript.*
+
+</div>
+
+---
+
+## 📖 O início de tudo
+
+O JLScript foi criado por **Lucas Aguiel**,
+no Brasil, durante seus estudos de programação.
+
+Antes da criação da linguagem, o interesse estava
+voltado para o desenvolvimento de software e para
+a compreensão de tecnologias existentes.
+
+Mas havia uma questão que ia além de aprender
+a utilizar uma linguagem:
+
+> O que acontece entre o momento em que um
+> desenvolvedor escreve código e o momento
+> em que o computador executa aquele código?
+
+Quando escrevemos:
+
+```jls
+va numero = 10
+
+mostrar(numero)
+```
+
+O computador não compreende naturalmente
+o significado da palavra `va`.
+
+Também não sabe, por conta própria, o que
+`mostrar()` representa.
+
+É necessário existir uma implementação capaz
+de reconhecer essas palavras, compreender
+a estrutura e executar o comportamento esperado.
+
+Essa descoberta foi uma das bases para o
+desenvolvimento do JLScript.
+
+### Do código ao comportamento
+
+```mermaid
+flowchart LR
+    A["Curiosidade"] --> B["Estudo de programação"]
+    B --> C["Experimentos de sintaxe"]
+    C --> D["Interpretador"]
+    D --> E["Linguagem própria"]
+    E --> F["Ecossistema JLScript"]
+```
+
+O processo não consistiu apenas em escolher
+palavras diferentes para comandos existentes.
+
+Foi necessário desenvolver mecanismos que
+permitissem trabalhar com:
+
+- Reconhecimento de tokens.
+- Expressões matemáticas e lógicas.
+- Declaração de variáveis.
+- Tipos de valores.
+- Funções e parâmetros.
+- Escopos.
+- Controle de fluxo.
+- Tratamento de erros.
+- Importação de módulos.
+- Comunicação entre componentes.
+- Execução de programas.
+
+Cada novo recurso introduziu novas decisões
+de arquitetura.
+
+A linguagem passou a exigir organização,
+contratos, testes e ferramentas capazes de
+acompanhar sua evolução.
+
+---
+
+## 💜 O significado por trás do nome
+
+<div align="center">
+
+<img src="./vscode-extension/images/brand-wordmark.png" width="460">
+
+</div>
+
+O nome JLScript possui uma origem pessoal.
+
+<table>
+<tr>
+<td width="33%" align="center">
+
+# J
+
+**Joicy Costa**
+
+</td>
+<td width="33%" align="center">
+
+# L
+
+**Lucas Aguiel**
+
+</td>
+<td width="33%" align="center">
+
+# Script
+
+**Programação**
+
+</td>
+</tr>
+</table>
+
+Esses elementos formaram uma identidade
+que passou a acompanhar todo o projeto.
+
+A marca JL evoluiu juntamente com a linguagem,
+tornando-se parte do terminal, das extensões,
+do portal, das ferramentas e dos projetos.
+
+A identidade visual utiliza principalmente
+preto, branco, ciano, azul, roxo e rosa.
+
+<table>
+<tr>
+<td align="center" width="50%">
+
+<img src="./vscode-extension/images/jls-dark.svg" width="180">
+
+**Identidade visual**
+
+</td>
+<td align="center" width="50%">
+
+<img src="./vscode-extension/images/jls-extension-logo.png" width="180">
+
+**Ícone da extensão**
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🎯 O propósito do JLScript
+
+O JLScript não foi criado com a promessa
+de substituir todas as linguagens existentes.
+
+Python, JavaScript, C++, Rust e outras tecnologias
+possuem objetivos, comunidades, ferramentas
+e décadas de desenvolvimento.
+
+A proposta do JLScript é construir uma alternativa
+com identidade própria, explorando maneiras
+de tornar diferentes áreas do desenvolvimento
+mais acessíveis e integradas.
+
+### Uma linguagem próxima de quem está aprendendo
+
+Um dos objetivos é permitir que pessoas que falam
+português tenham uma experiência mais natural
+ao iniciar na programação.
+
+Considere o seguinte exemplo:
+
+```jls
+func calcularTotal(preco, quantidade) {
+    retorne preco * quantidade
+}
+
+va total = calcularTotal(50, 3)
+
+mostrar(total)
+```
+
+Mesmo alguém que ainda não possui muita experiência
+pode identificar parte da intenção desse código.
+
+Existe uma função chamada `calcularTotal`.
+
+Ela recebe um preço e uma quantidade.
+
+Depois retorna a multiplicação dos dois valores.
+
+Por fim, o programa apresenta o resultado.
+
+Essa proximidade não elimina a necessidade
+de estudar algoritmos, estruturas de dados
+ou arquitetura de software.
+
+Ela busca reduzir uma das barreiras iniciais
+entre o estudante e esses conceitos.
+
+### Português e inglês no mesmo ecossistema
+
+O projeto também reconhece a importância
+do inglês na programação.
+
+Por isso, diversas estruturas e métodos possuem
+construções ou aliases em português e inglês.
+
+A intenção é possibilitar uma transição natural
+entre as duas formas de escrita.
+
+O desenvolvedor pode aprender o conceito primeiro
+e, posteriormente, compreender suas representações
+em outros ambientes de programação.
+
+<details>
+<summary><b>Por que isso pode ser importante para a educação?</b></summary>
+
+<br>
+
+Quando uma pessoa está começando a programar,
+ela precisa compreender diversos assuntos
+simultaneamente:
+
+- O significado de uma variável.
+- Como uma condição funciona.
+- Como resolver um problema.
+- Como organizar uma sequência de instruções.
+- Como interpretar mensagens de erro.
+- Como utilizar ferramentas de desenvolvimento.
+
+Uma linguagem com construções familiares
+pode ajudar a concentrar parte desse esforço
+na lógica do programa.
+
+O objetivo educacional do JLScript é permitir
+que o estudante comece com pequenos programas
+e avance progressivamente para projetos maiores.
+
+Calculadoras podem evoluir para sistemas
+financeiros.
+
+Listas podem evoluir para sistemas de estoque.
+
+Arquivos podem evoluir para mecanismos
+de persistência.
+
+Funções podem evoluir para serviços HTTP.
+
+Interfaces podem evoluir para aplicações
+com inteligência artificial.
+
+</details>
+
+---
+
+## 🏗️ Por que construir um núcleo próprio?
+
+A criação de uma linguagem exige decisões
+que vão além da aparência do código.
+
+O JLScript possui seu núcleo principal
+desenvolvido em C++.
+
+A utilização de C++ permite trabalhar
+diretamente com estruturas de execução,
+gerenciamento de recursos, serviços nativos
+e componentes de análise da linguagem.
+
+```mermaid
+flowchart TD
+    A["Código escrito pelo usuário"] --> B["Lexer"]
+    B --> C["Parser"]
+    C --> D["AST"]
+
+    D --> E["Interpreter"]
+    D --> F["Compiler"]
+    D --> G["Developer Engine"]
+
+    E --> H["Runtime"]
+    F --> I["Native Build"]
+    F --> J["Bytecode"]
+    F --> K["Web Engine"]
+
+    G --> L["Diagnósticos"]
+    G --> M["IntelliSense"]
+    G --> N["Contratos"]
+
+    H --> O["Bibliotecas"]
+    K --> P["WASM"]
+```
+
+### O que o Lexer faz?
+
+O Lexer transforma o texto escrito pelo
+programador em unidades reconhecíveis,
+chamadas tokens.
+
+Por exemplo:
+
+```jls
+va total = 10 + 20
+```
+
+De forma simplificada, a análise pode
+identificar elementos como:
+
+```text
+Declaração
+Identificador
+Atribuição
+Número
+Operador
+Número
+```
+
+### O que o Parser faz?
+
+O Parser utiliza essas unidades para compreender
+como o código está organizado.
+
+Ele verifica se os elementos formam uma estrutura
+que corresponde à gramática da linguagem.
+
+### O que é uma AST?
+
+AST significa Abstract Syntax Tree.
+
+É uma representação estruturada do programa,
+utilizada pelos componentes responsáveis por
+analisar ou executar seu comportamento.
+
+### O que o Runtime faz?
+
+O Runtime é responsável pelos serviços necessários
+durante a execução.
+
+Isso envolve valores, funções, contextos,
+operações, bibliotecas e outros comportamentos
+definidos pela linguagem.
+
+<details>
+<summary><b>Conheça as referências de engenharia</b></summary>
+
+<br>
+
+- [Contratos do Runtime](./docs/RUNTIME_CONTRACTS.md)
+- [Organização do código](./docs/SOURCE_LAYOUT.md)
+- [Semântica da linguagem](./docs/language/core-semantics.md)
+- [Language Service](./docs/LANGUAGE_SERVICE.md)
+- [Registro de módulos](./docs/MODULE_REGISTRY.md)
+- [Compatibilidade](./docs/PHASE_1_COMPATIBILITY.md)
+
+</details>
+
+---
+
+## 🌐 Onde o JLScript poderá ser utilizado?
+
+O desenvolvimento do JLScript não está concentrado
+em apenas um tipo de aplicação.
+
+O objetivo de longo prazo é permitir que diferentes
+áreas possam utilizar a linguagem, respeitando
+as capacidades e limitações de cada backend.
+
+<table>
+<tr>
+<td width="50%">
+
+### 💻 Desenvolvimento de software
+
+Aplicações, ferramentas, processamento de dados,
+programas de terminal e soluções locais.
+
+</td>
+<td width="50%">
+
+### 🌐 Desenvolvimento web
+
+Interfaces declarativas, componentes,
+eventos e distribuição através do Web Engine.
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🤖 Inteligência artificial
+
+Assistentes, integração de modelos,
+automação e experimentos de treinamento.
+
+</td>
+<td>
+
+### 🏢 Sistemas empresariais
+
+Controle de estoque, relatórios, catálogos,
+serviços HTTP e aplicações administrativas.
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🎓 Educação
+
+Ensino de programação, algoritmos,
+matemática e fundamentos de computação.
+
+</td>
+<td>
+
+### ⚙️ Automação
+
+Manipulação de arquivos, integração
+de ferramentas e execução de tarefas.
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 📊 Ciência e matemática
+
+Expressões matemáticas, álgebra,
+estatística e processamento numérico.
+
+</td>
+<td>
+
+### 📱 Dispositivos e interfaces
+
+Prototipagem de interfaces, integração
+com dispositivos e futuros destinos nativos.
+
+</td>
+</tr>
+</table>
+
+Algumas dessas áreas já possuem exemplos
+e implementações documentadas.
+
+Outras representam objetivos de evolução.
+
+A possibilidade de criar um exemplo não significa
+que todos os recursos necessários para uma
+aplicação industrial estejam concluídos.
+
+---
+
+## 🤖 JLScript e inteligência artificial
+
+<div align="center">
+
+<img src="./public/jlai-support.png" width="95%">
+
+# Uma nova direção para o ecossistema
+
+**Linguagem · Modelos · Dados · Ferramentas**
+
+<br>
+
+<a href="https://jlscript-oficial.lucasaguiel5.workers.dev/#/jlai">
+<img src="https://img.shields.io/badge/CONHECER_JLS_AI-9333EA?style=for-the-badge">
+</a>
+
+</div>
+
+A inteligência artificial representa uma das
+direções mais importantes da evolução do JLScript.
+
+Mas o propósito não é simplesmente adicionar
+uma janela de chat à linguagem.
+
+A proposta é estudar como uma linguagem de
+programação pode oferecer recursos que facilitem
+a construção de aplicações baseadas em inteligência
+artificial.
+
+Uma aplicação moderna de IA envolve muito
+mais do que enviar uma pergunta a um modelo.
+
+Ela pode precisar de:
+
+- Processamento de dados.
+- Comunicação HTTP.
+- Gerenciamento de sessões.
+- Histórico de conversas.
+- Armazenamento de informações.
+- Interface gráfica.
+- Streaming de respostas.
+- Controle de cancelamento.
+- Gerenciamento de modelos.
+- Validação de entradas.
+- Diagnósticos.
+- Autorização de ferramentas.
+- Monitoramento de recursos.
+
+Esses elementos já fazem parte de diferentes
+áreas exploradas pelo ecossistema JLScript.
+
+### A visão para inteligência artificial
+
+```mermaid
+flowchart TD
+    A["Aplicação JLScript"] --> B["Interface"]
+    A --> C["Biblioteca de IA"]
+    A --> D["Dados"]
+    A --> E["Ferramentas"]
+
+    C --> F["Modelos locais"]
+    C --> G["Provedores HTTP"]
+
+    F --> H["GGUF"]
+    F --> I["Ollama"]
+
+    G --> J["APIs compatíveis"]
+
+    D --> K["JSON e arquivos"]
+    D --> L["Persistência"]
+
+    E --> M["CLI e serviços autorizados"]
+    E --> N["Validação e diagnóstico"]
+```
+
+O diagrama representa a visão arquitetural
+do ecossistema, incluindo recursos atuais
+e objetivos de integração.
+
+---
+
+## 🧠 Por que utilizar JLScript em projetos de IA?
+
+### 1. Integração entre diferentes recursos
+
+Uma aplicação de IA normalmente utiliza
+várias tecnologias.
+
+É necessário escolher ferramentas para
+a interface, a comunicação com modelos,
+a persistência, o processamento de dados
+e a execução de operações.
+
+O JLScript explora a possibilidade de
+concentrar parte dessa lógica em uma
+linguagem comum.
+
+```text
+Aplicação JLScript
+│
+├── #ui
+│   Interface e componentes
+│
+├── #style
+│   Apresentação e organização visual
+│
+├── #ia
+│   Sessões e modelos
+│
+├── #json
+│   Informações estruturadas
+│
+├── #fs
+│   Arquivos e persistência
+│
+├── #api
+│   Comunicação HTTP
+│
+└── #cli
+    Ferramentas de terminal
+```
+
+O objetivo é reduzir a necessidade de construir
+manualmente uma integração diferente para
+cada parte do programa.
+
+A disponibilidade efetiva depende dos contratos
+da biblioteca e do destino utilizado.
+
+### 2. Inteligência artificial local
+
+Nem toda aplicação precisa enviar informações
+para um servidor externo.
+
+Modelos locais permitem explorar experiências
+nas quais a inferência acontece no computador
+do usuário.
+
+O JLScript possui fluxos documentados para
+integração com modelos GGUF e Ollama.
+
+Isso poderá ser especialmente útil para:
+
+- Assistentes de programação.
+- Ferramentas educacionais.
+- Análise local de informações.
+- Aplicações que priorizam privacidade.
+- Experimentos com modelos pequenos.
+- Sistemas personalizados.
+
+Entretanto, execução local não significa
+automaticamente segurança ou alto desempenho.
+
+A quantidade de memória, o processamento,
+o tamanho do modelo e a configuração do provedor
+continuam influenciando a experiência.
+
+### 3. Liberdade para escolher provedores
+
+O objetivo é evitar que toda aplicação dependa
+exclusivamente de um único serviço de IA.
+
+<table>
+<tr>
+<th>Provedor</th>
+<th>Possibilidade</th>
+</tr>
+<tr>
+<td>GGUF</td>
+<td>Integração com modelos locais compatíveis.</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Gerenciamento e inferência de modelos através de um serviço local.</td>
+</tr>
+<tr>
+<td>API compatível</td>
+<td>Comunicação com provedores HTTP configurados pelo usuário.</td>
+</tr>
+</table>
+
+Cada provedor possui características,
+dependências e limitações diferentes.
+
+A aplicação precisa respeitar essas diferenças
+e proteger informações como chaves e credenciais.
+
+### 4. Inteligência artificial com ferramentas
+
+O futuro das aplicações de IA não está limitado
+à geração de respostas em texto.
+
+Um assistente pode precisar consultar documentos,
+organizar informações, executar diagnósticos
+ou interagir com ferramentas de desenvolvimento.
+
+O JLScript possui componentes que poderão servir
+de base para esse tipo de integração.
+
+Um possível fluxo seria:
+
+```mermaid
+flowchart TD
+    A["Solicitação do usuário"] --> B["Modelo de IA"]
+    B --> C["Identificação da tarefa"]
+    C --> D{"Operação permitida?"}
+    D -->|Sim| E["Ferramenta JLScript"]
+    D -->|Não| F["Solicitar autorização ou recusar"]
+    E --> G["Validação do resultado"]
+    G --> H["Resposta ao usuário"]
+```
+
+Esse fluxo é uma proposta para futuras
+aplicações e agentes.
+
+Ele não representa a existência de um
+framework completo de agentes autônomos
+na versão atual.
+
+Operações que alterem arquivos, enviem
+informações ou executem processos devem
+respeitar permissões e autorização.
+
+---
+
+## 🧩 JLS AI — Assistência ao desenvolvedor
+
+<table>
+<tr>
+<td width="32%" align="center">
+
+<img src="./vscode-extension-tools/images/jlai-bot.png" width="130">
+
+<br>
+
+**JLS AI**
+
+</td>
+<td>
+
+Uma das propostas do ecossistema é criar
+uma assistência especializada nas ferramentas,
+bibliotecas e estruturas do próprio JLScript.
+
+Diferentemente de uma ferramenta que conhece
+apenas exemplos genéricos, a assistência poderá
+utilizar contratos, metadados, documentação
+e diagnósticos específicos da linguagem.
+
+[Conhecer a extensão Tools](./vscode-extension-tools/)
+
+</td>
+</tr>
+</table>
+
+### Como isso poderá ajudar quem programa?
+
+Imagine que um desenvolvedor escreva um programa
+e receba um diagnóstico indicando uma operação
+não suportada pelo backend selecionado.
+
+A assistência poderia combinar:
+
+- O código analisado.
+- O diagnóstico oficial.
+- Os contratos da biblioteca.
+- A versão do runtime.
+- O backend selecionado.
+- Os exemplos documentados.
+
+Com essas informações, seria possível oferecer
+uma explicação contextual e indicar alternativas.
+
+```mermaid
+flowchart LR
+    A["Código JLScript"] --> B["Developer Engine"]
+    B --> C["Diagnóstico"]
+    C --> D["JLS AI"]
+    E["Documentação"] --> D
+    F["Metadados"] --> D
+    D --> G["Explicação e orientação"]
+```
+
+A inteligência artificial não deve substituir
+a validação do compilador.
+
+Uma sugestão gerada por um modelo precisa
+ser conferida pelos mecanismos reais da linguagem.
+
+Essa separação é importante para evitar
+que respostas aparentemente corretas sejam
+tratadas como código comprovadamente funcional.
+
+<div align="center">
+
+<img src="./vscode-extension-tools/images/brand-banner.png" width="100%">
+
+[Documentação JLS AI](./docs/JLS_AI_PROVIDERS.md) ·
+[Copilot](./docs/JLS_AI_COPILOT.md) ·
+[Ferramentas](./vscode-extension-tools/)
+
+</div>
+
+---
+
+## 💬 Complements AI
+
+<div align="center">
+
+![Project](https://img.shields.io/badge/PROJETO-Complements_AI-8B5CF6?style=for-the-badge)
+![Language](https://img.shields.io/badge/Desenvolvido_com-JLScript-0891B2?style=for-the-badge)
+![Web](https://img.shields.io/badge/Web_Engine-WASM-654FF0?style=for-the-badge)
+
+<br>
+
+<img src="./examples/ai/complements-ai/preview.png" width="100%">
+
+*Prévia publicada da interface do Complements AI.*
+
+</div>
+
+O Complements AI representa uma aplicação
+experimental que reúne diferentes componentes
+do ecossistema JLScript.
+
+Ele é importante porque permite investigar
+o comportamento da linguagem em um projeto
+mais complexo do que exemplos isolados.
+
+Uma calculadora demonstra operações básicas.
+
+Uma aplicação de inteligência artificial exige
+que diversos sistemas trabalhem em conjunto.
+
+O Complements AI explora exatamente essa integração.
+
+### Organização da aplicação
+
+```text
+Complements AI
+│
+├── Apresentação
+│   └── Introdução ao aplicativo
+│
+├── Acesso
+│   └── Proteção local pelo host
+│
+├── Chat
+│   ├── Mensagens
+│   ├── Histórico
+│   ├── Streaming
+│   └── Cancelamento
+│
+├── Modelos
+│   ├── GGUF
+│   ├── Ollama
+│   └── API
+│
+├── Configurações
+│   └── Informações e opções autorizadas
+│
+└── Experimentação
+    ├── Treinamento CPU
+    ├── Métricas
+    └── Checkpoints
+```
+
+### Por que desenvolver esse projeto?
+
+O Complements AI funciona como um ambiente
+de experimentação para identificar as necessidades
+de uma aplicação moderna.
+
+Durante seu desenvolvimento, surgem problemas
+que um exemplo pequeno dificilmente revelaria.
+
+Como manter o histórico de mensagens?
+
+Como preservar o estado ao navegar entre páginas?
+
+Como cancelar uma resposta que ainda está
+sendo gerada?
+
+Como permitir a troca de modelos sem oferecer
+acesso irrestrito ao computador?
+
+Como atualizar a interface enquanto a resposta
+é recebida?
+
+Essas questões ajudam a direcionar a evolução
+do runtime, da UI, do Style Engine e da biblioteca
+de inteligência artificial.
+
+<details>
+<summary><b>⚡ Entenda o streaming de respostas</b></summary>
+
+<br>
+
+Sem streaming, uma aplicação pode precisar
+aguardar até que toda a resposta seja concluída.
+
+```text
+Pergunta
+   ↓
+Processamento
+   ↓
+Resposta completa
+```
+
+Com streaming, fragmentos podem chegar
+progressivamente à interface.
+
+```text
+Pergunta
+   ↓
+Primeiro fragmento
+   ↓
+Novos fragmentos
+   ↓
+Atualização da interface
+   ↓
+Conclusão
+```
+
+Isso permite apresentar partes da resposta
+enquanto a inferência continua.
+
+Também cria a necessidade de tratar interrupções,
+erros de transporte e consistência do histórico.
+
+As atualizações do JLScript registram testes
+de streaming e cancelamento em candidatos
+específicos do runtime.
+
+Esses resultados não significam que todos
+os provedores e ambientes estejam certificados.
+
+</details>
+
+<details>
+<summary><b>🔐 Segurança e privacidade</b></summary>
+
+<br>
+
+A aplicação explora mecanismos de autorização
+no host local e seleção controlada de modelos.
+
+É importante separar a interface visual
+dos mecanismos reais de segurança.
+
+Ocultar um botão ou uma página não é suficiente
+para proteger uma operação.
+
+O servidor ou host precisa verificar se
+a solicitação está autorizada.
+
+O ambiente protegido documentado ainda não
+representa uma plataforma completa de contas,
+cadastro de usuários ou autenticação multiusuário.
+
+</details>
+
+<details>
+<summary><b>🖥️ Como experimentar o projeto</b></summary>
+
+<br>
+
+Com uma versão compatível do runtime,
+LLVM/Clang, wasm-ld e Ollama disponíveis:
+
+```powershell
+cd examples/ai/complements-ai
+
+jls dist app.jls --target wasm
+
+ollama pull qwen2.5-coder:0.5b
+
+$env:JLS_NATIVE_IA_BACKEND = "ollama"
+$env:JLS_NATIVE_IA_MODEL = "qwen2.5-coder:0.5b"
+$env:JLS_IA_OLLAMA_URL = "http://127.0.0.1:11434"
+
+jls preview --wasm --port 8084
+```
+
+Abra o endereço local:
+
+```text
+http://127.0.0.1:8084
+```
+
+Siga os requisitos e as instruções atualizadas
+do projeto antes de iniciar.
+
+</details>
+
+<div align="center">
+
+[![Source](https://img.shields.io/badge/EXPLORAR_CÓDIGO_FONTE-18181B?style=for-the-badge&logo=github)](./examples/ai/complements-ai/app.jls)
+
+[![Docs](https://img.shields.io/badge/DOCUMENTAÇÃO_DO_PROJETO-8B5CF6?style=for-the-badge)](./examples/ai/complements-ai/README.md)
+
+</div>
+
+---
+
+## 🧬 JLScript e treinamento de inteligência artificial
+
+Uma das áreas experimentais do ecossistema
+é o treinamento de pequenos modelos diretamente
+através de recursos da linguagem.
+
+É necessário compreender a diferença entre
+executar um modelo existente e treinar um modelo.
+
+### Inferência
+
+Inferência consiste em utilizar parâmetros
+já existentes para produzir um resultado.
+
+```mermaid
+flowchart LR
+    A["Entrada"] --> B["Modelo treinado"]
+    B --> C["Processamento"]
+    C --> D["Resultado"]
+```
+
+### Treinamento
+
+Treinamento consiste em ajustar parâmetros
+a partir de dados e de um objetivo matemático.
+
+```mermaid
+flowchart TD
+    A["Dados de treinamento"] --> B["Rede neural"]
+    B --> C["Previsão"]
+    C --> D["Cálculo do erro"]
+    D --> E["Atualização dos pesos"]
+    E --> B
+    E --> F["Checkpoint"]
+```
+
+O ecossistema JLScript possui um exemplo
+documentado de treinamento de rede densa
+em CPU.
+
+Esse exemplo trabalha com:
+
+- Duas entradas.
+- Oito neurônios na camada oculta.
+- Função de ativação tanh.
+- Uma saída linear.
+- Backpropagation.
+- SGD.
+- Medição de perda.
+- Checkpoints JSON.
+
+O objetivo do exemplo é aprender uma
+representação do problema XOR.
+
+| Entrada A | Entrada B | Resultado esperado |
+| :---: | :---: | :---: |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+Isso permite estudar princípios de
+aprendizado de máquina através do runtime.
+
+### O que está sendo explorado?
+
+| Área | Situação |
+| :--- | :--- |
+| Inferência GGUF | Evidências em candidatos específicos |
+| Integração Ollama | Fluxos documentados |
+| Streaming | Testes registrados |
+| Cancelamento | Testes em operações específicas |
+| Rede neural densa | Implementação experimental CPU |
+| Checkpoints | Exportação e carregamento documentados |
+| Tensores | Cobertura limitada de rank 0 a 2 |
+| Treinamento GPU | Objetivo futuro |
+| Autograd geral | Objetivo futuro |
+| Treinamento de LLMs | Não implementado neste recorte |
+| Treinamento com imagens | Objetivo futuro |
+
+> [!IMPORTANT]
+> Treinar uma rede neural pequena em CPU não
+> equivale a treinar um modelo de linguagem
+> de grande escala.
+>
+> A evolução dessa infraestrutura exige
+> novas implementações, testes, otimizações
+> e recursos computacionais.
+
+[Conhecer o exemplo de treinamento](./examples/ai/treino-denso/README.md)
+
+[Consultar a implementação de exemplo](./examples/ai/treino-denso/app.jls)
+
+[Consultar evidências técnicas](./docs/ATUALIZACAO_EVIDENCIAS.md)
+
+---
+
+## 🎨 Uma linguagem para construir interfaces
+
+A criação de aplicações modernas exige uma
+forma de apresentar informações e receber
+interações do usuário.
+
+Por isso, o JLScript passou a explorar
+uma arquitetura declarativa de interfaces.
+
+O objetivo da UI Engine é permitir que o
+desenvolvedor descreva a estrutura visual
+utilizando construções da própria linguagem.
+
+A Style Engine complementa essa estrutura
+com propriedades de aparência e comportamento visual.
+
+```jls
+import [#ui, #style]
+
+va app = ui.janela()
+
+app.motor("web")
+
+app.titulo("JLScript Application")
+
+app.ui({
+    main(class="page") {
+        h1 = "Bem-vindo"
+
+        p = "Uma aplicação criada com JLScript."
+    }
+})
+
+app.style({
+    body {
+        fundo: "#09090b"
+        cor: "#ffffff"
+    }
+
+    .page {
+        padding: 30px
+    }
+
+    h1 {
+        cor: "#bd93f9"
+    }
+})
+
+app.abrir()
+```
+
+### Por que separar UI e Style?
+
+Separar a estrutura da apresentação ajuda
+a organizar a aplicação.
+
+```mermaid
+flowchart LR
+    A["UI Engine"] --> C["Aplicação"]
+    B["Style Engine"] --> C
+    D["Funções e estado"] --> C
+    C --> E["Renderer"]
+    E --> F["Interface"]
+```
+
+A UI descreve os elementos.
+
+O Style descreve sua apresentação.
+
+As funções controlam comportamentos.
+
+O renderer transforma essas informações
+em uma interface visível.
+
+### Projetos visuais disponíveis
+
+<table>
+<tr>
+<td width="50%">
+
+#### Dashboard
+
+Organização de informações em painéis.
+
+[Explorar código](./examples/ui-v3/dashboard.jls)
+
+</td>
+<td width="50%">
+
+#### Login
+
+Campos, eventos e validação local.
+
+[Explorar código](./examples/ui-v3/login.jls)
+
+</td>
+</tr>
+<tr>
+<td>
+
+#### Animações
+
+Transições e efeitos visuais.
+
+[Explorar código](./examples/ui-v3/animacoes.jls)
+
+</td>
+<td>
+
+#### Cubo espacial
+
+Experimentos com transformações 3D.
+
+[Explorar código](./examples/ui-v3/cubo-espacial/)
+
+</td>
+</tr>
+<tr>
+<td>
+
+#### Cards responsivos
+
+Adaptação de elementos visuais.
+
+[Explorar código](./examples/ui-v3/cards_responsivos.jls)
+
+</td>
+<td>
+
+#### Espaço e movimento
+
+Experimentação visual e movimento.
+
+[Explorar código](./examples/ui-v3/espaco-movimento/)
+
+</td>
+</tr>
+</table>
+
+Os experimentos espaciais representam uma
+área de pesquisa do projeto.
+
+Ainda não constituem uma engine completa
+de jogos, geometria ou física tridimensional.
+
+---
+
+## 🛠️ Projetos do ecossistema
+
+O desenvolvimento de uma linguagem não pode
+depender apenas de pequenos testes isolados.
+
+Projetos completos ajudam a identificar
+problemas de arquitetura, usabilidade
+e integração entre bibliotecas.
+
+Por isso, o repositório disponibiliza exemplos
+que representam problemas comuns do mundo real.
+
+### Projeto 01 — Controle financeiro
+
+![Category](https://img.shields.io/badge/Área-Finanças-16A34A)
+![Level](https://img.shields.io/badge/Nível-Iniciante-22C55E)
+
+Uma aplicação de controle financeiro precisa
+organizar valores, calcular despesas e
+apresentar informações compreensíveis.
+
+O exemplo do JLScript explora como listas,
+objetos e operações matemáticas podem ser
+utilizados para representar um orçamento.
+
+Em uma evolução futura, esse tipo de aplicação
+poderia incluir persistência, interfaces,
+relatórios e importação de dados.
+
+**Conceitos envolvidos:**
+
+- Variáveis.
+- Objetos.
+- Coleções.
+- Cálculos.
+- Regras de negócio.
+- Apresentação de resultados.
+
+[Abrir projeto](./examples/projetos/02-orcamento/)
+
+---
+
+### Projeto 02 — Sistema de estoque
+
+![Category](https://img.shields.io/badge/Área-Comércio-2563EB)
+![Level](https://img.shields.io/badge/Nível-Intermediário-F59E0B)
+
+Pequenos comércios precisam acompanhar produtos,
+quantidades e valores.
+
+Um sistema de estoque representa uma oportunidade
+de utilizar estruturas de dados, filtros,
+buscas e relatórios.
+
+O exemplo disponibilizado demonstra
+operações sobre um catálogo de produtos
+e geração de um relatório local.
+
+Uma evolução futura poderia incorporar:
+
+- Cadastro de produtos.
+- Histórico de movimentações.
+- Banco de dados.
+- Controle de vendas.
+- Interface administrativa.
+- API de integração.
+
+[Abrir projeto](./examples/projetos/03-estoque/)
+
+---
+
+### Projeto 03 — Gerenciador de tarefas
+
+![Category](https://img.shields.io/badge/Área-Produtividade-0891B2)
+![Level](https://img.shields.io/badge/Nível-Intermediário-F59E0B)
+
+Um gerenciador de tarefas é um exemplo
+importante porque precisa manter informações
+entre diferentes execuções.
+
+O projeto utiliza estruturas de dados
+e persistência JSON para explorar esse problema.
+
+As tarefas podem ser adicionadas, consultadas
+e concluídas através das operações disponíveis
+no exemplo.
+
+Uma versão futura poderia incorporar
+notificações, categorias, calendário,
+sincronização e assistência de IA.
+
+[Abrir projeto](./examples/projetos/04-tarefas/)
+
+---
+
+### Projeto 04 — Relatório de vendas
+
+![Category](https://img.shields.io/badge/Área-Análise_de_dados-7C3AED)
+
+O processamento de dados é uma necessidade
+comum em sistemas empresariais.
+
+O exemplo de relatório de vendas demonstra
+a leitura de registros CSV e o cálculo de
+informações a partir desses dados.
+
+Esse projeto ajuda a compreender como
+informações externas podem ser transformadas
+em resultados úteis.
+
+No futuro, a integração com modelos de IA
+poderia auxiliar na explicação dos resultados,
+sem substituir os cálculos determinísticos
+realizados pelo programa.
+
+[Abrir projeto](./examples/projetos/06-relatorio-vendas/)
+
+---
+
+### Projeto 05 — API de produtos
+
+![Category](https://img.shields.io/badge/Área-Backend-0078D4)
+![Level](https://img.shields.io/badge/Nível-Avançado-DC2626)
+
+A comunicação entre aplicações é uma parte
+fundamental do desenvolvimento de software.
+
+O JLScript possui exemplos de criação
+de servidores HTTP locais.
+
+O projeto de API de produtos demonstra
+um catálogo acessível por rotas e operações
+de processamento de pedidos.
+
+```mermaid
+flowchart LR
+    A["Cliente"] --> B["API JLScript"]
+    B --> C["Catálogo"]
+    B --> D["Validação"]
+    D --> E["Cálculo do pedido"]
+    E --> F["Resposta JSON"]
+```
+
+Esse tipo de arquitetura poderá ser utilizado
+como base para sistemas maiores, respeitando
+os requisitos de autenticação, persistência,
+segurança e concorrência.
+
+[Abrir projeto](./examples/projetos/08-api-produtos/)
+
+---
+
+### Projeto 06 — Painel web
+
+![Category](https://img.shields.io/badge/Área-Web-654FF0)
+![Engine](https://img.shields.io/badge/Engine-WASM-8B5CF6)
+
+O painel web explora a possibilidade
+de utilizar uma interface declarativa
+em conjunto com estado e regras de negócio.
+
+O exemplo de orçamento contém informações
+financeiras que são atualizadas através
+de interações com a interface.
+
+Esse projeto ajuda a compreender a comunicação
+entre código, componentes e eventos.
+
+[Abrir projeto](./examples/projetos/11-painel-web/)
+
+---
+
+### Outros projetos
+
+| Projeto | Área | Acesso |
+| :--- | :--- | :--- |
+| Calculadora | Matemática | [Explorar](./examples/projetos/01-calculadora/) |
+| Agenda | Organização | [Explorar](./examples/projetos/05-agenda/) |
+| Boletim escolar | Educação | [Explorar](./examples/projetos/07-notas/) |
+| Tarefas UI | Interfaces | [Explorar](./examples/projetos/09-tarefas-ui/) |
+| Conversor CLI | Terminal | [Explorar](./examples/projetos/10-cli-ferramentas/) |
+
+<div align="center">
+
+[![Projects](https://img.shields.io/badge/EXPLORAR_TODOS_OS_PROJETOS-8B5CF6?style=for-the-badge)](./examples/projetos/)
+
+</div>
+
+> Os projetos são exemplos educacionais.
+> A execução da revisão atual precisa ser
+> validada com uma versão compatível do runtime.
+
+---
+
+## 🖥️ A evolução das ferramentas de desenvolvimento
+
+<div align="center">
+
+<img src="./vscode-extension/images/brand-banner.png" width="100%">
+
+</div>
+
+Criar uma linguagem também significa criar
+uma experiência para quem utiliza essa linguagem.
+
+Um desenvolvedor não precisa apenas de
+um executável que interprete código.
+
+Ele precisa de ferramentas para escrever,
+organizar, compreender, verificar e executar
+seus programas.
+
+Por isso, o ecossistema JLScript passou a
+desenvolver extensões próprias para VS Code.
+
+<table>
+<tr>
+<td width="25%" align="center">
+
+<img src="./vscode-extension/images/jls-extension-logo.png" width="90">
+
+</td>
+<td>
+
+### JLScript Language
+
+A extensão principal oferece gramática,
+temas, snippets, autocomplete, diagnósticos
+e ferramentas de execução.
+
+[Ver extensão](./vscode-extension/)
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+<img src="./vscode-extension-tools/images/jlai-bot.svg" width="90">
+
+</td>
+<td>
+
+### JLScript Tools
+
+Responsável por integrações relacionadas
+ao JLShell, JLS AI e ferramentas adicionais.
+
+[Ver extensão](./vscode-extension-tools/)
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+<img src="./vscode-extension/images/executar_JLS.png" width="80">
+
+</td>
+<td>
+
+### JLScript Output Workflow
+
+Componente auxiliar voltado ao fluxo de
+saída e integração com o editor.
+
+[Ver extensão](./vscode-output-companion/)
+
+</td>
+</tr>
+</table>
+
+### Um ecossistema que compartilha conhecimento
+
+A documentação, o compilador, o terminal
+e o editor precisam reconhecer os mesmos
+contratos da linguagem.
+
+Se o compilador oferece uma função,
+o autocomplete precisa conhecer essa função.
+
+Se uma propriedade é incompatível com
+determinado backend, o diagnóstico precisa
+conseguir representar essa limitação.
+
+Essa necessidade está relacionada ao trabalho
+de governança e compatibilidade do JLScript.
+
+```mermaid
+flowchart TD
+    A["Contratos oficiais"] --> B["Registry"]
+    B --> C["Developer Engine"]
+    B --> D["VS Code"]
+    B --> E["JLShell"]
+    B --> F["Documentação"]
+    B --> G["JLS AI"]
+```
+
+O objetivo é reduzir divergências entre
+a implementação real e os recursos apresentados
+pelas ferramentas.
+
+<div align="center">
+
+<img src="./vscode-extension/assets/run-jls.png" width="55">
+
+<br>
+
+[![Install](https://img.shields.io/badge/INSTALAR_NO_VS_CODE-007ACC?style=for-the-badge&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=EohLczin.jlscripter)
+
+</div>
+
+---
+
+## 🔬 Por que compatibilidade é importante?
+
+Uma linguagem que oferece múltiplos caminhos
+de execução enfrenta um problema complexo.
+
+Um mesmo programa pode passar pelo interpretador,
+pelo gerador C++ ou pelo Web Engine.
+
+A intenção é que seu comportamento seja
+consistente quando o recurso é suportado
+por diferentes backends.
+
+Entretanto, cada caminho possui mecanismos
+de implementação diferentes.
+
+Por isso, o JLScript trabalha com registros
+de capacidades, contratos e testes diferenciais.
+
+### O que deve acontecer quando um recurso não é suportado?
+
+```mermaid
+flowchart TD
+    A["Programa JLScript"] --> B["Análise"]
+    B --> C["Verificação de capacidades"]
+    C --> D{"Backend suporta?"}
+    D -->|Sim| E["Execução ou compilação"]
+    D -->|Não| F["Diagnóstico explícito"]
+    F --> G["Orientação ao desenvolvedor"]
+```
+
+O objetivo é evitar que um programa seja aceito
+como compatível quando sua execução produziria
+um comportamento incorreto.
+
+A documentação registra divergências reais
+entre os backends, incluindo situações de
+captura de variáveis em funções C++.
+
+Identificar essas diferenças é parte
+fundamental da evolução da linguagem.
+
+Um teste que passa em um backend não
+constitui automaticamente uma validação
+dos demais.
+
+<details>
+<summary><b>Consultar relatórios de compatibilidade</b></summary>
+
+<br>
+
+- [Baseline de backends](./docs/FASE_2_BACKEND_BASELINE.md)
+- [Catálogo de compatibilidade](./docs/FASE_2_COMPATIBILIDADE_CATALOGO.csv)
+- [Evidências de desenvolvimento](./docs/ATUALIZACAO_EVIDENCIAS.md)
+- [Compatibilidade atual](./docs/ATUALIZACAO_COMPATIBILIDADE.md)
+- [Pendências técnicas](./docs/ATUALIZACAO_PENDENCIAS.md)
+- [Architecture Guard](./vscode-extension/scripts/architecture-guard.js)
+
+</details>
+
+---
+
+## 🚀 Construindo o futuro
+
+<div align="center">
+
+<img src="./public/jlscript-brand.png" width="200">
+
+### Uma linguagem em constante evolução.
+
+</div>
+
+O futuro do JLScript depende da capacidade
+de transformar ideias em implementações
+reais, documentadas e verificáveis.
+
+O planejamento precisa respeitar a
+complexidade de cada componente.
+
+Adicionar um novo recurso visual pode exigir
+mudanças no parser, no schema, no renderer
+e nas ferramentas de análise.
+
+Adicionar uma nova operação de inteligência
+artificial pode exigir alterações no runtime,
+na comunicação HTTP e nos mecanismos de
+cancelamento e segurança.
+
+Por isso, a evolução do JLScript é organizada
+em diferentes frentes de desenvolvimento.
+
+### Visão de evolução
+
+```mermaid
+flowchart TD
+    A["Fundação da linguagem"] --> B["Estabilidade do Core"]
+    B --> C["Compatibilidade"]
+    C --> D["Compilação e distribuição"]
+    C --> E["Ferramentas de desenvolvimento"]
+    C --> F["Interfaces"]
+    C --> G["Inteligência artificial"]
+
+    D --> H["Aplicações nativas"]
+    E --> I["Experiência de desenvolvimento"]
+    F --> J["Aplicações web e desktop"]
+    G --> K["Aplicações inteligentes"]
+
+    H --> L["Ecossistema integrado"]
+    I --> L
+    J --> L
+    K --> L
+```
+
+<details open>
+<summary><b>01 — Consolidação do Core</b></summary>
+
+<br>
+
+O objetivo é fortalecer a base da linguagem.
+
+- Escopos.
+- Funções.
+- Closures.
+- Operadores.
+- Coleções.
+- Tratamento de erros.
+- Contratos de execução.
+- Compatibilidade semântica.
+- Diagnósticos.
+
+Uma base confiável permite que os demais
+componentes evoluam com menos divergências.
+
+</details>
+
+<details>
+<summary><b>02 — Native Build e distribuição</b></summary>
+
+<br>
+
+A compilação nativa representa uma frente
+importante para a distribuição de aplicações.
+
+Os objetivos incluem:
+
+- Builds reproduzíveis.
+- Empacotamento consistente.
+- Gerenciamento de dependências.
+- Integridade dos artefatos.
+- Testes diferenciais.
+- Distribuição Windows.
+- Expansão gradual para novos destinos.
+- Diagnósticos de incompatibilidade.
+
+A execução geral de bytecode e a equivalência
+entre backends permanecem áreas em desenvolvimento.
+
+</details>
+
+<details>
+<summary><b>03 — UI, Style e Web Engine</b></summary>
+
+<br>
+
+A área visual busca evoluir a criação de
+aplicações utilizando a própria linguagem.
+
+Entre os objetivos estão:
+
+- Componentes reutilizáveis.
+- Navegação entre páginas.
+- Estado compartilhado.
+- Ciclo de vida de elementos.
+- Eventos.
+- Responsividade.
+- Animações.
+- Transformações.
+- Expansão de recursos WASM.
+- Integração entre renderizadores.
+
+Os experimentos espaciais também poderão
+evoluir conforme os contratos fundamentais
+se tornarem mais maduros.
+
+</details>
+
+<details>
+<summary><b>04 — Infraestrutura de inteligência artificial</b></summary>
+
+<br>
+
+A infraestrutura de IA poderá evoluir
+em diferentes direções:
+
+- Sessões de modelos.
+- Gerenciamento de contexto.
+- Streaming.
+- Cancelamento.
+- Histórico estruturado.
+- Seleção de provedores.
+- Checkpoints.
+- Tensores.
+- Otimizadores.
+- Treinamento neural.
+- Ferramentas autorizadas.
+- Assistentes especializados.
+
+Treinamento GPU, autograd geral e treinamento
+de modelos de linguagem são objetivos distintos
+que exigem implementações adicionais.
+
+</details>
+
+<details>
+<summary><b>05 — Agentes e automação inteligente</b></summary>
+
+<br>
+
+Uma possibilidade futura é utilizar o
+JLScript para desenvolver aplicações
+capazes de combinar modelos e ferramentas.
+
+Essas aplicações poderiam auxiliar em tarefas
+como:
+
+- Explicar códigos.
+- Analisar diagnósticos.
+- Consultar documentação.
+- Organizar informações.
+- Gerar relatórios.
+- Interagir com serviços.
+- Automatizar tarefas autorizadas.
+
+A criação desses recursos exige mecanismos
+de segurança, confirmação, permissões e
+verificação dos resultados.
+
+Não se trata de permitir que um modelo
+execute qualquer ação indiscriminadamente.
+
+</details>
+
+<details>
+<summary><b>06 — Educação e comunidade</b></summary>
+
+<br>
+
+A evolução de uma linguagem não depende
+apenas de seus recursos técnicos.
+
+Também depende da qualidade da documentação
+e da facilidade de aprender.
+
+Os objetivos educacionais incluem:
+
+- Cursos introdutórios.
+- Tutoriais.
+- Projetos práticos.
+- Referência de bibliotecas.
+- Glossário.
+- Exemplos progressivos.
+- Materiais em português e inglês.
+- Ambiente interativo de aprendizagem.
+- Assistência especializada.
+
+A intenção é permitir que novos desenvolvedores
+comecem com conceitos básicos e encontrem
+caminhos para continuar evoluindo.
+
+</details>
+
+---
+
+## 📋 Projetos que poderão nascer com JLScript
+
+As ideias abaixo representam possibilidades
+futuras, não produtos já concluídos.
+
+| Projeto proposto | Objetivo |
+| :--- | :--- |
+| JLS AI Studio | Ambiente para experimentar modelos e configurações de IA |
+| Assistente de código | Explicações e diagnóstico especializado em JLScript |
+| Gerenciador de modelos | Organização de modelos locais e provedores |
+| AI Workflow | Integração de modelos com tarefas autorizadas |
+| Data Studio | Processamento de dados, CSV, JSON e relatórios |
+| Neural Studio | Experimentação de redes neurais pequenas |
+| Desktop Studio | Criação de aplicações visuais |
+| Education Studio | Ambiente interativo para aprender programação |
+| API Studio | Ferramentas para desenvolver e testar serviços HTTP |
+| Automation Hub | Automação de processos e organização de arquivos |
+| Scientific Tools | Aplicações matemáticas e processamento numérico |
+| Developer Workspace | Integração entre terminal, editor e assistência |
+
+Esses projetos representam possíveis aplicações
+das capacidades que o ecossistema pretende
+desenvolver.
+
+A criação efetiva de cada produto depende
+da maturidade de suas bibliotecas, runtime,
+interfaces e ferramentas de distribuição.
+
+---
+
+## 📊 O que existe e o que ainda precisa evoluir
+
+| Área | Base atual | Direção futura |
+| :--- | :--- | :--- |
+| Core | Interpretador e contratos | Maior equivalência entre backends |
+| CLI | Inventário de comandos | Consolidação das ferramentas |
+| JLShell | Terminal integrado | Evolução da experiência |
+| VS Code | Três extensões públicas | Validação de distribuição |
+| UI | Componentes e eventos | Maior cobertura visual |
+| Style | Estilos e animações | Novos contratos espaciais |
+| WASM | Web Engine e preview | Ampliação da cobertura |
+| IA | Provedores e sessões | Infraestrutura avançada |
+| Treinamento | Rede densa CPU | Novos modelos e operações |
+| Distribuição | Fluxos Windows | Novos destinos e releases |
+| Educação | Exemplos e documentação | Cursos e projetos maiores |
+
+> [!NOTE]
+> A situação de cada componente pode variar
+> entre candidatos e versões do runtime.
+> Consulte as evidências técnicas antes de
+> considerar um recurso pronto para produção.
+
+---
+
+## 📥 Faça parte dessa jornada
+
+<div align="center">
+
+<img src="./public/favicon-jlscript.png" width="120">
+
+# Comece a programar com JLScript
+
+<br>
+
+<a href="https://raw.githubusercontent.com/eohlczinn/jlscript.dev/main/public/downloads/JLScript-Setup-1.0.0.exe">
+<img src="https://img.shields.io/badge/BAIXAR_JLSCRIPT-WINDOWS-0078D4?style=for-the-badge&logo=windows&logoColor=white">
+</a>
+
+<a href="https://marketplace.visualstudio.com/items?itemName=EohLczin.jlscripter">
+<img src="https://img.shields.io/badge/INSTALAR_EXTENSÃO-VS_CODE-007ACC?style=for-the-badge&logo=visualstudiocode">
+</a>
+
+<br>
+
+<a href="https://jlscript-oficial.lucasaguiel5.workers.dev/#/docs">
+<img src="https://img.shields.io/badge/APRENDER_JLSCRIPT-8B5CF6?style=for-the-badge">
+</a>
+
+<a href="https://jlscript-oficial.lucasaguiel5.workers.dev/#/playground">
+<img src="https://img.shields.io/badge/ABRIR_PLAYGROUND-0891B2?style=for-the-badge">
+</a>
+
+</div>
+
+### Comece pelo terminal
+
+```powershell
+jls --version
+
+jls --help
+
+jls doctor
+```
+
+Crie seu primeiro programa:
+
+```jls
+va futuro = "Construído com código"
+
+mostrar(futuro)
+```
+
+Execute:
+
+```powershell
+jls run main.jls
+```
+
+O instalador atualmente publicado pode não
+conter todos os recursos experimentais
+descritos nesta apresentação.
+
+Confira a versão antes de executar exemplos
+mais recentes.
+
+---
+
+## 🔗 Continue explorando
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+### 📖 Documentação
+
+[Começar a aprender](./docs/)
+
+</td>
+<td width="50%" align="center">
+
+### 🧪 Exemplos
+
+[Explorar projetos](./examples/)
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+### 🤖 Inteligência artificial
+
+[Conhecer Complements AI](./examples/ai/complements-ai/)
+
+</td>
+<td align="center">
+
+### 🖥️ Terminal
+
+[Aprender JLShell](./examples/terminal/JLSHELL.md)
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+### 📈 Evolução
+
+[Acompanhar atualizações](./docs/ATUALIZACAO_PROGRESSO.md)
+
+</td>
+<td align="center">
+
+### 🧩 Extensões
+
+[Conhecer ferramentas](./vscode-extension/)
+
+</td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+<img src="./vscode-extension/images/brand-wordmark.png" width="430">
+
+# Grandes projetos começam com pequenas ideias.
+
+JLScript nasceu da vontade de compreender
+a programação de uma maneira mais profunda.
+
+Seu desenvolvimento representa uma jornada
+de aprendizado, experimentação e construção.
+
+Cada biblioteca, cada ferramenta, cada projeto
+e cada melhoria fazem parte dessa jornada.
+
+A linguagem ainda possui desafios.
+
+Existem componentes que precisam amadurecer,
+funcionalidades que precisam ser implementadas
+e ideias que precisam ser transformadas
+em realidade.
+
+Mas seu propósito permanece:
+
+**Construir uma linguagem brasileira capaz
+de explorar novas possibilidades através
+da programação.**
+
+<br>
+
+### JLScript
+
+**Created by Lucas Aguiel**
+
+🇧🇷 Desenvolvido no Brasil.
+
+<br>
+
+![Code](https://img.shields.io/badge/Code-Your_Language-8B5CF6?style=for-the-badge)
+![Future](https://img.shields.io/badge/Build-The_Future-0891B2?style=for-the-badge)
+
+<br>
+
+[Site oficial](https://jlscript-oficial.lucasaguiel5.workers.dev/) •
+[GitHub](https://github.com/eohlczinn/jlscript.dev) •
+[Documentação](./docs/) •
+[Primeira parte](./README.md)
+
+<br>
+
+Copyright © 2026 — JLScript
+
+</div>
 ## 🚀 Download e instalação
 
 <div align="center">
