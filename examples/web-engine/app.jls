@@ -1,0 +1,175 @@
+import [#ui, #style]
+va app = ui.janela();
+va mensagens = [];
+va contador = 0;
+va respostaAtual = "";
+va estado = "Pronto";
+func componente(identificador, mensagem) {
+    app.montar("mensagens", {
+        article(id=identificador, classe="bolha") {
+            p=mensagem
+            }
+        });
+}
+func adicionar() {
+    contador = contador + 1;
+    va textoEntrada = app.valor("entrada");
+    mensagens.adicionar(textoEntrada);
+    componente("msg-" + str(contador), textoEntrada);
+    app.valor("entrada", "");
+    app.rolar("mensagens");
+    estado = "Mensagens: " + str(mensagens.tamanho());
+}
+func trecho(parte) {
+    va delta = parte.choices[0].delta.content;
+    if (delta != null) {
+        respostaAtual = respostaAtual + delta;
+        app.markdown("resultado", respostaAtual);
+        app.rolar("mensagens");
+    }
+}
+func concluir() {
+    app.skeleton("espera", false);
+    estado = "Concluído";
+}
+func falhou(erro) {
+    app.skeleton("espera", false);
+    estado = "Erro: " + erro;
+}
+func iniciar() {
+    respostaAtual = "";
+    app.markdown("resultado", "");
+    app.skeleton("espera", true);
+    estado = "Gerando...";
+    app.stream("/stream", { method: "GET", format: "sse" }, trecho, concluir, falhou);
+}
+func textoStream(parteTexto) {
+    respostaAtual = respostaAtual + parteTexto;
+    app.markdown("resultado", respostaAtual);
+}
+func linhaStream(parteLinha) {
+    respostaAtual = respostaAtual + parteLinha.texto;
+    app.markdown("resultado", respostaAtual);
+}
+func iniciarTexto() {
+    respostaAtual = "";
+    app.skeleton("espera", true);
+    estado = "Gerando...";
+    app.stream("/text", { format: "text" }, textoStream, concluir, falhou);
+}
+func iniciarLinhas() {
+    respostaAtual = "";
+    app.skeleton("espera", true);
+    estado = "Gerando...";
+    app.stream("/ndjson", { format: "ndjson" }, linhaStream, concluir, falhou);
+}
+func iniciarErro() {
+    app.skeleton("espera", true);
+    estado = "Gerando...";
+    app.stream("/falha", { format: "sse" }, trecho, concluir, falhou);
+}
+func reiniciar() {
+    mensagens.limpar();
+    contador = 0;
+    app.limparElemento("mensagens");
+    app.markdown("resultado", "");
+    estado = "Pronto";
+}
+func dobrar(valorItem, indiceItem, listaItem) {
+    retorne valorItem * 2;
+}
+func maior(valorItem) {
+    retorne valorItem > 2;
+}
+func testar() {
+    va numeros = [1, 2, 3];
+    numeros.adicionar(4);
+    va dobro = numeros.mapear(dobrar);
+    va filtro = numeros.filtrar(maior);
+    va janela = numeros.janelas(2);
+    app.texto("teste",
+        dobro.juntar(",") + "|" + filtro.juntar(",") + "|" + str(janela) + "|" + str(numeros.soma()));
+}
+app.motor("web");
+app.titulo("JLScript Web Engine");
+app.ui({
+    main(classe="pagina") {
+        section(classe="painel") {
+            h1="Complements AI"
+                p(id="estado") = estado
+                section(id="mensagens", classe="mensagens") {
+            }
+            div(id="resultado", classe="markdown") {
+        }
+        div(id="espera", classe="espera") = "Aguardando"
+        textarea(id="entrada", classe="entrada", placeholder="Digite uma mensagem")
+        textarea(id="somente", readOnly=true, value="readonly")
+        div(classe="acoes") {
+            button(id="adicionar", click=adicionar) = "Enviar"
+            button(id="iniciar", click=iniciar) = "Streaming"
+            button(id="reiniciar", click=reiniciar) = "Limpar"
+            button(id="textoStream", click=iniciarTexto) = "Texto"
+            button(id="linhasStream", click=iniciarLinhas) = "NDJSON"
+            button(id="erroStream", click=iniciarErro) = "Teste de erro"
+            button(id="testar", click=testar) = "Testar listas"
+        }
+        p(id="teste") = ""
+    }
+}
+});
+app.style({
+    .pagina {
+        fundo="linear-gradient(135deg, #09090b, #221037, #0c2833)"
+            cor="#f5f3ff"
+            minHeight="100vh"
+            padding=24px
+            display="flex"
+            justifyContent="center"
+        }
+        .painel {
+            fundo="rgba(25, 20, 40, 0.7)"
+            backdropFilter="blur(16px)"
+            border="1px solid rgba(255, 255, 255, 0.15)"
+            raio=24px
+            padding=24px
+            width="min(100%, 760px)"
+            animation="entradaSuave 400ms ease-out"
+            responsivo {
+                mobile {
+                    padding=12px; raio=12px;
+                }
+            }
+            keyframes {
+                entradaSuave {
+                    from {
+                        opacity=0; transform="translateY(8px)";
+                    }
+                    to {
+                        opacity=1; transform="translateY(0px)";
+                    }
+                }
+            }
+        }
+        .mensagens {
+            height=140px; overflow="auto";
+        }
+        .bolha {
+            fundo="#291b42"; padding=12px; raio=12px; margin="8px 0"; overflowWrap="anywhere";
+        }
+        .markdown {
+            whiteSpace="pre-wrap"; overflowWrap="anywhere";
+        }
+        .espera {
+            minHeight=22px;
+        }
+        .entrada {
+            width="100%"; height=70px; fundo="#100e19"; cor="#ffffff"; raio=12px; padding=12px;
+        }
+        .acoes {
+            display="flex"; flexWrap="wrap"; gap=8px;
+        }
+        button {
+            fundo="#7c3aed"; cor="#ffffff"; raio=10px; border="0"; padding=10px;
+        }
+    });
+app.abrir();

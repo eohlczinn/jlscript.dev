@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "commands": {
+    "cli": [
+      {
+        "name": "run",
+        "aliases": [
+          "executar",
+          "-r"
+        ],
+        "description": "Executa um arquivo JLScript"
+      },
+      {
+        "name": "preview",
+        "aliases": [],
+        "description": "Abre o JLScript Device Preview"
+      },
+      {
+        "name": "targets",
+        "aliases": [],
+        "description": "Lista targets de build"
+      },
+      {
+        "name": "clean",
+        "aliases": [],
+        "description": "Remove intermediários de build"
+      },
+      {
+        "name": "build",
+        "aliases": [
+          "compilar"
+        ],
+        "description": "Compila para executavel nativo"
+      },
+      {
+        "name": "disc",
+        "aliases": [],
+        "description": "Empacota aplicativo Windows em disc/"
+      },
+      {
+        "name": "dist",
+        "aliases": [],
+        "description": "Gera distribuicao web estatica com CSS e JSON"
+      },
+      {
+        "name": "toolchain",
+        "aliases": [],
+        "description": "Diagnostica ferramentas WASM"
+      },
+      {
+        "name": "package-info",
+        "aliases": [],
+        "description": "Consulta metadados publicos de npm, PyPI e GitHub"
+      },
+      {
+        "name": "audit",
+        "aliases": [],
+        "description": "Verifica integridade local de dependencias"
+      },
+      {
+        "name": "compile",
+        "aliases": [
+          "bytecode"
+        ],
+        "description": "Gera bytecode JLScript"
+      },
+      {
+        "name": "verify-bytecode",
+        "aliases": [],
+        "description": "Valida bytecode JLScript"
+      },
+      {
+        "name": "test",
+        "aliases": [
+          "testar"
+        ],
+        "description": "Executa testes do projeto"
+      },
+      {
+        "name": "fmt",
+        "aliases": [
+          "formatar"
+        ],
+        "description": "Formata codigo JLScript"
+      },
+      {
+        "name": "lint",
+        "aliases": [
+          "analisar"
+        ],
+        "description": "Analisa codigo JLScript"
+      },
+      {
+        "name": "check",
+        "aliases": [
+          "verificar"
+        ],
+        "description": "Analise estatica do projeto"
+      },
+      {
+        "name": "inspect",
+        "aliases": [
+          "inspecionar"
+        ],
+        "description": "Inspeciona tokens e AST sem executar"
+      },
+      {
+        "name": "symbols",
+        "aliases": [
+          "simbolos"
+        ],
+        "description": "Lista declaracoes do codigo"
+      },
+      {
+        "name": "libraries",
+        "aliases": [
+          "bibliotecas"
+        ],
+        "description": "Lista bibliotecas importaveis"
+      },
+      {
+        "name": "docs",
+        "aliases": [
+          "documentar"
+        ],
+        "description": "Consulta o catalogo de simbolos"
+      },
+      {
+        "name": "metadata",
+        "aliases": [],
+        "description": "Exporta o catalogo de contratos do Inspector"
+      },
+      {
+        "name": "explain",
+        "aliases": [
+          "explicar"
+        ],
+        "description": "Explica um diagnostico oficial"
+      },
+      {
+        "name": "cli",
+        "aliases": [],
+        "description": "Registra e executa CLIs do projeto"
+      },
+      {
+        "name": "self-update",
+        "aliases": [],
+        "description": "Atualiza a linguagem JLScript"
+      },
+      {
+        "name": "install",
+        "aliases": [
+          "instalar",
+          "add",
+          "adicionar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "uninstall",
+        "aliases": [
+          "desinstalar",
+          "remove",
+          "remover"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "update",
+        "aliases": [
+          "atualizar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "list",
+        "aliases": [
+          "listar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "search",
+        "aliases": [
+          "buscar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "info",
+        "aliases": [
+          "informacoes"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "packages",
+        "aliases": [
+          "pacotes"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": "module",
+        "aliases": [
+          "modulo"
+        ],
+        "description": "Valida, empacota e resolve modulos JLScript"
+      },
+      {
+        "name": "repl",
+        "aliases": [],
+        "description": "Abre o terminal original ou executa comandos JLScript"
+      },
+      {
+        "name": "config",
+        "aliases": [
+          "configurar"
+        ],
+        "description": "Configura a CLI"
+      },
+      {
+        "name": "new",
+        "aliases": [],
+        "description": "Cria um projeto"
+      },
+      {
+        "name": "create",
+        "aliases": [
+          "criar"
+        ],
+        "description": "Cria projeto ou aplicativo"
+      },
+      {
+        "name": "init",
+        "aliases": [
+          "iniciar"
+        ],
+        "description": "Inicializa um projeto"
+      },
+      {
+        "name": "fix",
+        "aliases": [
+          "corrigir"
+        ],
+        "description": "Aplica correcoes seguras"
+      },
+      {
+        "name": "ai",
+        "aliases": [
+          "ia"
+        ],
+        "description": "Abre ou consulta a JLS AI"
+      },
+      {
+        "name": "model",
+        "aliases": [
+          "modelo"
+        ],
+        "description": "Gerencia modelos de IA para preview"
+      },
+      {
+        "name": "doctor",
+        "aliases": [
+          "diagnostico"
+        ],
+        "description": "Verifica o ambiente"
+      },
+      {
+        "name": "dev",
+        "aliases": [],
+        "description": "Ferramentas do checkout de desenvolvimento"
+      },
+      {
+        "name": "language",
+        "aliases": [
+          "linguagem"
+        ],
+        "description": "Cria e executa linguagens do #compiler"
+      },
+      {
+        "name": "selfhost",
+        "aliases": [],
+        "description": "Ferramentas de self-hosting da JLScript"
+      },
+      {
+        "name": "help",
+        "aliases": [
+          "--help",
+          "-h",
+          "ajuda"
+        ],
+        "description": "Ajuda por comando ou categoria"
+      },
+      {
+        "name": "version",
+        "aliases": [
+          "--version",
+          "-v",
+          "versao"
+        ],
+        "description": "Versao do runtime"
+      },
+      {
+        "name": "icons",
+        "aliases": [
+          "icones"
+        ],
+        "description": "Search local SVG icons"
+      },
+      {
+        "name": "wind",
+        "aliases": [
+          "classes-css"
+        ],
+        "description": "List utility CSS classes"
+      },
+      {
+        "name": "css-properties",
+        "aliases": [
+          "propriedades-css"
+        ],
+        "description": "List supported style schema names"
+      },
+      {
+        "name": "html-elements",
+        "aliases": [
+          "elementos-html"
+        ],
+        "description": "List UI schema elements (includes capability-gated elements)"
+      },
+      {
+        "name": "fonts",
+        "aliases": [
+          "fontes"
+        ],
+        "description": "List suggested font families (not installed-font inventory)"
+      },
+      {
+        "name": "wind-css",
+        "aliases": [],
+        "description": "Generate CSS from utility classes"
+      },
+      {
+        "name": "detect",
+        "aliases": [
+          "detectar"
+        ],
+        "description": "Detect project markers / Detecta tecnologias"
+      },
+      {
+        "name": "stats",
+        "aliases": [
+          "estatisticas"
+        ],
+        "description": "Count files and bytes / Estatisticas"
+      },
+      {
+        "name": "files",
+        "aliases": [
+          "arquivos"
+        ],
+        "description": "List files / Lista arquivos"
+      },
+      {
+        "name": "grep",
+        "aliases": [
+          "procurar"
+        ],
+        "description": "Literal search / Pesquisa literal"
+      },
+      {
+        "name": "hash",
+        "aliases": [],
+        "description": "SHA-256 file digest"
+      },
+      {
+        "name": "json",
+        "aliases": [],
+        "description": "Parse JSON / Valida JSON"
+      },
+      {
+        "name": "http",
+        "aliases": [],
+        "description": "HTTPS GET request / Consulta HTTPS"
+      }
+    ],
+    "jlshell": [
+      {
+        "name": ".start",
+        "aliases": [],
+        "description": "Inicia um programa em segundo plano"
+      },
+      {
+        "name": ".jobs",
+        "aliases": [],
+        "description": "Lista tarefas e codigos de saida"
+      },
+      {
+        "name": ".wait",
+        "aliases": [],
+        "description": "Aguarda ou cancela uma tarefa"
+      },
+      {
+        "name": ".stop",
+        "aliases": [],
+        "description": "Aguarda ou cancela uma tarefa"
+      },
+      {
+        "name": ".exec",
+        "aliases": [],
+        "description": "Executa um programa usando argumentos separados"
+      },
+      {
+        "name": ".alias",
+        "aliases": [],
+        "description": "Lista ou cria alias da sessao"
+      },
+      {
+        "name": ".unalias",
+        "aliases": [],
+        "description": "Remove um alias da sessao"
+      },
+      {
+        "name": ".env",
+        "aliases": [],
+        "description": "Consulta ou define variavel de ambiente da sessao"
+      },
+      {
+        "name": ".unset",
+        "aliases": [],
+        "description": "Remove variavel na sessao"
+      },
+      {
+        "name": ".tools",
+        "aliases": [],
+        "description": "Localiza ferramentas de desenvolvimento"
+      },
+      {
+        "name": ".pkg",
+        "aliases": [],
+        "description": "Adapta gerenciadores npm e pip"
+      },
+      {
+        "name": ".script",
+        "aliases": [],
+        "description": "Executa um script local pelo terminal original"
+      },
+      {
+        "name": ".project",
+        "aliases": [],
+        "description": "Detecta a tecnologia do projeto atual"
+      },
+      {
+        "name": ".help",
+        "aliases": [
+          "ajuda",
+          "help"
+        ],
+        "description": "Comandos e atalhos do JLShell"
+      },
+      {
+        "name": ".version",
+        "aliases": [
+          "versao"
+        ],
+        "description": "Versao do runtime e JLShell"
+      },
+      {
+        "name": ".info",
+        "aliases": [
+          "info"
+        ],
+        "description": "Informacoes do runtime ou de um pacote"
+      },
+      {
+        "name": ".history",
+        "aliases": [
+          "historico"
+        ],
+        "description": "Historico local, com filtro de segredos"
+      },
+      {
+        "name": ".load",
+        "aliases": [],
+        "description": "Carrega um arquivo na sessao atual do JLShell"
+      },
+      {
+        "name": ".debug",
+        "aliases": [],
+        "description": "Alterna detalhes de depuracao"
+      },
+      {
+        "name": "clear",
+        "aliases": [
+          "limpar",
+          "cls"
+        ],
+        "description": "Limpa a tela e o scrollback; atalho Ctrl+L"
+      },
+      {
+        "name": ".color",
+        "aliases": [],
+        "description": "Forca cores mesmo sem suporte ANSI detectado"
+      },
+      {
+        "name": "sair",
+        "aliases": [
+          ".exit",
+          ".quit",
+          ".sair",
+          "exit",
+          "quit"
+        ],
+        "description": "Encerra a sessao e volta ao terminal; Ctrl+D/Ctrl+Z com linha vazia"
+      },
+      {
+        "name": ".editor",
+        "aliases": [],
+        "description": "Bloco multiline; Ctrl+D executa, Ctrl+C cancela"
+      },
+      {
+        "name": ".break",
+        "aliases": [],
+        "description": "Cancela o bloco atual"
+      },
+      {
+        "name": ".reset",
+        "aliases": [],
+        "description": "Recria somente o contexto do runtime"
+      },
+      {
+        "name": ".vars",
+        "aliases": [],
+        "description": "Lista nomes e tipos, sem avaliar propriedades"
+      },
+      {
+        "name": ".modules",
+        "aliases": [],
+        "description": "Bindings de modulos carregados"
+      },
+      {
+        "name": ".cwd",
+        "aliases": [
+          "pwd"
+        ],
+        "description": "Diretorio atual real"
+      },
+      {
+        "name": ".cd",
+        "aliases": [
+          "cd"
+        ],
+        "description": "Muda o diretorio da sessao"
+      },
+      {
+        "name": ".config",
+        "aliases": [],
+        "description": "Configuracao do terminal"
+      },
+      {
+        "name": ".theme",
+        "aliases": [],
+        "description": "Seleciona tema do terminal"
+      },
+      {
+        "name": ".reload",
+        "aliases": [],
+        "description": "Executa novamente o ultimo arquivo solicitado"
+      },
+      {
+        "name": ".time",
+        "aliases": [],
+        "description": "Executa codigo e informa tempo real"
+      },
+      {
+        "name": ".status",
+        "aliases": [],
+        "description": "Estado local, sem consultas de rede"
+      },
+      {
+        "name": ".context",
+        "aliases": [],
+        "description": "Arquivo, projeto, cwd, variaveis e modulos"
+      },
+      {
+        "name": ".vscode",
+        "aliases": [],
+        "description": "Estado do handshake local com o VS Code"
+      },
+      {
+        "name": ".system",
+        "aliases": [],
+        "description": "Informacoes e operacoes locais explicitas"
+      },
+      {
+        "name": ".monitor",
+        "aliases": [],
+        "description": "Painel ao vivo: CPU, RAM, rede e taxa de atualizacao"
+      },
+      {
+        "name": ".traffic",
+        "aliases": [],
+        "description": "Velocidade real de envio e recebimento das interfaces"
+      },
+      {
+        "name": ".uptime",
+        "aliases": [],
+        "description": "Tempo de atividade do Windows"
+      },
+      {
+        "name": ".ls",
+        "aliases": [
+          "ls"
+        ],
+        "description": "Operacao local: ls"
+      },
+      {
+        "name": ".dir",
+        "aliases": [
+          "dir"
+        ],
+        "description": "Operacao local: dir"
+      },
+      {
+        "name": ".tree",
+        "aliases": [
+          "tree"
+        ],
+        "description": "Operacao local: tree"
+      },
+      {
+        "name": ".cat",
+        "aliases": [
+          "cat"
+        ],
+        "description": "Operacao local: cat"
+      },
+      {
+        "name": ".open",
+        "aliases": [
+          "open"
+        ],
+        "description": "Operacao local: open"
+      },
+      {
+        "name": ".which",
+        "aliases": [
+          "which"
+        ],
+        "description": "Operacao local: which"
+      },
+      {
+        "name": ".where",
+        "aliases": [
+          "where"
+        ],
+        "description": "Operacao local: where"
+      },
+      {
+        "name": ".ai",
+        "aliases": [],
+        "description": "Consulta JLS_AI ou alterna o modo de conversa"
+      },
+      {
+        "name": ".registry",
+        "aliases": [
+          "jlsr",
+          "jls-registry"
+        ],
+        "description": "Registry oficial nesta sessao"
+      },
+      {
+        "name": ".preview",
+        "aliases": [],
+        "description": "Controla o preview do runtime nesta sessao"
+      },
+      {
+        "name": ".run",
+        "aliases": [
+          ".executar",
+          ".-r"
+        ],
+        "description": "Executa um arquivo JLScript"
+      },
+      {
+        "name": ".targets",
+        "aliases": [],
+        "description": "Lista targets de build"
+      },
+      {
+        "name": ".clean",
+        "aliases": [],
+        "description": "Remove intermediários de build"
+      },
+      {
+        "name": ".build",
+        "aliases": [
+          ".compilar"
+        ],
+        "description": "Compila para executavel nativo"
+      },
+      {
+        "name": ".disc",
+        "aliases": [
+          "disc"
+        ],
+        "description": "Empacota aplicativo Windows em disc/"
+      },
+      {
+        "name": ".dist",
+        "aliases": [
+          "dist"
+        ],
+        "description": "Gera distribuicao web estatica com CSS e JSON"
+      },
+      {
+        "name": ".toolchain",
+        "aliases": [
+          "toolchain"
+        ],
+        "description": "Diagnostica ferramentas WASM"
+      },
+      {
+        "name": ".package-info",
+        "aliases": [
+          "package-info"
+        ],
+        "description": "Consulta metadados publicos de npm, PyPI e GitHub"
+      },
+      {
+        "name": ".audit",
+        "aliases": [
+          "audit"
+        ],
+        "description": "Verifica integridade local de dependencias"
+      },
+      {
+        "name": ".compile",
+        "aliases": [
+          ".bytecode"
+        ],
+        "description": "Gera bytecode JLScript"
+      },
+      {
+        "name": ".verify-bytecode",
+        "aliases": [],
+        "description": "Valida bytecode JLScript"
+      },
+      {
+        "name": ".test",
+        "aliases": [
+          ".testar"
+        ],
+        "description": "Executa testes do projeto"
+      },
+      {
+        "name": ".fmt",
+        "aliases": [
+          ".formatar"
+        ],
+        "description": "Formata codigo JLScript"
+      },
+      {
+        "name": ".lint",
+        "aliases": [
+          ".analisar"
+        ],
+        "description": "Analisa codigo JLScript"
+      },
+      {
+        "name": ".check",
+        "aliases": [
+          ".verificar"
+        ],
+        "description": "Analise estatica do projeto"
+      },
+      {
+        "name": ".inspect",
+        "aliases": [
+          ".inspecionar"
+        ],
+        "description": "Inspeciona tokens e AST sem executar"
+      },
+      {
+        "name": ".symbols",
+        "aliases": [
+          ".simbolos"
+        ],
+        "description": "Lista declaracoes do codigo"
+      },
+      {
+        "name": ".libraries",
+        "aliases": [
+          ".bibliotecas"
+        ],
+        "description": "Lista bibliotecas importaveis"
+      },
+      {
+        "name": ".docs",
+        "aliases": [
+          ".documentar"
+        ],
+        "description": "Consulta o catalogo de simbolos"
+      },
+      {
+        "name": ".metadata",
+        "aliases": [
+          "metadata"
+        ],
+        "description": "Exporta o catalogo de contratos do Inspector"
+      },
+      {
+        "name": ".explain",
+        "aliases": [
+          ".explicar"
+        ],
+        "description": "Explica um diagnostico oficial"
+      },
+      {
+        "name": ".cli",
+        "aliases": [],
+        "description": "Registra e executa CLIs do projeto"
+      },
+      {
+        "name": ".self-update",
+        "aliases": [],
+        "description": "Atualiza a linguagem JLScript"
+      },
+      {
+        "name": ".install",
+        "aliases": [
+          ".instalar",
+          ".add",
+          ".adicionar",
+          "install",
+          "instalar",
+          "add",
+          "adicionar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".uninstall",
+        "aliases": [
+          ".desinstalar",
+          ".remove",
+          ".remover",
+          "uninstall",
+          "desinstalar",
+          "remove",
+          "remover"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".update",
+        "aliases": [
+          ".atualizar",
+          "update",
+          "atualizar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".list",
+        "aliases": [
+          ".listar",
+          "list",
+          "listar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".search",
+        "aliases": [
+          ".buscar",
+          "search",
+          "buscar"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".packages",
+        "aliases": [
+          ".pacotes",
+          "packages",
+          "pacotes"
+        ],
+        "description": "Gerencia dependencias e providers"
+      },
+      {
+        "name": ".module",
+        "aliases": [
+          ".modulo",
+          "module",
+          "modulo"
+        ],
+        "description": "Valida, empacota e resolve modulos JLScript"
+      },
+      {
+        "name": ".new",
+        "aliases": [],
+        "description": "Cria um projeto"
+      },
+      {
+        "name": ".create",
+        "aliases": [
+          ".criar"
+        ],
+        "description": "Cria projeto ou aplicativo"
+      },
+      {
+        "name": ".init",
+        "aliases": [
+          ".iniciar"
+        ],
+        "description": "Inicializa um projeto"
+      },
+      {
+        "name": ".fix",
+        "aliases": [
+          ".corrigir"
+        ],
+        "description": "Aplica correcoes seguras"
+      },
+      {
+        "name": ".model",
+        "aliases": [
+          ".modelo",
+          "model",
+          "modelo"
+        ],
+        "description": "Gerencia modelos de IA para preview"
+      },
+      {
+        "name": ".doctor",
+        "aliases": [
+          ".diagnostico"
+        ],
+        "description": "Verifica o ambiente"
+      },
+      {
+        "name": ".dev",
+        "aliases": [],
+        "description": "Ferramentas do checkout de desenvolvimento"
+      },
+      {
+        "name": ".language",
+        "aliases": [
+          ".linguagem"
+        ],
+        "description": "Cria e executa linguagens do #compiler"
+      },
+      {
+        "name": ".selfhost",
+        "aliases": [],
+        "description": "Ferramentas de self-hosting da JLScript"
+      },
+      {
+        "name": ".icons",
+        "aliases": [
+          ".icones",
+          "icons",
+          "icones"
+        ],
+        "description": "Search local SVG icons"
+      },
+      {
+        "name": ".wind",
+        "aliases": [
+          ".classes-css",
+          "wind",
+          "classes-css"
+        ],
+        "description": "List utility CSS classes"
+      },
+      {
+        "name": ".css-properties",
+        "aliases": [
+          ".propriedades-css",
+          "css-properties",
+          "propriedades-css"
+        ],
+        "description": "List supported style schema names"
+      },
+      {
+        "name": ".html-elements",
+        "aliases": [
+          ".elementos-html",
+          "html-elements",
+          "elementos-html"
+        ],
+        "description": "List UI schema elements (includes capability-gated elements)"
+      },
+      {
+        "name": ".fonts",
+        "aliases": [
+          ".fontes",
+          "fonts",
+          "fontes"
+        ],
+        "description": "List suggested font families (not installed-font inventory)"
+      },
+      {
+        "name": ".wind-css",
+        "aliases": [
+          "wind-css"
+        ],
+        "description": "Generate CSS from utility classes"
+      },
+      {
+        "name": ".detect",
+        "aliases": [
+          ".detectar",
+          "detect",
+          "detectar"
+        ],
+        "description": "Detect project markers / Detecta tecnologias"
+      },
+      {
+        "name": ".stats",
+        "aliases": [
+          ".estatisticas",
+          "stats",
+          "estatisticas"
+        ],
+        "description": "Count files and bytes / Estatisticas"
+      },
+      {
+        "name": ".files",
+        "aliases": [
+          ".arquivos",
+          "files",
+          "arquivos"
+        ],
+        "description": "List files / Lista arquivos"
+      },
+      {
+        "name": ".grep",
+        "aliases": [
+          ".procurar",
+          "grep",
+          "procurar"
+        ],
+        "description": "Literal search / Pesquisa literal"
+      },
+      {
+        "name": ".hash",
+        "aliases": [
+          "hash"
+        ],
+        "description": "SHA-256 file digest"
+      },
+      {
+        "name": ".json",
+        "aliases": [
+          "json"
+        ],
+        "description": "Parse JSON / Valida JSON"
+      },
+      {
+        "name": ".http",
+        "aliases": [
+          "http"
+        ],
+        "description": "HTTPS GET request / Consulta HTTPS"
+      }
+    ]
+  }
+}

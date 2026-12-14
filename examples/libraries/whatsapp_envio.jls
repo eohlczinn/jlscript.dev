@@ -1,0 +1,11 @@
+import [#whatsapp, #cli]
+
+va app = cli.criar({ nome: "whatsapp", descricao: "Abre uma conversa com texto preenchido." })
+va abrir = app.comando({ nome: "abrir", aliases: ["open"] })
+abrir.arg("numero", { obrigatorio: true, descricao: "Telefone com DDI" })
+abrir.arg("texto", { valorPadrao: "Olá!", descricao: "Texto para preencher" })
+abrir.executar(func(ctx) {
+    whatsapp.abrirConversa(ctx.args.numero, ctx.args.texto)
+        cli.info("Conversa aberta. Confirme o envio no WhatsApp.")
+    })
+app.iniciar()

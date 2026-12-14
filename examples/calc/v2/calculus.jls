@@ -1,0 +1,7 @@
+import #calc
+mostrar(calc.derivar("sin(x^2)", "x"))
+mostrar(calc.derivar("x^4", "x", 2))
+mostrar(calc.integrar("sin(2*x+1)", "x"))
+mostrar(calc.integralNumerica("x^2", "x", 0, 3))
+mostrar(calc.limite("sin(x)/x", "x", 0))
+mostrar(calc.limite("1/x", "x", 0, { lado: "direita" }))

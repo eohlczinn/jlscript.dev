@@ -1,0 +1,6 @@
+va n = 10
+if (n > 5) {
+    mostrar('verdadeiro');
+} else {
+    mostrar('falso');
+}

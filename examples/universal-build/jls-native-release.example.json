@@ -1,0 +1,12 @@
+{
+  "site": {
+    "directory": "site",
+    "outputs": ["site/dist/index.html"],
+    "copies": [
+      {"from": "@installer", "to": "site/public/download/JLScript-setup.exe"}
+    ]
+  },
+  "installer": {
+    "iss": "installer/installer.iss"
+  }
+}

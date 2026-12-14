@@ -1,0 +1,154 @@
+{
+  "publisher": "EohLczin",
+  "version": "4.2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JLScripter/JLScripter.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "name": "jlscript-tools",
+  "displayName": "JLScript Tools | JLS AI & JLShell",
+  "description": "JLS AI, Copilot e integração com JLShell para complementar o suporte oficial de linguagem.",
+  "main": "./extension.js",
+  "icon": "images/jls-extension-logo.png",
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "EohLczin.jlscripter"
+  ],
+  "activationEvents": [
+    "onLanguage:jls",
+    "onLanguage:jlscript",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jls.abrirJLShell",
+        "title": "Abrir JLShell",
+        "category": "JLScript"
+      },
+      {
+        "command": "jls.executarNoJLShell",
+        "title": "Executar arquivo no JLShell",
+        "category": "JLScript",
+        "enablement": "editorLangId == jls && isWorkspaceTrusted"
+      },
+      {
+        "command": "jls.executarIA",
+        "title": "Executar com JLS AI",
+        "category": "JLScript",
+        "icon": {
+          "light": "./assets/run-jlsai.png",
+          "dark": "./assets/run-jlsai.png"
+        }
+      },
+      {
+        "command": "jls.acompanharIA",
+        "title": "JLS_AI: Acompanhar arquivo ao vivo",
+        "category": "JLScript",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "jls.ai.enableCopilot",
+        "title": "Ativar Copilot JLScript",
+        "category": "JLS AI"
+      },
+      {
+        "command": "jls.ai.disableCopilot",
+        "title": "Desativar Copilot JLScript",
+        "category": "JLS AI"
+      },
+      {
+        "command": "jls.ai.toggleCopilot",
+        "title": "Ativar/desativar Copilot JLScript",
+        "category": "JLS AI"
+      },
+      {
+        "command": "jls.tools.parar",
+        "title": "Interromper execução no JLShell",
+        "category": "JLScript Tools"
+      },
+      {
+        "command": "jls.tools.reiniciar",
+        "title": "Reiniciar sessão JLShell",
+        "category": "JLScript"
+      },
+      {
+        "command": "jls.tools.limpar",
+        "title": "Limpar terminal JLShell",
+        "category": "JLScript"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jls.executarIA",
+        "key": "ctrl+alt+enter",
+        "when": "editorLangId == jls"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "jls.executarIA",
+          "when": "editorLangId == jls",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JLScript Tools",
+      "properties": {
+        "jlscript.powerShellClear": {
+          "type": "boolean",
+          "default": true,
+          "description": "Limpar também o painel e o histórico visual do terminal ao usar clear, cls ou Clear-Host no PowerShell do VS Code."
+        },
+        "jls.ai.inline.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sugestões da JLS AI após autorização neste workspace. Tab aceita; continuar digitando não aplica. A autorização permanece após recarregar o VS Code."
+        },
+        "jls.ai.inline.timeout": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 120,
+          "default": 60,
+          "description": "Tempo máximo em segundos para uma sugestão por modelo, incluindo o primeiro carregamento de GGUF."
+        },
+        "jls.ai.inline.debounceMs": {
+          "type": "number",
+          "default": 350,
+          "minimum": 150,
+          "maximum": 2000,
+          "description": "Intervalo antes de solicitar uma sugestão da IA."
+        }
+      }
+    },
+    "terminal": {
+      "profiles": [
+        {
+          "id": "jls.shell",
+          "title": "JLShell"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node -e \"process.env.JLS_TEST_TOOLS='1';require('../tests_oficioal/editor/run-modes.test.js')\" && node ../tests_oficioal/editor/ai-inline.test.js && node ../tests_oficioal/editor/jlshell-manager.test.js && node ../tests_oficioal/editor/powershell-clear.test.js && node ../tests_oficioal/editor/jlsai-bridge.integration.test.js",
+    "package": "vsce package --no-dependencies --no-rewrite-relative-links --out dist/jlscript-tools-4.2.0.vsix",
+    "prepackage": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\"",
+    "test:vscode:jlshell": "powershell -NoProfile -File ../vscode-extension/scripts/test-smart-runner.ps1 -JLShell",
+    "test:powershell-clear": "node ../tests_oficioal/editor/powershell-clear.test.js",
+    "test:vscode:standalone": "powershell -NoProfile -File ../vscode-extension/scripts/test-smart-runner.ps1 -NoWorkspace"
+  },
+  "homepage": "https://blog-jlscript.netlify.app/",
+  "galleryBanner": {
+    "color": "#101014",
+    "theme": "dark"
+  }
+}

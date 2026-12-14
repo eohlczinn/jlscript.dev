@@ -1,0 +1,16 @@
+fluxo func executar() {
+    tenta {
+        va res = aguarda api.get("http://127.0.0.1:8787/missing", { timeout: 1000 })
+        se (!res.ok) {
+            lanca erro("HTTP " + res.status)
+        }
+    }
+    pegar(falha) {
+        mostrar(falha.tipo)
+        mostrar(falha.mensagem)
+    }
+    fim {
+        mostrar("Finalizado")
+    }
+}
+executar()

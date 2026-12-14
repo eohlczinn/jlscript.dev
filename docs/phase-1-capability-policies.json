@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "families": {},
+  "resources": {
+    "operator/<<": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "cpp": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "cpp",
+          "smoke"
+        ]
+      },
+      "bytecode": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "bytecode",
+          "smoke"
+        ]
+      }
+    },
+    "operator/>>": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "cpp": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "cpp",
+          "smoke"
+        ]
+      },
+      "bytecode": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "bytecode",
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/valor": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/skeleton": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/limparElemento": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/montar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/markdown": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/rolar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/iniciar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/navegar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/paginaAtual": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/parametroRota": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/protegerPagina": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/aoFrame": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/pararFrame": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/agendar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/nativo": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmWindow/estiloElemento": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/estado": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/historico": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/limparHistorico": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/configuracao": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/estatisticas": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/regenerar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/perguntar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/embeddings": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/transmitir": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/WasmIa/cancelar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "nativeType/IaDenseModel": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/library/ia/denso": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/IaDenseModel/prever": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/IaDenseModel/avaliar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/IaDenseModel/treinar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/IaDenseModel/salvarPesos": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/type/IaDenseModel/carregarPesos": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm",
+          "smoke"
+        ]
+      }
+    },
+    "member/library/ia/tensor": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "nativeType/IaTensor": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/forma": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/dados": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/somar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/multiplicar": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/produtoMatricial": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/somarTudo": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/tanh": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    },
+    "member/type/IaTensor/gradiente": {
+      "interpreter": {
+        "applicability": "applies",
+        "availability": "available",
+        "implementation": "implemented",
+        "evidence": [
+          "smoke"
+        ]
+      },
+      "wasm": {
+        "applicability": "applies",
+        "availability": "unavailable",
+        "implementation": "absent",
+        "evidence": [
+          "wasm"
+        ]
+      }
+    }
+  }
+}

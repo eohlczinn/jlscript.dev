@@ -1,0 +1,62 @@
+import [#ui, #style]
+va app = ui.janela()
+va altura = 0
+va velocidade = 0
+va acumulado = 0
+va impactos = 0
+va impactoConfirmado = false
+va passo = 1 / 120
+va piso = 180
+func quadro(ms) {
+    acumulado = acumulado + ms / 1000
+    va passos = 0
+    while (acumulado >= passo && passos < 30) {
+        velocidade = velocidade + 600 * passo
+        altura = altura + velocidade * passo
+        if (altura >= piso && velocidade > 0) {
+            altura = piso
+            impactos = impactos + 1
+            velocidade =- 0.72 * velocidade
+            if (velocidade < 0) {
+                impactoConfirmado = true
+            }
+        }
+        acumulado = acumulado - passo
+        passos = passos + 1
+    }
+}
+func iniciarMovimento() {
+    app.aoFrame(quadro, 60)
+}
+func pararMovimento() {
+    app.pararFrame()
+}
+app.motor("web")
+app.ui({
+    pagina(id="pagina-inicio", rota="/") {
+        h1(id="contador") = "Simulacao com passo fixo"
+            p(id="altura-corpo") = altura
+            p(id="impactos-corpo") = impactos
+            p(id="restituiu-corpo") = impactoConfirmado
+            main(classe="cenario") {
+                div(id="corpo-simulado", classe="corpo", style= {
+                    espaco: {
+                        y: altura,
+                        z: 14,
+                        perspectiva: 480
+                    }
+                }) = "●"
+            }
+            button(id="iniciar-physics", click=iniciarMovimento) = "Iniciar"
+            button(id="parar-physics", click=pararMovimento) = "Parar"
+        }
+    })
+app.style({
+    .cenario {
+        height=245px; border="1px solid #414155"; fundo="#11111A"; padding=12px
+        }
+        .corpo {
+            width=42px; height=42px; cor="#BFA1FF"; fontSize=24px; textAlign="center"
+        }
+    })
+app.abrir()

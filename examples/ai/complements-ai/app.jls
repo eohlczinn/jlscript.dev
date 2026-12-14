@@ -1,0 +1,1023 @@
+import [#ui, #style, #ia, #json]
+
+va app = ui.janela();
+va ocupado = false;
+va conectado = false;
+va pendente = "";
+va trechoParcial = "";
+va acao = "";
+va turnos = 0;
+va configuracoesAbertas = false;
+va modo = "normal";
+va brilhoNucleo = 0.55;
+va escalaNucleo = 1;
+va modeloAtivoId = "padrao";
+va totalModelos = 0;
+va treinoConsulta = false;
+va treinoTimer = false;
+
+func bloquear() {
+    ocupado = true;
+    app.desabilitar("enviar");
+    app.desabilitar("novo");
+    app.desabilitar("regenerar");
+    app.desabilitar("conectar");
+    app.desabilitar("trocar-modelo");
+    app.desabilitar("sincronizar");
+    app.desabilitar("estatisticas");
+    app.mostrar("espera");
+    app.skeleton("esqueleto", true);
+}
+func liberar() {
+    ocupado = false;
+    app.ocultar("espera");
+    app.desabilitar("cancelar-resposta");
+    app.texto("respostaParcial", "");
+    app.skeleton("esqueleto", false);
+    app.habilitar("conectar");
+    if (conectado == true) {
+        if (totalModelos > 1) {
+            app.habilitar("trocar-modelo");
+        }
+        app.habilitar("enviar");
+        app.habilitar("novo");
+        app.habilitar("sincronizar");
+        app.habilitar("estatisticas");
+        if (turnos > 0) {
+            app.habilitar("regenerar");
+        }
+        else {
+            app.desabilitar("regenerar");
+        }
+    }
+}
+func falha(erro) {
+    if (acao == "modelo") {
+        app.valor("modelo-opcoes", modeloAtivoId);
+    }
+    brilhoNucleo = 0.4;
+    escalaNucleo = 0.85;
+    if (acao == "enviar") {
+        if (app.valor("entrada") == "") {
+            app.valor("entrada", pendente);
+        }
+    }
+    if (acao == "conectar") {
+        conectado = false;
+    }
+    if (turnos == 0) {
+        app.mostrar("boasVindas");
+    }
+    app.texto("erro", "Não foi possível concluir: " + erro);
+    app.mostrar("erro");
+    app.texto("status", "Atenção • tente novamente");
+    if (conectado == false) {
+        app.texto("motor", "Não conectado");
+        app.desabilitar("enviar");
+    }
+    liberar();
+}
+func desenharHistorico(mensagens) {
+    app.limparElemento("historico");
+    va indice = 0;
+    while (indice < mensagens.tamanho()) {
+        va item = mensagens[indice];
+        va chave = "msg-" + str(indice);
+        if (item.role == "user") {
+            app.montar("historico", {
+                article(classe="linhaUsuario") {
+                    div(classe="usuario") {
+                        small(classe="autor") = "VOCÊ" p(classe="textoUsuario") = item.content
+                        }
+                    }
+                });
+        } else {
+            app.montar("historico", {
+                article(classe="linhaIA") {
+                    div(classe="avatarMini") = "C"
+                        div(classe="assistente") {
+                            small(classe="autorIA") = "COMPLEMENTS AI"
+                            div(id=chave, classe="markdown") {
+                        }
+                    }
+                }
+            });
+        app.markdown(chave, item.content);
+    }
+    indice = indice + 1;
+}
+turnos = mensagens.tamanho() / 2;
+app.texto("contador", str(turnos) + " turnos nesta sessão");
+if (turnos > 0) {
+    app.ocultar("boasVindas");
+}
+else {
+    app.mostrar("boasVindas");
+}
+app.rolar("conversa");
+}
+func historicoPronto(mensagens) {
+    desenharHistorico(mensagens);
+    app.ocultar("erro");
+    pendente = "";
+    acao = "";
+    brilhoNucleo = 0.75;
+    escalaNucleo = 1;
+    app.texto("status", "Motor conectado • pronto");
+    liberar();
+}
+func trechoPronto(texto) {
+    brilhoNucleo = 1;
+    escalaNucleo = 1.2;
+    trechoParcial = trechoParcial + texto;
+    app.texto("respostaParcial", trechoParcial);
+    app.texto("status", "Recebendo resposta...");
+}
+func respostaPronta(resposta) {
+    app.texto("status", "Sincronizando histórico...");
+    ia.historico(historicoPronto, falha);
+}
+func falhaModelos(erroModelos) {
+    if (erroModelos == "Operacao nativa nao autorizada.") {
+        totalModelos = 0;
+        app.ocultar("modelo-escolha");
+        ia.historico(historicoPronto, falha);
+    } else {
+        falha(erroModelos);
+    }
+}
+func modelosProntos(modelosHost) {
+    app.limparElemento("modelo-opcoes");
+    totalModelos = modelosHost.tamanho();
+    va pos = 0;
+    while (pos < totalModelos) {
+        va itemModelo = modelosHost[pos];
+        app.montar("modelo-opcoes", { option(value=itemModelo.id) = itemModelo.rotulo });
+        if (itemModelo.ativo) {
+            modeloAtivoId = itemModelo.id;
+        }
+        pos = pos + 1;
+    }
+    app.valor("modelo-opcoes", modeloAtivoId);
+    if (totalModelos > 1) {
+        app.mostrar("modelo-escolha");
+    }
+    else {
+        app.ocultar("modelo-escolha");
+    }
+    ia.historico(historicoPronto, falha);
+}
+func modeloSelecionado(retornoModelo) {
+    modeloAtivoId = retornoModelo.id;
+    if (retornoModelo.alterado) {
+        desenharHistorico([]);
+    }
+    ia.configuracao(infoPronta, falha);
+}
+func trocarModelo() {
+    if (ocupado == true || conectado == false || totalModelos < 2) {
+        retorne false;
+    }
+    va idEscolhido = app.valor("modelo-opcoes");
+    if (idEscolhido == modeloAtivoId || idEscolhido == "") {
+        retorne false;
+    }
+    acao = "modelo";
+    app.texto("pedido", "Aplicando modelo e iniciando nova conversa...");
+    app.ocultar("erro");
+    bloquear();
+    app.nativo("ia.selecionarModelo", [idEscolhido], modeloSelecionado, falha);
+    retorne true;
+}
+func infoPronta(info) {
+    conectado = true;
+    app.texto("motor", info.backend);
+    app.texto("modelo", info.modelo);
+    app.texto("temperatura", str(info.temperatura));
+    app.texto("tokens", str(info.maxTokens));
+    app.texto("contexto", str(info.contexto));
+    app.texto("tempo", str(info.timeout) + " ms");
+    app.texto("limite", str(info.limiteMemoria) + " turnos");
+    app.nativo("ia.modelosPermitidos", [], modelosProntos, falhaModelos);
+}
+func motorPronto(infoMotor) {
+    app.texto("status", "Consultando modelo...");
+    ia.configuracao(infoPronta, falha);
+}
+func conectar() {
+    if (ocupado == true) {
+        retorne false;
+    }
+    acao = "conectar";
+    app.texto("pedido", "Consultando o motor...");
+    app.ocultar("erro");
+    bloquear();
+    app.texto("status", "Conectando ao motor...");
+    ia.estado(motorPronto, falha);
+    retorne true;
+}
+func enviar() {
+    if (ocupado == true || conectado == false) {
+        retorne false;
+    }
+    pendente = app.valor("entrada");
+    if (pendente == "") {
+        retorne false;
+    }
+    acao = "enviar";
+    app.ocultar("erro");
+    bloquear();
+    app.texto("status", "Pensando • gerando resposta...");
+    brilhoNucleo = 0.65;
+    escalaNucleo = 1.05;
+    app.texto("pedido", pendente);
+    app.valor("entrada", "");
+    app.ocultar("boasVindas");
+    app.rolar("conversa");
+    va mensagem = pendente;
+    if (modo == "codigo") {
+        mensagem = "Responda como especialista em programação. Explique e teste o código quando possível. Pedido: " + pendente;
+    }
+    if (modo == "estudo") {
+        mensagem = "Ensine passo a passo, com exemplos e exercícios. Pedido: " + pendente;
+    }
+    if (modo == "criativo") {
+        mensagem = "Explore alternativas criativas e práticas. Pedido: " + pendente;
+    }
+    trechoParcial = "";
+    app.habilitar("cancelar-resposta");
+    ia.transmitir(mensagem, trechoPronto, respostaPronta, falha);
+    retorne true;
+}
+func cancelarResposta() {
+    if (ocupado == true &&(acao == "enviar" || acao == "regenerar")) {
+        if (ia.cancelar()) {
+            app.desabilitar("cancelar-resposta");
+            app.texto("status", "Cancelando...");
+        }
+    }
+}
+func regenerar() {
+    if (ocupado == true || conectado == false || turnos == 0) {
+        retorne false;
+    }
+    acao = "regenerar";
+    app.ocultar("erro");
+    bloquear();
+    app.texto("pedido", "Regenerando a última resposta...");
+    app.texto("status", "Gerando alternativa...");
+    trechoParcial = "";
+    app.habilitar("cancelar-resposta");
+    ia.regenerarTransmitindo(trechoPronto, respostaPronta, falha);
+    retorne true;
+}
+func limpo() {
+    app.valor("entrada", "");
+    historicoPronto([]);
+    app.texto("status", "Nova conversa • pronta");
+    app.ocultar("confirmacao");
+}
+func novoChat() {
+    if (ocupado == true || conectado == false) {
+        retorne false;
+    }
+    app.mostrar("confirmacao");
+    retorne true;
+}
+func cancelarNovo() {
+    app.ocultar("confirmacao");
+}
+func confirmarNovo() {
+    if (ocupado == true || conectado == false) {
+        retorne false;
+    }
+    app.ocultar("confirmacao");
+    acao = "limpar";
+    app.texto("pedido", "Limpando a sessão...");
+    bloquear();
+    ia.limparHistorico(limpo, falha);
+    retorne true;
+}
+func sincronizar() {
+    if (ocupado == true || conectado == false) {
+        retorne false;
+    }
+    acao = "historico";
+    app.texto("pedido", "Consultando histórico...");
+    bloquear();
+    ia.historico(historicoPronto, falha);
+    retorne true;
+}
+func mostrarStats(dados) {
+    app.texto("mensagensTotal", str(dados.mensagens));
+    app.texto("bytesTotal", str(dados.bytesHistorico));
+    app.texto("status", "Estatísticas atualizadas");
+    liberar();
+}
+func stats() {
+    if (ocupado == true || conectado == false) {
+        retorne false;
+    }
+    acao = "stats";
+    app.texto("pedido", "Consultando estatísticas...");
+    bloquear();
+    ia.estatisticas(mostrarStats, falha);
+    retorne true;
+}
+func ajustes() {
+    configuracoesAbertas = configuracoesAbertas == false;
+    if (configuracoesAbertas == true) {
+        app.mostrar("ajustes");
+        app.texto("toggleAjustes", "Fechar configurações");
+    }
+    else {
+        app.ocultar("ajustes");
+        app.texto("toggleAjustes", "Configurações");
+    }
+}
+func sugestaoCodigo() {
+    app.valor("entrada",
+        "Me ajude a criar um projeto em JLScript. Explique cada etapa com exemplos.");
+}
+func sugestaoEstudo() {
+    app.valor("entrada", "Crie um plano de estudos com exercícios e exemplos práticos.");
+}
+func sugestaoIdeia() {
+    app.valor("entrada",
+        "Me ajude a organizar uma ideia de projeto criativo, com etapas e objetivos.");
+}
+func sugestaoTexto() {
+    app.valor("entrada", "Me ajude a melhorar a clareza e a organização de um texto.");
+}
+func modoNormal() {
+    modo = "normal";
+    app.texto("modoAtual", "Conversa geral");
+}
+func modoCodigo() {
+    modo = "codigo";
+    app.texto("modoAtual", "Programação");
+}
+func modoEstudo() {
+    modo = "estudo";
+    app.texto("modoAtual", "Estudo");
+}
+func modoCriativo() {
+    modo = "criativo";
+    app.texto("modoAtual", "Criatividade");
+}
+func limparEntrada() {
+    app.limpar("entrada");
+}
+
+func acessoPronto(infoAcesso) {
+    app.habilitar("entrar-preview");
+    if (infoAcesso.autorizada) {
+        app.texto("erro-login", "");
+        if (app.paginaAtual() == "pagina-login") {
+            app.navegar("pagina-chat");
+        }
+        if (infoAcesso.necessaria) {
+            app.mostrar("sair-preview");
+        }
+        else {
+            app.ocultar("sair-preview");
+        }
+    }
+}
+func falhaAcesso(erroAcesso) {
+    app.texto("erro-login", erroAcesso);
+    app.habilitar("entrar-preview");
+}
+func entrarPreview() {
+    va senhaPreview = app.valor("senha-preview");
+    if (senhaPreview == "") {
+        falhaAcesso("Informe a senha configurada no host.");
+        retorne false;
+    }
+    app.valor("senha-preview", "");
+    app.desabilitar("entrar-preview");
+    app.texto("erro-login", "");
+    app.nativo("auth.login", [senhaPreview], acessoPronto, falhaAcesso);
+    retorne true;
+}
+func acessoEncerrado(infoSaida) {
+    conectado = false;
+    pendente = "";
+    trechoParcial = "";
+    turnos = 0;
+    app.valor("entrada", "");
+    app.valor("treino-dados", "");
+    app.valor("treino-checkpoint", "");
+    app.texto("treino-previsao", "");
+    app.texto("treino-status", "");
+    app.texto("treino-epoca", "-");
+    app.texto("treino-loss-inicial", "-");
+    app.texto("treino-loss", "-");
+    app.texto("treino-fracao", "-");
+    app.texto("pedido", "");
+    app.texto("erro", "");
+    app.ocultar("erro");
+    totalModelos = 0;
+    modeloAtivoId = "padrao";
+    app.limparElemento("modelo-opcoes");
+    app.ocultar("modelo-escolha");
+    app.texto("modelo", "Selecione no terminal");
+    app.texto("motor", "Nao conectado");
+    app.desabilitar("enviar");
+    app.desabilitar("novo");
+    app.desabilitar("sincronizar");
+    app.desabilitar("estatisticas");
+    app.desabilitar("regenerar");
+    app.ocultar("sair-preview");
+    desenharHistorico([]);
+    app.navegar("pagina-apresentacao");
+}
+func sairPreview() {
+    if (ocupado == true) {
+        retorne false;
+    }
+    app.nativo("auth.logout", [], acessoEncerrado, falhaAcesso);
+    retorne true;
+}
+
+func treinoFalhou(erroTreino) {
+    treinoConsulta = false;
+    app.texto("treino-status", erroTreino);
+}
+func agendarConsultaTreino() {
+    if (treinoTimer == false) {
+        treinoTimer = true;
+        app.agendar(250, consultarTreino);
+    }
+}
+func treinoStatus(infoTreino) {
+    treinoConsulta = false;
+    if (infoTreino.disponivel == false) {
+        app.texto("treino-status", "Treino desativado no host protegido.");
+        app.desabilitar("iniciar-treino");
+        app.desabilitar("preparar-treino");
+        app.desabilitar("pausar-treino");
+        app.desabilitar("retomar-treino");
+        app.desabilitar("cancelar-treino");
+        app.desabilitar("exportar-treino");
+        retorne;
+    }
+    app.texto("treino-status", infoTreino.estado);
+    va ativoTreino = infoTreino.estado == "treinando" || infoTreino.estado == "pausando" || infoTreino.estado == "pausado" || infoTreino.estado == "cancelando";
+    if (ativoTreino || infoTreino.estado == "concluido") {
+        app.texto("treino-epoca", str(infoTreino.epoca));
+        if (infoTreino.epoca > 0) {
+            app.texto("treino-loss", str(infoTreino.loss));
+        }
+        else {
+            app.texto("treino-loss", "-");
+        }
+        app.texto("treino-fracao", str(infoTreino.progresso));
+    }
+    app.desabilitar("pausar-treino");
+    app.desabilitar("retomar-treino");
+    if (ativoTreino) {
+        app.desabilitar("iniciar-treino");
+        app.desabilitar("preparar-treino");
+        app.desabilitar("exportar-treino");
+        if (infoTreino.estado == "cancelando") {
+            app.desabilitar("cancelar-treino");
+        }
+        else {
+            app.habilitar("cancelar-treino");
+        }
+        if (infoTreino.estado == "treinando") {
+            app.habilitar("pausar-treino");
+        }
+        if (infoTreino.estado == "pausado") {
+            app.habilitar("retomar-treino");
+        }
+        else {
+            agendarConsultaTreino();
+        }
+    } else {
+        app.habilitar("iniciar-treino");
+        app.habilitar("preparar-treino");
+        app.desabilitar("cancelar-treino");
+        if (infoTreino.estado == "concluido") {
+            app.texto("treino-loss-inicial", str(infoTreino.perdas[0]));
+            app.habilitar("exportar-treino");
+        } else {
+            app.desabilitar("exportar-treino");
+            if (infoTreino.estado == "erro") {
+                app.texto("treino-status", infoTreino.mensagem);
+            }
+        }
+    }
+}
+func consultarTreino() {
+    treinoTimer = false;
+    if (treinoConsulta == false) {
+        treinoConsulta = true;
+        app.nativo("ia.treino.status", [], treinoStatus, treinoFalhou);
+    }
+}
+func abrirTreino() {
+    app.navegar("pagina-treino");
+    consultarTreino();
+}
+func preencherExemploTreino() {
+    va xorDados = [
+        { entrada: [- 1, - 1], alvo: 0 },
+        { entrada: [- 1, 1], alvo: 1 },
+        { entrada: [1, - 1], alvo: 1 },
+        { entrada: [1, 1], alvo: 0 }
+    ];
+    app.valor("treino-dados", json.stringify({
+        entradas: 2,
+        ocultas: 8,
+        epocas: 1000,
+        aprendizado: 0.25,
+        seed: 42,
+        dados: xorDados
+    }));
+}
+func iniciarTreinoComPausa(paused) {
+    va especificacao = app.valor("treino-dados");
+    if (especificacao == "") {
+        app.texto("treino-status", "Informe o JSON ou escolha o exemplo.");
+        retorne false;
+    }
+    app.desabilitar("iniciar-treino");
+    app.desabilitar("preparar-treino");
+    app.valor("treino-checkpoint", "");
+    app.texto("treino-previsao", "");
+    app.texto("treino-loss-inicial", "-");
+    app.nativo("ia.treino.iniciar", [especificacao, paused], treinoStatus, treinoFalhou);
+    retorne true;
+}
+func iniciarTreino() {
+    iniciarTreinoComPausa(false);
+}
+func prepararTreino() {
+    iniciarTreinoComPausa(true);
+}
+func pausarTreinoWeb() {
+    app.nativo("ia.treino.pausar", [], treinoStatus, treinoFalhou);
+}
+func retomarTreinoWeb() {
+    app.nativo("ia.treino.retomar", [], treinoStatus, treinoFalhou);
+}
+func cancelarTreinoWeb() {
+    app.desabilitar("cancelar-treino");
+    app.nativo("ia.treino.cancelar", [], treinoStatus, treinoFalhou);
+}
+func checkpointPronto(dadosCheckpoint) {
+    app.valor("treino-checkpoint", json.stringify(dadosCheckpoint));
+}
+func exportarTreino() {
+    app.nativo("ia.treino.exportar", [], checkpointPronto, treinoFalhou);
+}
+
+func previsaoCheckpointPronta(resultadoCheckpoint) {
+    app.texto("treino-previsao", json.stringify(resultadoCheckpoint));
+}
+func falhouPrevisaoCheckpoint(erroCheckpoint) {
+    app.texto("treino-previsao", "Checkpoint rejeitado: " + erroCheckpoint);
+}
+func testarCheckpoint() {
+    app.texto("treino-previsao", "Conferindo checkpoint...");
+    app.nativo("ia.treino.preverCheckpoint", [
+        app.valor("treino-checkpoint"),
+        [
+            [- 1, - 1],
+            [- 1, 1],
+            [1, - 1],
+            [1, 1]
+        ]
+    ], previsaoCheckpointPronta, falhouPrevisaoCheckpoint);
+}
+
+app.motor("web");
+app.titulo("Complements AI | JLScript");
+app.ui({
+    pagina(id="pagina-apresentacao", rota="/") {
+        main(classe="apresentacao") {
+            small(classe="navLabel") = "JLScript • workspace local"
+                h1="Complements AI"
+                p(classe="intro") = "Converse com o modelo configurado no seu computador e veja a resposta enquanto ela chega."
+                p(classe="intro") = "Este preview usa uma sessão no host local. O operador pode proteger o acesso com senha."
+                button(id="abrir-chat-local", classe="primario",
+                    ir="pagina-chat") = "Abrir chat local"
+            }
+        }
+        pagina(id="pagina-login", rota="/login") {
+            main(classe="apresentacao") {
+                h1="Acesso ao preview"
+                p(classe="intro") = "Use a senha fornecida pelo operador deste host."
+                input(id="senha-preview", type="password", placeholder="Senha do preview")
+                button(id="entrar-preview", classe="primario", click=entrarPreview) = "Entrar"
+                p(id="erro-login", classe="erro") = ""
+                button(id="login-voltar", classe="contorno", ir="pagina-apresentacao") = "Voltar"
+            }
+        }
+        pagina(id="pagina-treino", rota="/treinar") {
+            main(classe="apresentacao") {
+                h1="Treino neural local"
+                p(classe="intro") = "Rede pequena de CPU. Cole um dataset com configuração JSON ou use o exemplo XOR."
+                button(id="treino-xor", classe="contorno",
+                    click=preencherExemploTreino) = "Usar exemplo XOR"
+                textarea(id="treino-dados", placeholder="Dataset e configuração em JSON")
+                row {
+                    button(id="iniciar-treino", classe="primario", disabled=true,
+                        click=iniciarTreino) = "Treinar"
+                    button(id="preparar-treino", classe="contorno", disabled=true,
+                        click=prepararTreino) = "Preparar pausado"
+                    button(id="pausar-treino", classe="contorno", disabled=true,
+                        click=pausarTreinoWeb) = "Pausar"
+                    button(id="retomar-treino", classe="contorno", disabled=true,
+                        click=retomarTreinoWeb) = "Retomar"
+                    button(id="cancelar-treino", classe="contorno", disabled=true,
+                        click=cancelarTreinoWeb) = "Cancelar treino"
+                    button(id="exportar-treino", classe="contorno", disabled=true,
+                        click=exportarTreino) = "Exibir checkpoint JSON"
+                }
+                p(id="treino-status") = "Consultando host..."
+                row {
+                    small="Época:" small(id="treino-epoca") = "-"
+                }
+                row {
+                    small="Perda inicial:" small(id="treino-loss-inicial") = "-"
+                }
+                row {
+                    small="Perda medida:" small(id="treino-loss") = "-"
+                }
+                row {
+                    small="Fração concluída:" small(id="treino-fracao") = "-"
+                }
+                textarea(id="treino-checkpoint",
+                    placeholder="Cole um checkpoint ou exporte o treino")
+                button(id="prever-checkpoint", classe="contorno",
+                    click=testarCheckpoint) = "Testar checkpoint XOR"
+                p(id="treino-previsao") = ""
+                button(id="treino-voltar", classe="contorno", ir="pagina-chat") = "Voltar ao chat"
+            }
+        }
+        pagina(id="pagina-chat", rota="/chat") {
+            main(classe="shell") {
+                aside(classe="sidebar") {
+                    row(classe="marca") {
+                        div(classe="logo") = "C"
+                        div {
+                            h2="Complements" small(classe="submarca") = "AI WORKSPACE"
+                        }
+                    }
+                    p(classe="navLabel") = "ESPAÇO DE TRABALHO"
+                    button(id="novo", classe="primario", disabled=true,
+                        click=novoChat) = "+ Nova conversa"
+                    button(id="sincronizar", classe="navBtn", disabled=true,
+                        click=sincronizar) = "Histórico da sessão"
+                    button(id="regenerar", classe="navBtn", disabled=true,
+                        click=regenerar) = "Regenerar resposta"
+                    button(id="toggleAjustes", classe="navBtn", click=ajustes) = "Configurações"
+                    button(id="sair-preview", classe="navBtn", hidden=true,
+                        click=sairPreview) = "Encerrar sessao"
+                    button(id="voltar-apresentacao", classe="navBtn",
+                        ir="pagina-apresentacao") = "Apresentação"
+                    button(id="abrir-treino", classe="navBtn",
+                        click=abrirTreino) = "Treinamento CPU"
+                    p(classe="navLabel") = "MODOS DE IA"
+                    button(classe="navBtn", click=modoNormal) = "Conversa geral"
+                    button(classe="navBtn", click=modoCodigo) = "Programação"
+                    button(classe="navBtn", click=modoEstudo) = "Estudo"
+                    button(classe="navBtn", click=modoCriativo) = "Criatividade"
+                    div(classe="sideCard") {
+                        small(classe="navLabel") = "MOTOR NATIVO"
+                        p(id="motor", classe="motor") = "Não conectado"
+                        p(id="modelo", classe="modelo") = "Selecione no terminal"
+                        button(id="conectar", classe="contorno",
+                            click=conectar) = "Conectar / atualizar"
+                    }
+                    div(classe="sideFoot") {
+                        small="POWERED BY JLSCRIPT"
+                        p="Sync V2 • Native Bridge"
+                    }
+                }
+                section(classe="workspace") {
+                    header(classe="topo") {
+                        div {
+                            small(classe="navLabel") = "SEU ASSISTENTE" h2(id="modoAtual") = "Conversa geral"
+                        }
+                        div(classe="statusBox") {
+                            span(id="nucleo-ia", classe="nucleo", style= {
+                                opacidade: brilhoNucleo,
+                                escala: escalaNucleo
+                            }) = "●"
+                            p(id="status") = "Conecte o motor" small(id="contador",
+                                classe="statusSub") = "0 turnos nesta sessão"
+                        }
+                    }
+                    section(id="ajustes", classe="ajustes", hidden=true) {
+                        h3="Configurações do motor"
+                        p(classe="muted") = "Somente os modelos permitidos pelo host aparecem nesta lista."
+                        div(id="modelo-escolha", classe="info", hidden=true) {
+                            label="Modelo permitido pelo host"
+                            select(id="modelo-opcoes") {
+                        }
+                        button(id="trocar-modelo", classe="contorno", disabled=true,
+                            click=trocarModelo) = "Trocar modelo e iniciar nova conversa"
+                    }
+                    div(classe="gridInfo") {
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Temperatura" p(id="temperatura",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Máx. tokens" p(id="tokens",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Contexto" p(id="contexto",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Timeout" p(id="tempo",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Memória" p(id="limite",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Mensagens" p(id="mensagensTotal",
+                                classe="infoValue") = "—"
+                        }
+                        div(classe="info") {
+                            small(classe="infoLabel") = "Bytes do histórico" p(id="bytesTotal",
+                                classe="infoValue") = "—"
+                        }
+                    }
+                    button(id="estatisticas", classe="contorno", disabled=true,
+                        click=stats) = "Atualizar estatísticas"
+                }
+                section(id="confirmacao", classe="confirmacao", hidden=true) {
+                    p="Iniciar outra conversa apaga os turnos da sessão atual."
+                    row {
+                        button(classe="primario",
+                            click=confirmarNovo) = "Limpar e continuar" button(classe="contorno",
+                            click=cancelarNovo) = "Cancelar"
+                    }
+                }
+                p(id="erro", classe="erro", hidden=true) = ""
+                section(id="conversa", classe="conversa") {
+                    div(id="boasVindas", classe="hero") {
+                        div(classe="orb") = "C"
+                        small(classe="kicker") = "INTELIGÊNCIA SEM COMPLICAÇÃO"
+                        h1="O que vamos criar hoje?"
+                        p(classe="intro") = "Converse, estude, desenvolva código e transforme ideias em projetos com seu próprio motor de IA."
+                        div(classe="sugestoes") {
+                            button(classe="sugestao", click=sugestaoCodigo) {
+                                strong="01  Programar" small(classe="sugSub") = "Construa um projeto passo a passo"
+                            }
+                            button(classe="sugestao", click=sugestaoEstudo) {
+                                strong="02  Aprender" small(classe="sugSub") = "Estude com exemplos e exercícios"
+                            }
+                            button(classe="sugestao", click=sugestaoIdeia) {
+                                strong="03  Criar" small(classe="sugSub") = "Organize ideias e novos projetos"
+                            }
+                            button(classe="sugestao", click=sugestaoTexto) {
+                                strong="04  Escrever" small(classe="sugSub") = "Melhore textos e explicações"
+                            }
+                        }
+                    }
+                    div(id="historico", classe="historico") {
+                }
+                div(id="espera", classe="espera", hidden=true) {
+                    small(classe="autor") = "SOLICITAÇÃO EM ANDAMENTO"
+                    p(id="pedido", classe="textoUsuario") = "Conectando..."
+                    p(id="respostaParcial", classe="markdown") = ""
+                    div(id="esqueleto", classe="esqueleto") = "Gerando resposta..."
+                }
+            }
+            footer(classe="rodape") {
+                div(classe="composer") {
+                    textarea(id="entrada", placeholder="Envie uma mensagem para Complements AI...",
+                        ariaLabel="Mensagem")
+                    row(classe="acoes") {
+                        button(classe="navBtn", click=limparEntrada) = "Limpar entrada"
+                        button(id="cancelar-resposta", classe="contorno", disabled=true,
+                            click=cancelarResposta) = "Cancelar resposta"
+                        button(id="enviar", classe="primario", disabled=true,
+                            click=enviar) = "Enviar mensagem"
+                    }
+                }
+                small(classe="aviso") = "IA pode cometer erros. Revise informações importantes. A sessão roda no host local."
+            }
+        }
+    }
+}
+});
+app.style({
+    .apresentacao {
+        minHeight="100vh"; display="flex"; flexDirection="column"; justifyContent="center"; alignItems="center"; gap=16px; padding=24px; textAlign="center"; fundo="radial-gradient(ellipse at 50% 18%,#301A52,#050505 69%)"; cor="#F5F5F7"; fonte="system-ui, sans-serif"
+        }
+        .shell {
+            display="grid"; gridTemplateColumns="258px minmax(0,1fr)"; height="100vh"; fundo="#050505"; cor="#F5F5F7"; fonte="system-ui, sans-serif"; overflow="hidden"; responsive= {
+                mobile: {
+                    gridTemplateColumns: "1fr",
+                    height: "auto",
+                    minHeight: "100vh",
+                    overflow: "visible"
+                }
+            }
+        }
+        .sidebar {
+            fundo="linear-gradient(155deg,#101014,#080808)"; padding="24px 16px"; display="flex"; flexDirection="column"; gap=10px; overflowY="auto"; border="1px solid #24242A"; responsive= {
+                mobile: {
+                    padding: "12px",
+                    flexDirection: "row",
+                    flexWrap: "wrap",
+                    alignItems: "center"
+                }
+            }
+        }
+        .marca {
+            alignItems="center"; margin="0 0 22px"; gap=12px
+        }
+        .logo {
+            fundo="linear-gradient(140deg,#E83D89,#7854F5,#2CD5E9)"; width=44px; height=44px; raio=14px; display="grid"; alignItems="center"; textAlign="center"; fontWeight=800; fontSize=24px; boxShadow="0 0 26px rgba(123,77,245,0.35)"
+        }
+        h2 {
+            margin=0; fontSize=18px
+        }
+        h3 {
+            margin="0 0 10px"
+        }
+        p {
+            margin=0; lineHeight=1.6
+        }
+        .submarca {
+            cor="#A8A0C8"; letterSpacing="2px"; fontSize=10px
+        }
+        .navLabel {
+            cor="#938BB0"; fontSize=10px; letterSpacing="1.4px"; fontWeight=700
+        }
+        button {
+            cor="#F5F5F7"; fundo="#151518"; border="1px solid #302B45"; raio=12px; padding="12px 14px"; fontSize=13px; fontWeight=600; transition="background 160ms ease, transform 160ms ease"; hover= {
+                fundo: "#2B2443",
+                transform: "translateY(-1px)"
+            }; disabled= { opacity: 0.45, cursor: "not-allowed" }
+        }
+        .primario {
+            fundo="linear-gradient(110deg,#794CF5,#BD439E)"; border="1px solid #B18AFA"; cor="#FFFFFF"
+        }
+        .navBtn {
+            textAlign="left"; fundo="#101012"
+        }
+        .contorno {
+            fundo="#171528"; border="1px solid #51416F"
+        }
+        .sideCard {
+            margin="20px 0 0"; padding=14px; raio=15px; fundo="#111114"; border="1px solid #322A48"; display="flex"; flexDirection="column"; gap=8px
+        }
+        .motor {
+            cor="#61E5D8"; fontWeight=700
+        }
+        .modelo {
+            cor="#B9B1D1"; fontSize=12px; overflowWrap="anywhere"
+        }
+        .sideFoot {
+            margin="auto 0 0"; padding=12px; cor="#8E85AA"; fontSize=11px; responsive= { mobile: { display: "none" } }
+        }
+        .workspace {
+            display="flex"; flexDirection="column"; minWidth=0; minHeight=0; fundo="radial-gradient(ellipse at 50% 0%,#191024,#050505 65%)"
+        }
+        .topo {
+            display="flex"; alignItems="center"; justifyContent="space-between"; gap=12px; padding="19px 28px"; border="1px solid #252239"; fundo="rgba(15,13,26,0.82)"; backdropFilter="blur(16px)"
+        }
+        .statusBox {
+            textAlign="right"; fontSize=12px; cor="#65DCCD"
+        }
+        .nucleo {
+            display="inline-block"; cor="#AF99FF"; fontSize=22px
+        }
+        .statusSub {
+            cor="#9F97B8"
+        }
+        .conversa {
+            flex="1 1 auto"; minHeight=0; overflowY="auto"; padding="28px clamp(20px,8vw,120px)"; scrollBehavior="smooth"; responsive= {
+                mobile: {
+                    minHeight: "60vh",
+                    maxHeight: "75vh",
+                    padding: "20px 14px"
+                }
+            }
+        }
+        .hero {
+            textAlign="center"; padding="32px 0"; display="flex"; flexDirection="column"; alignItems="center"; gap=16px
+        }
+        .orb {
+            width=86px; height=86px; raio=28px; fundo="linear-gradient(145deg,#F45A87,#8455F9,#26C9E0)"; fontSize=48px; fontWeight=800; display="grid"; alignItems="center"; boxShadow="0 0 65px rgba(143,76,244,0.45)"
+        }
+        .kicker {
+            cor="#BF9EFF"; letterSpacing="2px"; fontSize=11px; fontWeight=700
+        }
+        h1 {
+            fontSize="clamp(26px,4vw,46px)"; margin=0; letterSpacing="-1.5px"
+        }
+        .intro {
+            cor="#B5ADC9"; maxWidth=540px; fontSize=15px
+        }
+        .sugestoes {
+            display="grid"; gridTemplateColumns="repeat(2,minmax(0,1fr))"; width="100%"; maxWidth=620px; gap=12px; margin="12px 0"; responsive= { mobile: { gridTemplateColumns: "1fr" } }
+        }
+        .sugestao {
+            display="flex"; flexDirection="column"; textAlign="left"; gap=8px; padding=20px; fundo="rgba(29,24,47,0.84)"; border="1px solid #403257"
+        }
+        .sugSub {
+            cor="#B2A8CC"; fontWeight=400
+        }
+        .historico {
+            display="flex"; flexDirection="column"; gap=23px
+        }
+        .linhaUsuario {
+            display="flex"; justifyContent="flex-end"
+        }
+        .usuario {
+            maxWidth="85%"; padding=16px; raio=17px; fundo="linear-gradient(135deg,#241638,#16131D)"; border="1px solid #563C83"
+        }
+        .autor {
+            cor="#C7B3F5"; fontSize=10px; letterSpacing="1.4px"; fontWeight=700
+        }
+        .textoUsuario {
+            whiteSpace="pre-wrap"; overflowWrap="anywhere"; lineHeight=1.7
+        }
+        .linhaIA {
+            display="flex"; gap=12px; alignItems="flex-start"
+        }
+        .avatarMini {
+            width=35px; height=35px; flexShrink=0; raio=11px; fundo="linear-gradient(130deg,#994BF7,#33BFD5)"; display="grid"; alignItems="center"; textAlign="center"; fontWeight=800
+        }
+        .assistente {
+            flex=1; minWidth=0; padding="6px 0"
+        }
+        .autorIA {
+            cor="#69DBD9"; fontSize=10px; letterSpacing="1.4px"; fontWeight=700
+        }
+        .markdown {
+            lineHeight=1.8; overflowWrap="anywhere"; fontSize=15px
+        }
+        pre {
+            fundo="#12101E"; border="1px solid #342B4A"; raio=12px; padding=14px; overflowX="auto"; whiteSpace="pre"
+        }
+        code {
+            fonte="Consolas, monospace"; cor="#D6C5FF"
+        }
+        .espera {
+            margin="24px 0"; padding=16px; raio=15px; fundo="#211B35"; border="1px solid #443460"
+        }
+        .esqueleto {
+            height=55px; margin="12px 0 0"
+        }
+        .rodape {
+            padding="12px 24px 18px"; fundo="rgba(12,11,20,0.92)"; display="flex"; flexDirection="column"; alignItems="center"; gap=9px
+        }
+        .composer {
+            width="100%"; maxWidth=850px; padding=12px; fundo="#111114"; border="1px solid #45365E"; raio=20px; boxShadow="0 12px 36px rgba(0,0,0,0.25)"
+        }
+        textarea {
+            width="100%"; minHeight=76px; maxHeight=200px; resize="vertical"; fundo="#111114"; cor="#F5F0FF"; border=0; outline="none"; padding=12px; fonte="system-ui, sans-serif"; fontSize=15px
+        }
+        .acoes {
+            justifyContent="space-between"; alignItems="center"
+        }
+        .aviso {
+            cor="#9289AB"; fontSize=11px; textAlign="center"
+        }
+        .ajustes {
+            fundo="#191526"; padding=18px; border="1px solid #42345C"; maxHeight="38vh"; overflowY="auto"
+        }
+        .muted {
+            cor="#B5ABC9"; fontSize=13px
+        }
+        .gridInfo {
+            display="grid"; gridTemplateColumns="repeat(auto-fit,minmax(125px,1fr))"; gap=8px; margin="12px 0"
+        }
+        .info {
+            fundo="#231D35"; raio=10px; padding=10px
+        }
+        .infoLabel {
+            cor="#B9A7D9"
+        }
+        .infoValue {
+            fontWeight=700
+        }
+        .erro {
+            fundo="#3A2031"; border="1px solid #9A465F"; cor="#FFC4D0"; padding=12px; overflowWrap="anywhere"
+        }
+        .confirmacao {
+            fundo="#30213D"; padding=14px; display="flex"; flexDirection="column"; gap=10px
+        }
+    });
+app.protegerPagina("pagina-chat", "pagina-login");
+app.protegerPagina("pagina-treino", "pagina-login");
+app.iniciar("pagina-apresentacao");
+app.abrir();
+app.ocultar("espera");
+app.nativo("auth.status", [], acessoPronto, falhaAcesso);
+conectar();

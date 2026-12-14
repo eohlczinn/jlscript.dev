@@ -1,0 +1,12 @@
+async func loadUsers() {
+    try {
+        let response = await api.get("http://127.0.0.1:8787/users")
+        show(response.data)
+        return response.data
+    } catch (failure) {
+        show(failure.message)
+    } finally {
+        show("Finished")
+    }
+}
+loadUsers()

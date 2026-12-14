@@ -1,0 +1,45 @@
+{
+  "original_files": 506,
+  "src_files": 509,
+  "modified_files": 19,
+  "new_files": 3,
+  "removed_files": 0,
+  "style_schema_names_including_aliases": 561,
+  "ui_schema_names_including_existing_and_capability_gated": 146,
+  "icon_count": 51,
+  "utility_base_classes": 1006,
+  "new_imports": [
+    "icons",
+    "jlswind",
+    "assets",
+    "motion",
+    "vector"
+  ],
+  "metadata_api_entries_including_aliases_and_compiler_duplicate": 84,
+  "modified": [
+    "src/application/cli/developer_engine.hpp",
+    "src/application/cli/jls_cli.cpp",
+    "src/application/cli/jls_cli_build.cpp",
+    "src/runtime/core/builtin.cpp",
+    "src/runtime/interpreter/ui.cpp",
+    "src/runtime/modules/official_modules.cpp",
+    "src/std/compiler/compiler_module.cpp",
+    "src/std/ia/ia_module.cpp",
+    "src/std/process/process_module.cpp",
+    "src/std/style/style_schema.cpp",
+    "src/std/ui/ui_module.cpp",
+    "src/std/ui/ui_renderer.hpp",
+    "src/std/ui/ui_schema.cpp",
+    "src/std/ui/ui_web_document.cpp",
+    "src/std/ui/ui_web_document.hpp",
+    "src/tooling/build/build_manager.cpp",
+    "src/tooling/build/build_manager.hpp",
+    "src/tooling/language/generated/native_completion.hpp",
+    "src/tooling/language/native_metadata.cpp"
+  ],
+  "added": [
+    "src/std/universal/metadata.hpp",
+    "src/std/universal/modules.hpp",
+    "src/std/universal/visual.hpp"
+  ]
+}

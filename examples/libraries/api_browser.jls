@@ -1,0 +1,14 @@
+// jls run examples/libraries/api_browser.jls
+// Ctrl+C ou app.parar()/stop() encerra o servidor, não apenas fechar a aba.
+import #api
+va app = api.servidor()
+app.pegar("/", func(req, res) {
+    res.enviar("Olá! API JLScript real na porta 3000.")
+    })
+app.get("/status", func(req, res) {
+    res.json({ status: "online", language: "JLScript" })
+    })
+app.listen(3000, func() {
+    mostrar("Servidor pronto para atender.")
+    })
+app.abrirNavegador()

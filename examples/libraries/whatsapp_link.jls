@@ -1,0 +1,9 @@
+import #whatsapp
+// Apenas prepara o link: não envia mensagem nem abre o navegador.
+va telefone = chat("Telefone autorizado com DDI: ")
+va texto = "Olá! Estou usando JLScript."
+va endereco = whatsapp.link(telefone, texto)
+mostrar(endereco)
+// Para abrir/preencher uma conversa e confirmar o envio no aplicativo:
+// whatsapp.abrirConversa(telefone, texto)
+// Em inglês: whatsapp.openChat(telefone, texto).

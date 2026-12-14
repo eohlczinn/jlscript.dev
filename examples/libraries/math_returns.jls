@@ -1,0 +1,10 @@
+import #math
+va raiz = math.raiz(81)
+va media = math.media([5, 10, 15, 20])
+va produto = math.produtoEscalar([1, 2, 3], [4, 5, 6])
+va determinante = math.determinante([[1, 2], [3, 4]])
+mostrar(raiz)
+mostrar(media)
+mostrar(produto)
+mostrar(determinante)
+mostrar(math.PI)

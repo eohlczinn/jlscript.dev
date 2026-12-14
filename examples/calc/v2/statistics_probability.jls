@@ -1,0 +1,6 @@
+import #calc
+mostrar(calc.estatistica.percentil([10, 20, 30, 40], 25))
+mostrar(calc.estatistica.regressaoPolinomial([- 2, - 1, 0, 1, 2], [9, 2, 1, 6, 17], 2))
+mostrar(calc.estatistica.intervaloMediaNormal([10, 10, 10, 10], 2))
+mostrar(calc.probabilidade.normalQuantil(0.975))
+mostrar(calc.probabilidade.amostrarNormal(0, 1, 5, 42))

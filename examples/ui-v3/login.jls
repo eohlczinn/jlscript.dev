@@ -1,0 +1,87 @@
+import [#ui, #style]
+va app = ui.janela()
+app.motor("web")
+app.titulo("JLScript UI V3 — Acesso")
+va email = ""
+va senha = ""
+func emailMudou(evento) {
+    email = evento.value
+}
+func senhaMudou(evento) {
+    senha = evento.value
+}
+func validarAcesso(evento) {
+    se (!email.contem("@")) {
+        app.texto("status", "Informe um email válido.");
+        retorne
+    }
+    se (senha.tamanho() < 6) {
+        app.texto("status", "Use pelo menos seis caracteres.");
+        retorne
+    }
+    app.texto("status", "Campos validados. Este formulário é uma demonstração local.")
+}
+app.ui({
+    main(class="page") {
+        h1="Bem-vindo ao JLScript"
+            p="Uma interface nativa da linguagem, com apresentação moderna."
+            form(class="card", submit=validarAcesso) {
+                label(for="email") = "Email"
+                input(id="email", type="email", placeholder="voce@exemplo.com", input=emailMudou,
+                    required)
+                label(for="senha") = "Senha"
+                input(id="senha", type="password", placeholder="Pelo menos 6 caracteres",
+                    input=senhaMudou, required)
+                button(type="submit") = "Validar formulário"
+                p(id="status", class="muted") = "Os dados permanecem nesta janela."
+            }
+        }
+    })
+
+app.style({
+    body {
+        margem: 0px; fundo: "#0b0c10"; cor: "#ececf4"; fonte: "Segoe UI, sans-serif"; tamanhoFonte: 16px; alturaLinha: 1.5em
+        }
+        .page {
+            largura: 90 %; maxLargura: 1160px; margem: [30px, "auto"]; padding: 20px
+        }
+        h1 {
+            tamanhoFonte: 2.5rem; margem: [0px, 0px, 8px, 0px]
+        }
+        h2 {
+            tamanhoFonte: 1.4rem
+        }
+        p {
+            cor: "#b8bbce"
+        }
+        .card {
+            fundo: "#171923"; borda: "1px solid #2b2f40"; raio: 18px; padding: 24px; sombra: "0 12px 36px rgba(0,0,0,0.18)"
+        }
+        button {
+            fundo: "#bd93f9"; cor: "#161022"; borda: "0px solid transparent"; raio: 10px; padding: [
+                12px,
+                20px
+            ]; pesoFonte: 600; cursor: "pointer"; transicao: "background 160ms ease, transform 160ms ease"
+        }
+        button: hover {
+            fundo: "#d0b1ff"; transform: "translateY(-2px)"
+        }
+        button: focus {
+            borda: "2px solid #8be9fd"
+        }
+        input {
+            largura: 100 %; padding: 12px; margem: [
+                8px,
+                0px,
+                16px,
+                0px
+            ]; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        textarea {
+            largura: 100 %; padding: 12px; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        .muted {
+            cor: "#8990a8"; tamanhoFonte: 0.9rem
+        }
+    })
+app.abrir()

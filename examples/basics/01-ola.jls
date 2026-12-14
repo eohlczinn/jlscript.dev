@@ -1,0 +1,7 @@
+// Primeiro programa com variáveis em português e inglês.
+
+va nome = "JLScript"
+mostrar("Ola, " + nome + "!")
+
+let saudacao = 'Ola, mundo'
+mostrar(saudacao)

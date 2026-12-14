@@ -1,0 +1,71 @@
+import [#ui, #style]
+va app = ui.janela()
+va angulo = 0
+func girarCubo() {
+    if (angulo == 0) {
+        angulo = 180
+    } else {
+        angulo = 0
+    }
+}
+app.motor("web")
+app.ui({
+    pagina(id="pagina-inicio", rota="/") {
+        h1(id="contador") = "Cubo de seis faces"
+            div(classe="palco") {
+                div(id="cubo", classe="cubo", style= {
+                    espaco: {
+                        rotacaoY: angulo,
+                        perspectiva: 480
+                    }
+                }) {
+                    div(id="cubo-frente", classe="face", style= {
+                        espaco: { z: 50 },
+                        fundo: "#A177EF"
+                    }) = "Frente"
+                    div(id="cubo-fundo", classe="face", style= {
+                        espaco: { z: - 50, rotacaoY: 180 },
+                        fundo: "#49B3CC"
+                    }) = "Fundo"
+                    div(id="cubo-direita", classe="face", style= {
+                        espaco: { x: 50, rotacaoY: 90 },
+                        fundo: "#E56C9E"
+                    }) = "Direita"
+                    div(id="cubo-esquerda", classe="face", style= {
+                        espaco: {
+                            x: - 50,
+                            rotacaoY: - 90
+                        },
+                        fundo: "#A891F0"
+                    }) = "Esquerda"
+                    div(id="cubo-superior", classe="face", style= {
+                        espaco: {
+                            y: - 50,
+                            rotacaoX: 90
+                        },
+                        fundo: "#91CADF"
+                    }) = "Superior"
+                    div(id="cubo-inferior", classe="face", style= {
+                        espaco: {
+                            y: 50,
+                            rotacaoX: - 90
+                        },
+                        fundo: "#C883B2"
+                    }) = "Inferior"
+                }
+            }
+            button(id="girar-cubo", click=girarCubo) = "Girar cubo"
+        }
+    })
+app.style({
+    .palco {
+        padding=35px; width=180px; fundo="#161321"
+        }
+        .cubo {
+            position="relative"; width=100px; height=100px; transformStyle="preserve-3d"
+        }
+        .face {
+            position="absolute"; top=0px; left=0px; width=100px; height=100px; display="flex"; alignItems="center"; justifyContent="center"; backfaceVisibility="hidden"; cor="#14121B"
+        }
+    })
+app.abrir()

@@ -1,0 +1,13 @@
+import #calc
+mostrar(calc.avaliar("2 * (5 + 3)^2"))
+mostrar(calc.simplificar("2*x + 3*x"))
+mostrar(calc.equacao("x^2 - 5*x + 6 = 0"))
+mostrar(calc.determinante([[4, 2], [3, 1]]))
+mostrar(calc.mdc(48, 18))
+mostrar(calc.unidades.converter(5, "km", "m"))
+mostrar([10, 20, 30, 40]
+    >> calc.estatistica.media
+    >> multiplicar(2))
+mostrar(calc.somar(calc.decimal("0.1"), calc.decimal("0.2")))
+mostrar(calc.derivar("x^3 + 2*x", "x"))
+mostrar(calc.integralNumerica("x^2", "x", 0, 3))

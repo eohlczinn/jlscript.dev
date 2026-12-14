@@ -1,0 +1,49 @@
+import [#ui, #style]
+va app = ui.janela()
+app.motor("web")
+app.titulo("Painel de orçamento")
+va renda = 2000
+va despesas = 0
+func atualizar() {
+    app.texto("saldo", "R$ " + str(renda - despesas))
+    app.texto("despesas", "R$ " + str(despesas))
+}
+func registrar(evento) {
+    despesas = despesas + 50;
+    atualizar()
+}
+func reiniciar(evento) {
+    despesas = 0;
+    atualizar()
+}
+app.ui({
+    main(class="page") {
+        h1="Orçamento mensal"
+            section(class="card") {
+                p="Renda inicial"; h2="R$ 2000"
+            }
+            section(class="card") {
+                p="Despesas"; h2(id="despesas") = "R$ 0"
+            }
+            section(class="card") {
+                p="Saldo"; h2(id="saldo") = "R$ 2000"
+            }
+            button(click=registrar) = "Registrar R$ 50"
+            button(click=reiniciar) = "Reiniciar"
+        }
+    })
+app.style({
+    body {
+        margem: 0px; fundo: "#0b0c10"; cor: "#ececf4"; fonte: "Segoe UI, sans-serif"
+        }
+        .page {
+            largura: 90 %; maxLargura: 800px; margem: [20px, "auto"]; padding: 20px
+        }
+        .card {
+            fundo: "#171923"; raio: 18px; padding: 16px; margem: [12px, 0px]
+        }
+        button {
+            fundo: "#8be9fd"; cor: "#101018"; raio: 8px; padding: 12px; margem: [5px, 4px]
+        }
+    })
+app.abrir()

@@ -1,0 +1,115 @@
+{
+  "name": "JLScript Neon",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "editor.background": "#101014",
+    "editor.foreground": "#F8F8F2",
+    "sideBar.background": "#15151E",
+    "activityBar.background": "#101014",
+    "activityBar.foreground": "#8BE9FD",
+    "statusBar.background": "#191922",
+    "editorCursor.foreground": "#8BE9FD",
+    "editor.selectionBackground": "#42345D",
+    "editorSuggestWidget.background": "#191922",
+    "editorSuggestWidget.selectedBackground": "#38304D",
+    "focusBorder": "#BD93F9"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#9090A2"
+      }
+    },
+    {
+      "scope": "keyword.control",
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "scope": "keyword.operator",
+      "settings": {
+        "foreground": "#8BE9FD"
+      }
+    },
+    {
+      "scope": "storage",
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "scope": "string",
+      "settings": {
+        "foreground": "#50FA7B"
+      }
+    },
+    {
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#FFB86C"
+      }
+    },
+    {
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#A9CCFF"
+      }
+    },
+    {
+      "scope": "support.function",
+      "settings": {
+        "foreground": "#77DDF7"
+      }
+    },
+    {
+      "scope": "variable",
+      "settings": {
+        "foreground": "#F8F8F2"
+      }
+    },
+    {
+      "scope": "entity.name.type",
+      "settings": {
+        "foreground": "#BD93F9"
+      }
+    },
+    {
+      "scope": "support.module",
+      "settings": {
+        "foreground": "#BD93F9"
+      }
+    },
+    {
+      "scope": "variable.parameter",
+      "settings": {
+        "foreground": "#F1FA8C"
+      }
+    },
+    {
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#F1FA8C"
+      }
+    }
+  ],
+  "semanticTokenColors": {
+    "function": "#A9CCFF",
+    "method": "#77DDF7",
+    "keyword": "#FF5555",
+    "parameter": "#F1FA8C",
+    "variable": "#F8F8F2",
+    "string": "#50FA7B",
+    "number": "#FFB86C",
+    "operator": "#8BE9FD",
+    "type": "#BD93F9",
+    "function.defaultLibrary": "#77DDF7",
+    "variable.readonly": "#F1FA8C",
+    "property": "#D3BFEE",
+    "namespace": "#BD93F9",
+    "type.defaultLibrary": "#D4ACFF",
+    "comment": "#9090A2"
+  }
+}

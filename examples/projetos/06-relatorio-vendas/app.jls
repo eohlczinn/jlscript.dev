@@ -1,0 +1,29 @@
+va linhas = arquivo.lerLinhas("vendas.csv")
+va total = 0
+va aceitas = 0
+va rejeitadas = 0
+for (va i = 1; i < linhas.tamanho(); i = i + 1) {
+    va linha = linhas[i].aparar()
+    se (!linha.vazio()) {
+        va campos = linha.dividir(",")
+        se (campos.tamanho() == 3) {
+            se (campos[1].eInteiro() && campos[2].eInteiro()) {
+                va quantidade = int(campos[1])
+                va preco = int(campos[2])
+                se (quantidade > 0 && preco >= 0) {
+                    total = total + quantidade * preco
+                    aceitas = aceitas + 1
+                } senao {
+                    rejeitadas = rejeitadas + 1
+                }
+            } senao {
+                rejeitadas = rejeitadas + 1
+            }
+        } senao {
+            rejeitadas = rejeitadas + 1
+        }
+    }
+}
+va texto = "Vendas válidas: " + str(aceitas) + "\nLinhas rejeitadas: " + str(rejeitadas) + "\nFaturamento em centavos: " + str(total)
+arquivo.escrever("relatorio-vendas.txt", texto)
+mostrar(texto)

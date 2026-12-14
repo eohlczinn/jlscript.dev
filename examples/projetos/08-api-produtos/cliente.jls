@@ -1,0 +1,11 @@
+fluxo func testar() {
+    tenta {
+        va res = aguarda api("http://127.0.0.1:8787/produtos").get()
+        mostrar(res.status)
+        mostrar(res.dados)
+    }
+    pegar(falha) {
+        mostrar(falha.mensagem)
+    }
+}
+testar()

@@ -1,0 +1,15 @@
+import [#json, #fs]
+
+va caminho = fs.temporario()
+tenta {
+    fs.escrever(caminho, json.texto({ usuario: { nome: "Lucas" }, itens: [] }, {
+        formatado: true,
+        ordenarChaves: true
+    }))
+    va dados = json.ler(fs.ler(caminho))
+    json.definir(dados, "usuario.nome", "Ana")
+    mostrar(json.obter(dados, "usuario.nome"))
+    mostrar(json.minificar(dados))
+} finalmente {
+    fs.remover(caminho)
+}

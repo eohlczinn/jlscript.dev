@@ -1,0 +1,26 @@
+va numeros = [10, 20, 30]
+numeros.adicionar(40, 50, 60)
+numeros.remover(10, 30)
+mostrar(numeros)
+
+va intervalo = [10, 20, 30, 40, 50]
+va removidos = intervalo.substituirEm(1, 2, 200, 300, 400)
+mostrar(intervalo)
+mostrar(removidos)
+intervalo.atualizarEm([[0, 100], [4, 4000]])
+mostrar(intervalo)
+
+va origem = [5, 10, 15]
+va resultado = origem
+>> adicionar(20, 25)
+>> filtrar(func(n) {
+    retorne n >= 10
+    })
+>> ordenar()
+mostrar(resultado)
+mostrar(origem)
+
+va usuario = { nome: "Lucas", idade: 19 }
+usuario.atualizar({ nome: "Lucas Silva", idade: 20, ativo: true })
+usuario.remover("idade", "ativo")
+mostrar(usuario)

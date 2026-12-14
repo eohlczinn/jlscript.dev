@@ -1,0 +1,17 @@
+titulo("Teste da biblioteca padrao")
+
+mostrarSucesso("JLScript pronta")
+mostrarAviso("Este e um aviso")
+mostrarErro("Este e um exemplo de erro visual")
+carregando("Preparando dados")
+progresso(3, 4)
+
+va inteiro = int("42")
+va decimal = float("3.14")
+va texto = str(inteiro)
+va ativo = bool(texto)
+
+mostrar(inteiro)
+mostrar(decimal)
+mostrar(texto)
+mostrar(ativo)

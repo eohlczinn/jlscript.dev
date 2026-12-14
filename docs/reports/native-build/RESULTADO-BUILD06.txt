@@ -1,0 +1,318 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpas2pi1p_/build
+ninja: Entering directory `build'
+[1/3] Building CXX object CMakeFiles/jls.dir/src/core/part.cpp.o
+[2/3] Building CXX object CMakeFiles/jls.dir/src/core/main.cpp.o
+[3/3] Linking CXX executable jls
+Existing objects verified: True
+Imported 4 tasks into /tmp/tmpas2pi1p_/jls-native-build.plan
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 171 hashes calculados | 1 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 0 executadas | 3 cache | 18 ms
+release 5
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 2 hashes calculados | 170 reutilizados | modo rapido (metadados)
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 0 executadas | 3 cache | 3 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 171 hashes calculados | 1 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 0 executadas | 3 cache | 16 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: debug | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[#####---------------]  25% BUILD main.cpp (1/4) | 0s
+[#####---------------]  25% BUILD part.cpp (1/4) | 0s
+[##########----------]  50% OK part.cpp (2/4) | 0s
+[###############-----]  75% OK main.cpp (3/4) | 0s
+[###############-----]  75% BUILD jls (3/4) | 0s
+[####################] 100% OK jls (4/4) | 0s
+[CACHE] 171 hashes calculados | 171 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 3 executadas | 0 cache | 420 ms
+debug 5
+There are 37 section headers, starting at offset 0xfa60:
+
+Section Headers:
+  [Nr] Name              Type             Address           Offset
+       Size              EntSize          Flags  Link  Info  Align
+  [ 0]                   NULL             0000000000000000  00000000
+       0000000000000000  0000000000000000           0     0     0
+  [ 1] .note.gnu.pr[...] NOTE             0000000000000350  00000350
+       0000000000000020  0000000000000000   A       0     0     8
+  [ 2] .note.gnu.bu[...] NOTE             0000000000000370  00000370
+       0000000000000024  0000000000000000   A       0     0     4
+  [ 3] .interp           PROGBITS         0000000000000394  00000394
+       000000000000001c  0000000000000000   A       0     0     1
+  [ 4] .gnu.hash         GNU_HASH         00000000000003b0  000003b0
+       0000000000000028  0000000000000000   A       5     0     8
+  [ 5] .dynsym           DYNSYM           00000000000003d8  000003d8
+       00000000000000f0  0000000000000018   A       6     1     8
+  [ 6] .dynstr           STRTAB           00000000000004c8  000004c8
+       000000000000011b  0000000000000000   A       0     0     1
+  [ 7] .gnu.version      VERSYM           00000000000005e4  000005e4
+       0000000000000014  0000000000000002   A       5     0     2
+  [ 8] .gnu.version_r    VERNEED          00000000000005f8  000005f8
+       0000000000000060  0000000000000000   A       6     2     8
+  [ 9] .rela.dyn         RELA             0000000000000658  00000658
+       00000000000000d8  0000000000000018   A       5     0     8
+  [10] .rela.plt         RELA             0000000000000730  00000730
+       0000000000000030  0000000000000018  AI       5    24     8
+  [11] .init             PROGBITS         0000000000001000  00001000
+       0000000000000017  0000000000000000  AX       0     0     4
+  [12] .plt              PROGBITS         0000000000001020  00001020
+       0000000000000030  0000000000000010  AX       0     0     16
+  [13] .plt.got          PROGBITS         0000000000001050  00001050
+       0000000000000008  0000000000000008  AX       0     0     8
+  [14] .text             PROGBITS         0000000000001060  00001060
+       0000000000000143  0000000000000000  AX       0     0     16
+  [15] .fini             PROGBITS         00000000000011a4  000011a4
+       0000000000000009  0000000000000000  AX       0     0     4
+  [16] .rodata           PROGBITS         0000000000002000  00002000
+       0000000000000010  0000000000000000   A       0     0     4
+  [17] .eh_frame_hdr     PROGBITS         0000000000002010  00002010
+       0000000000000034  0000000000000000   A       0     0     4
+  [18] .eh_frame         PROGBITS         0000000000002048  00002048
+       00000000000000cc  0000000000000000   A       0     0     8
+  [19] .note.ABI-tag     NOTE             0000000000002114  00002114
+       0000000000000020  0000000000000000   A       0     0     4
+  [20] .init_array       INIT_ARRAY       0000000000003dc0  00002dc0
+       0000000000000008  0000000000000008  WA       0     0     8
+  [21] .fini_array       FINI_ARRAY       0000000000003dc8  00002dc8
+       0000000000000008  0000000000000008  WA       0     0     8
+  [22] .dynamic          DYNAMIC          0000000000003dd0  00002dd0
+       00000000000001f0  0000000000000010  WA       6     0     8
+  [23] .got              PROGBITS         0000000000003fc0  00002fc0
+       0000000000000028  0000000000000008  WA       0     0     8
+  [24] .got.plt          PROGBITS         0000000000003fe8  00002fe8
+       0000000000000028  0000000000000008  WA       0     0     8
+  [25] .data             PROGBITS         0000000000004010  00003010
+       0000000000000010  0000000000000000  WA       0     0     8
+  [26] .bss              NOBITS           0000000000004040  00003020
+       0000000000000118  0000000000000000  WA       0     0     64
+  [27] .comment          PROGBITS         0000000000000000  00003020
+       000000000000001f  0000000000000001  MS       0     0     1
+  [28] .debug_aranges    PROGBITS         0000000000000000  0000303f
+       0000000000000060  0000000000000000           0     0     1
+  [29] .debug_info       PROGBITS         0000000000000000  0000309f
+       0000000000004ec3  0000000000000000           0     0     1
+  [30] .debug_abbrev     PROGBITS         0000000000000000  00007f62
+       000000000000074d  0000000000000000           0     0     1
+  [31] .debug_line       PROGBITS         0000000000000000  000086af
+       00000000000001c3  0000000000000000           0     0     1
+  [32] .debug_str        PROGBITS         0000000000000000  00008872
+       0000000000006607  0000000000000001  MS       0     0     1
+  [33] .debug_line_str   PROGBITS         0000000000000000  0000ee79
+       0000000000000344  0000000000000001  MS       0     0     1
+  [34] .symtab           SYMTAB           0000000000000000  0000f1c0
+       0000000000000420  0000000000000018          35    22     8
+  [35] .strtab           STRTAB           0000000000000000  0000f5e0
+       0000000000000312  0000000000000000           0     0     1
+  [36] .shstrtab         STRTAB           0000000000000000  0000f8f2
+       000000000000016a  0000000000000000           0     0     1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)
+=== JLScript Native Build ===
+Target: jls | Perfil: debug | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 169 hashes calculados | 1 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 0 executadas | 3 cache | 19 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: development | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[#####---------------]  25% BUILD main.cpp (1/4) | 0s
+[#####---------------]  25% BUILD part.cpp (1/4) | 0s
+[##########----------]  50% OK part.cpp (2/4) | 0s
+[###############-----]  75% OK main.cpp (3/4) | 0s
+[###############-----]  75% BUILD jls (3/4) | 0s
+[####################] 100% OK jls (4/4) | 0s
+[CACHE] 171 hashes calculados | 171 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 3 executadas | 0 cache | 421 ms
+debug 5
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[#####---------------]  25% BUILD main.cpp (1/4) | 0s
+[#####---------------]  25% BUILD part.cpp (1/4) | 0s
+[##########----------]  50% OK part.cpp (2/4) | 0s
+[###############-----]  75% OK main.cpp (3/4) | 0s
+[###############-----]  75% BUILD jls (3/4) | 0s
+[####################] 100% OK jls (4/4) | 0s
+[CACHE] 171 hashes calculados | 173 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 3 executadas | 0 cache | 350 ms
+release 5
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[GRAPH] Arquivos adicionados/removidos; atualizando plano nativo...
+[GRAPH] Adicionado: src/core/extra/new.cpp
+[GRAPH] 1 novos, 0 removidos; 5 tarefas. Cache preservado.
+[GRAPH] Tarefas: 5
+[PREP] Verificando 0 cabecalhos...
+[############--------]  60% BUILD new.cpp (3/5) | 0s
+[################----]  80% OK new.cpp (4/5) | 0s
+[################----]  80% BUILD jls (4/5) | 0s
+[####################] 100% OK jls (5/5) | 0s
+[CACHE] 174 hashes calculados | 7 reutilizados | verificacao de conteudo
+[####################] 100% | 5/5 tarefas verificadas
+
+[OK] 2 executadas | 2 cache | 894 ms
+0000000000003dd0 d _DYNAMIC
+0000000000003fe8 d _GLOBAL_OFFSET_TABLE_
+0000000000002000 R _IO_stdin_used
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+00000000000011a0 T part()
+00000000000011b0 T extra()
+                 U std::ostream::operator<<(int)@GLIBCXX_3.4
+                 U std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)@GLIBCXX_3.4.9
+                 U std::ios_base_library_init()@GLIBCXX_3.4.32
+0000000000004040 B std::cout@GLIBCXX_3.4
+0000000000002124 r __FRAME_END__
+0000000000002010 r __GNU_EH_FRAME_HDR
+0000000000004020 D __TMC_END__
+0000000000002128 r __abi_tag
+0000000000004040 B __bss_start
+                 w __cxa_finalize@GLIBC_2.2.5
+0000000000004010 D __data_start
+0000000000001150 t __do_global_dtors_aux
+0000000000003dc8 d __do_global_dtors_aux_fini_array_entry
+0000000000004018 D __dso_handle
+0000000000003dc0 d __frame_dummy_init_array_entry
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+0000000000004020 D _edata
+0000000000004158 B _end
+00000000000011b8 T _fini
+0000000000001000 T _init
+00000000000010b0 T _start
+0000000000004150 b completed.0
+0000000000004010 W data_start
+00000000000010e0 t deregister_tm_clones
+0000000000001190 t frame_dummy
+0000000000001060 T main
+0000000000001110 t register_tm_clones
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 5
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 4 hashes calculados | 172 reutilizados | modo rapido (metadados)
+[####################] 100% | 5/5 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 4 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 5
+[PREP] Verificando inventario e configuracao...
+[GRAPH] Arquivos adicionados/removidos; atualizando plano nativo...
+[GRAPH] Removido do linker: src/core/extra/new.cpp
+[GRAPH] 0 novos, 1 removidos; 4 tarefas. Cache preservado.
+[GRAPH] Tarefas: 4
+[PREP] Verificando 0 cabecalhos...
+[###############-----]  75% BUILD jls (3/4) | 0s
+[####################] 100% OK jls (4/4) | 0s
+[CACHE] 172 hashes calculados | 4 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 1 executadas | 2 cache | 808 ms
+0000000000003dd0 d _DYNAMIC
+0000000000003fe8 d _GLOBAL_OFFSET_TABLE_
+0000000000002000 R _IO_stdin_used
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+00000000000011a0 T part()
+                 U std::ostream::operator<<(int)@GLIBCXX_3.4
+                 U std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)@GLIBCXX_3.4.9
+                 U std::ios_base_library_init()@GLIBCXX_3.4.32
+0000000000004040 B std::cout@GLIBCXX_3.4
+0000000000002104 r __FRAME_END__
+0000000000002010 r __GNU_EH_FRAME_HDR
+0000000000004020 D __TMC_END__
+0000000000002108 r __abi_tag
+0000000000004040 B __bss_start
+                 w __cxa_finalize@GLIBC_2.2.5
+0000000000004010 D __data_start
+0000000000001150 t __do_global_dtors_aux
+0000000000003dc8 d __do_global_dtors_aux_fini_array_entry
+0000000000004018 D __dso_handle
+0000000000003dc0 d __frame_dummy_init_array_entry
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+0000000000004020 D _edata
+0000000000004158 B _end
+00000000000011a8 T _fini
+0000000000001000 T _init
+00000000000010b0 T _start
+0000000000004150 b completed.0
+0000000000004010 W data_start
+00000000000010e0 t deregister_tm_clones
+0000000000001190 t frame_dummy
+0000000000001060 T main
+0000000000001110 t register_tm_clones
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[##########----------]  50% BUILD part.cpp (2/4) | 0s
+
+[ERRO] part.cpp | codigo: 1
+Regra: CXX_COMPILER__jls_unscanned_Release
+Saida: CMakeFiles/jls.dir/src/core/part.cpp.o
+Fonte: /tmp/tmpas2pi1p_/src/core/part.cpp
+[DIAG] error | /tmp/tmpas2pi1p_/src/core/part.cpp:1:19 | ‘no_such_variable’ was not declared in this scope
+  Dica: confira declaracao, namespace e includes.
+/tmp/tmpas2pi1p_/src/core/part.cpp: In function ‘int part()’:
+/tmp/tmpas2pi1p_/src/core/part.cpp:1:19: error: ‘no_such_variable’ was not declared in this scope
+    1 | int part(){return no_such_variable;}
+      |                   ^~~~~~~~~~~~~~~~
+
+Log: /tmp/tmpas2pi1p_/build/.jls-native/5e83bdc33df7e459.log
+Comando: /usr/bin/c++   -O3 -DNDEBUG -MD -MT CMakeFiles/jls.dir/src/core/part.cpp.o -MF CMakeFiles/jls.dir/src/core/part.cpp.o.d -o CMakeFiles/jls.dir/src/core/part.cpp.o -c /tmp/tmpas2pi1p_/src/core/part.cpp
+[FALHA] 1 tarefa(s) falharam | 0 executadas | 1 cache | 0s. Build interrompido.
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 4
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[##########----------]  50% BUILD part.cpp (2/4) | 0s
+[###############-----]  75% OK part.cpp (3/4) | 0s
+[###############-----]  75% BUILD jls (3/4) | 0s
+[####################] 100% OK jls (4/4) | 0s
+[CACHE] 172 hashes calculados | 6 reutilizados | verificacao de conteudo
+[####################] 100% | 4/4 tarefas verificadas
+
+[OK] 2 executadas | 1 cache | 180 ms
+release 6
+PASS build06 profiles, persistent cache, nested discovery, diagnostics, preservation and recovery

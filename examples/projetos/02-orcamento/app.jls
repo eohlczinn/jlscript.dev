@@ -1,0 +1,21 @@
+va renda = 2500
+va despesas = [
+    { nome: "Aluguel", valor: 800 },
+    { nome: "Mercado", valor: 450 },
+    { nome: "Internet", valor: 100 },
+    { nome: "Transporte", valor: 250 }
+]
+va total = despesas.reduzir(func(soma, item) {
+    retorne soma + item.valor
+    }, 0)
+va saldo = renda - total
+mostrar("ORÇAMENTO MENSAL")
+mostrar(despesas.mapear(func(item) {
+    retorne item.nome + ": R$ " + str(item.valor)
+    }).juntar("\n"))
+mostrar("Despesas: R$ " + str(total))
+mostrar("Saldo: R$ " + str(saldo))
+mostrar("Comprometimento (%): " + str(total * 100 / renda))
+se (saldo < 0) {
+    mostrar("Atenção: orçamento negativo")
+}

@@ -1,0 +1,26 @@
+import #whatsapp
+
+va zap = whatsapp.cliente({ autenticacao: "local", sessao: "bot-exemplo" })
+zap.qr(fluxo func(codigo) {
+    mostrar("Escaneie o código em Dispositivos conectados.")
+        aguarda whatsapp.mostrarQr(codigo)
+    })
+zap.pronto(func() {
+    mostrar("Sessão pronta. Envie !ping para testar.")
+    })
+zap.mensagem(fluxo func(msg) {
+    se (!msg.minha && msg.texto == "!ping") {
+        aguarda msg.responder("Pong")
+        }
+    })
+zap.desconectado(func(motivo) {
+    mostrar(motivo)
+    })
+zap.falhaAutenticacao(func(motivo) {
+    mostrar(motivo)
+    })
+
+fluxo func iniciarBot() {
+    aguarda zap.conectar()
+}
+iniciarBot()

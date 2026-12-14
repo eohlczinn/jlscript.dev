@@ -1,0 +1,26 @@
+// Sem import: execute em uma pasta de trabalho para criar os arquivos do exemplo.
+va caminho = "dados.txt"
+arquivo.criarSeNaoExiste(caminho)
+arquivo.escrever(caminho, " Lucas \nJLScript\n")
+va linhas = arquivo.lerLinhas(caminho)
+.filtrar(func(linha) {
+    retorne!linha.vazio()
+    })
+.mapear(func(linha) {
+    retorne linha.aparar()
+    })
+mostrar(linhas)
+mostrar(file.read(caminho).upper())
+arquivo.adicionarLinha("app.log", "Aplicação iniciada")
+mostrar("Total de linhas do log: " + str(arquivo.contarLinhas("app.log")))
+
+// Criação exclusiva e cópia sem sobrescrever.
+se (!arquivo.existe("dados-backup.txt")) {
+    arquivo.copiar(caminho, "dados-backup.txt")
+}
+mostrar(arquivo.igual(caminho, "dados-backup.txt"))
+mostrar(arquivo.info(caminho).tamanho)
+mostrar(arquivo.modificadoEm(caminho))
+file.writeBytes("bytes.bin", [0, 127, 128, 255])
+mostrar(file.readBytes("bytes.bin"))
+mostrar(file.isBinary("bytes.bin"))

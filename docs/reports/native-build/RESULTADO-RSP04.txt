@@ -1,0 +1,6 @@
+[RSP] CXX_EXECUTABLE_LINKER__jls_Release: 14654 -> 148 caracteres; 264 argumentos
+[RSP] CXX_EXECUTABLE_LINKER__jls_Release: 14654 -> 148 caracteres; 264 argumentos
+[OK] 1 tarefa(s) ajustada(s). Cache preservado. Backup: /tmp/jls rsp w9u4jlon/jls-native-build.plan.before-rsp
+[INFO] Nenhum linker longo reconhecido no plano; verifique se ja foi corrigido.
+[RSP] CXX_EXECUTABLE_LINKER__jls_Release: 9646 -> 74 caracteres; 263 argumentos
+PASS: Windows wrapper, argument preservation, plan backup/idempotence, real GCC link

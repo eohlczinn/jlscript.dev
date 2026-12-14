@@ -1,0 +1,22 @@
+import #style
+
+va base = style({
+    largura: 320,
+    fundo: "#18181b",
+    cor: "white",
+    padding: [12, 20],
+    raio: "10px",
+    transicao: { duracao: 180 ms, easing: "ease-out" },
+    hover: { escala: 1.03 }
+    })
+
+va destaque = style.juntar(base, {
+    bordaCor: "#7c3aed",
+    bordaLargura: 2,
+    responsivo: {
+        celular: { largura: "100%" },
+        desktop: { largura: 480 }
+        }
+    })
+
+mostrar(destaque)

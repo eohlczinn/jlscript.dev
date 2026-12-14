@@ -1,0 +1,25 @@
+import #cli
+va app = cli.criar({ nome: "conversor", versao: "1.0.0", descricao: "Conversões de unidade" })
+va distancia = app.comando({ nome: "distancia", descricao: "Km para metros", aliases: ["km"] })
+distancia.arg("valor", { obrigatorio: true, tipo: "texto" })
+distancia.executar(func(ctx) {
+    va valor=ctx.args.valor
+        se (valor.eInteiro()) {
+            cli.escrever(str(int(valor) * 1000) + " m")
+        }
+        senao {
+            cli.escrever("Informe um inteiro")
+        }
+    })
+va tempo = app.comando({ nome: "tempo", descricao: "Horas para minutos", aliases: ["h"] })
+tempo.arg("valor", { obrigatorio: true, tipo: "texto" })
+tempo.executar(func(ctx) {
+    va valor=ctx.args.valor
+        se (valor.eInteiro()) {
+            cli.escrever(str(int(valor) * 60) + " min")
+        }
+        senao {
+            cli.escrever("Informe um inteiro")
+        }
+    })
+app.iniciar()

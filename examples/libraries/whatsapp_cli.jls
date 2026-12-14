@@ -1,0 +1,36 @@
+import [#cli, #fs, #json, #whatsapp]
+
+va app = cli.criar({ nome: "mensagens", versao: "1.0.0" })
+va link = app.comando("link", "Gera o link da conversa a partir de um JSON")
+link.arg("config", { obrigatorio: true })
+link.executar(func(ctx) {
+    va config=json.ler(fs.ler(ctx.args.config))
+        mostrar(whatsapp.link(config.numero, config.mensagem))
+    })
+
+va enviar = app.comando({
+    nome: "enviar",
+    descricao: "Envia usando uma sessão WhatsApp local",
+    aliases: ["send"]
+})
+enviar.arg("config", { obrigatorio: true })
+enviar.executar(fluxo func(ctx) {
+    va config=json.ler(fs.ler(ctx.args.config))
+        va ativos=config.clientes.filtrar(func(cliente) {
+            retorne cliente.ativo
+            })
+        va zap=whatsapp.cliente({ autenticacao: "local", sessao: "cli-exemplo" })
+        zap.qr(fluxo func(codigo) {
+            aguarda whatsapp.mostrarQr(codigo)
+            })
+        aguarda zap.conectar()
+        tenta {
+            para (va indice = 0; indice < ativos.tamanho(); indice = indice + 1) {
+                va mensagem=aguarda zap.enviarMensagem(ativos[indice].numero, config.mensagem)
+                cli.sucesso("Mensagem aceita. ID: " + mensagem.id)
+            }
+        } finalmente {
+            aguarda zap.parar()
+        }
+    })
+app.iniciar()

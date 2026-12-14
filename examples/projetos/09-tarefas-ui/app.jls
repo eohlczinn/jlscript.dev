@@ -1,0 +1,60 @@
+import [#ui, #style]
+va app = ui.janela()
+app.motor("web")
+app.titulo("Minha lista de tarefas")
+va tarefas = []
+va entrada = ""
+func mudou(evento) {
+    entrada = evento.value
+}
+func adicionar(evento) {
+    va nome = entrada.aparar()
+    se (nome.vazio()) {
+        app.texto("status", "Digite uma tarefa.");
+        retorne
+    }
+    tarefas.adicionar(nome)
+    app.texto("lista", tarefas.juntar("\n"))
+    app.texto("status", str(tarefas.tamanho()) + " tarefa(s)")
+    app.valor("entrada", "")
+    entrada = ""
+}
+func limpar(evento) {
+    tarefas = []
+    app.texto("lista", "Nenhuma tarefa")
+    app.texto("status", "0 tarefa(s)")
+}
+app.ui({
+    main(class="page") {
+        h1="Minhas tarefas"
+            p="Organize as próximas atividades."
+            section(class="card") {
+                input(id="entrada", placeholder="Nova tarefa", input=mudou)
+                button(click=adicionar) = "Adicionar"
+                button(click=limpar) = "Limpar lista"
+                p(id="status") = "0 tarefa(s)"
+                pre(id="lista") = "Nenhuma tarefa"
+            }
+        }
+    })
+app.style({
+    body {
+        margem: 0px; fundo: "#0b0c10"; cor: "#ececf4"; fonte: "Segoe UI, sans-serif"
+        }
+        .page {
+            largura: 90 %; maxLargura: 740px; margem: [30px, "auto"]; padding: 20px
+        }
+        .card {
+            fundo: "#171923"; raio: 18px; padding: 24px
+        }
+        input {
+            largura: 100 %; padding: 12px; fundo: "#0d1018"; cor: "#ffffff"; boxSizing: "border-box"
+        }
+        button {
+            fundo: "#bd93f9"; cor: "#161022"; raio: 10px; padding: 12px; margem: [12px, 4px]
+        }
+        pre {
+            whiteSpace: "pre-wrap"; cor: "#8be9fd"
+        }
+    })
+app.abrir()

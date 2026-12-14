@@ -1,0 +1,11 @@
+make value = 10
+
+func triple(number) {
+    return number * 3
+}
+
+if value > 5 {
+    show(triple(value))
+} else {
+    show(0)
+}

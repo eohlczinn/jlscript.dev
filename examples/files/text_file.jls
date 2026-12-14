@@ -1,0 +1,16 @@
+// Execute da raiz: jls run examples/files/text_file.jls
+// Este e um exemplo de uso; testes chamados *_error.jls esperam falhar.
+
+va caminho = "artifacts/file-demo/pasta ação/dados.txt"
+file.escrever(caminho, "Olá, JLScript!\n")
+file.append(caminho, "Arquivo de texto real com acentos.\n")
+mostrar(file.ler(caminho))
+mostrar(file.info(caminho).nome)
+mostrar(file.size(caminho))
+
+// Só leia um arquivo existente. ler/read não cria arquivo nem abre uma janela.
+se (file.existe("config-local.txt")) {
+    mostrar(file.read("config-local.txt"))
+} senao {
+    mostrar("config-local.txt não existe; nenhuma leitura foi tentada.")
+}

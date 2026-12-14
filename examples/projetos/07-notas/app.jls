@@ -1,0 +1,19 @@
+va alunos = [
+    { nome: "Ana", notas: [8, 7, 9] },
+    { nome: "Bruno", notas: [5, 6, 4] },
+    { nome: "Carla", notas: [7, 7, 7] }
+]
+func media(notas) {
+    retorne notas.reduzir(func(total, n) {
+        retorne total + n
+        }, 0) / notas.tamanho()
+}
+for (va i = 0; i < alunos.tamanho(); i = i + 1) {
+    va aluno = alunos[i]
+    va nota = media(aluno.notas)
+    va status = "Recuperação"
+    se (nota >= 7) {
+        status = "Aprovado"
+    }
+    mostrar(aluno.nome + " | " + str(nota) + " | " + status)
+}

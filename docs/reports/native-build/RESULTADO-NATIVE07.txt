@@ -1,0 +1,30 @@
+Existing objects verified: True
+Imported 3 tasks into /tmp/tmp.d1hFbkiuga/jls-native-build.plan
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 3 hashes calculados | 0 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 1 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[######--------------]  33% BUILD main.cpp (1/3) | 0s
+[#############-------]  66% OK main.cpp (2/3) | 0s
+[#############-------]  66% BUILD jls (2/3) | 0s
+[####################] 100% OK jls (3/3) | 0s
+[CACHE] 3 hashes calculados | 3 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 2 executadas | 0 cache | 162 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 3 hashes calculados | 0 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 1 ms

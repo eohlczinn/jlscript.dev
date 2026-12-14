@@ -1,0 +1,20 @@
+fluxo func criarUsuario() {
+    va users = api("http://127.0.0.1:8787/users")
+    tenta {
+        va res = aguarda users.post({ nome: "Lucas", email: "usuario@example.com" })
+        se (!res.ok) {
+            lanca erro("HTTP " + res.status)
+        }
+        mostrar(res.metodo)
+        mostrar(res.status)
+        mostrar(res.dados)
+        retorne res.dados
+    }
+    pegar(falha) {
+        mostrar(falha.mensagem)
+    }
+    fim {
+        mostrar("Finalizado")
+    }
+}
+criarUsuario()

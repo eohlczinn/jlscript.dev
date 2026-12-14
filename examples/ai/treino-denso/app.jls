@@ -1,0 +1,28 @@
+import [#ia, #json]
+
+va treino = [
+    { entrada: [- 1, - 1], alvo: 0 },
+    { entrada: [- 1, 1], alvo: 1 },
+    { entrada: [1, - 1], alvo: 1 },
+    { entrada: [1, 1], alvo: 0 }
+]
+va validacao = [
+    { entrada: [- 0.85, - 0.85], alvo: 0 },
+    { entrada: [- 0.85, 0.85], alvo: 1 },
+    { entrada: [0.85, - 0.85], alvo: 1 },
+    { entrada: [0.85, 0.85], alvo: 0 }
+]
+va rede = ia.denso(2, 8, 42)
+va validacaoAntes = rede.avaliar(validacao)
+va perdas = rede.treinar(treino, 1000, 0.25)
+va validacaoDepois = rede.avaliar(validacao)
+rede.salvarPesos("denso-pesos.json")
+va reaberta = ia.denso(2, 8)
+reaberta.carregarPesos("denso-pesos.json")
+mostrar(json.stringify({
+    lossInicial: perdas[0],
+    lossFinal: perdas[perdas.tamanho() - 1],
+    validacaoInicial: validacaoAntes,
+    validacaoFinal: validacaoDepois,
+    previsaoReaberta: reaberta.prever([- 1, 1])
+    }))

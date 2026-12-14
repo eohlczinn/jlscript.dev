@@ -1,0 +1,92 @@
+import [#ui, #style]
+va app = ui.janela()
+app.motor("web")
+app.titulo("JLScript UI V3 — Eventos e estado")
+va contador = 0
+func incrementar(evento) {
+    contador = contador + 1;
+    app.texto("contador", str(contador));
+    app.texto("estado", "Clique recebido pelo interpretador.")
+}
+func reiniciar(evento) {
+    contador = 0;
+    app.texto("contador", "0");
+    app.texto("estado", "Contador reiniciado.")
+}
+func digitar(evento) {
+    app.texto("eco", "Você digitou: " + evento.value)
+}
+func alternar(evento) {
+    app.atributo("incrementar", "disabled", evento.checked);
+    app.texto("estado", "Estado do controle atualizado.")
+}
+func fechar(evento) {
+    app.fechar()
+}
+app.ui({
+    main(class="page") {
+        h1="Estado é JLScript"
+            card(class="card") {
+                h2(id="contador") = "0"
+                row {
+                    button(id="incrementar",
+                        click=incrementar) = "+1"; button(click=reiniciar) = "Reiniciar"
+                }
+                p {
+                    checkbox(change=alternar) = "Desabilitar incremento"
+                }
+                input(placeholder="Digite para ver o estado mudar", input=digitar)
+                p(id="eco") = "Você digitou: "
+                p(id="estado", class="muted") = "Pronto."
+                button(click=fechar) = "Fechar janela"
+            }
+        }
+    })
+
+app.style({
+    body {
+        margem: 0px; fundo: "#0b0c10"; cor: "#ececf4"; fonte: "Segoe UI, sans-serif"; tamanhoFonte: 16px; alturaLinha: 1.5em
+        }
+        .page {
+            largura: 90 %; maxLargura: 1160px; margem: [30px, "auto"]; padding: 20px
+        }
+        h1 {
+            tamanhoFonte: 2.5rem; margem: [0px, 0px, 8px, 0px]
+        }
+        h2 {
+            tamanhoFonte: 1.4rem
+        }
+        p {
+            cor: "#b8bbce"
+        }
+        .card {
+            fundo: "#171923"; borda: "1px solid #2b2f40"; raio: 18px; padding: 24px; sombra: "0 12px 36px rgba(0,0,0,0.18)"
+        }
+        button {
+            fundo: "#bd93f9"; cor: "#161022"; borda: "0px solid transparent"; raio: 10px; padding: [
+                12px,
+                20px
+            ]; pesoFonte: 600; cursor: "pointer"; transicao: "background 160ms ease, transform 160ms ease"
+        }
+        button: hover {
+            fundo: "#d0b1ff"; transform: "translateY(-2px)"
+        }
+        button: focus {
+            borda: "2px solid #8be9fd"
+        }
+        input {
+            largura: 100 %; padding: 12px; margem: [
+                8px,
+                0px,
+                16px,
+                0px
+            ]; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        textarea {
+            largura: 100 %; padding: 12px; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        .muted {
+            cor: "#8990a8"; tamanhoFonte: 0.9rem
+        }
+    })
+app.abrir()

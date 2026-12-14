@@ -1,0 +1,107 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpug08t9le/build
+ninja: Entering directory `build'
+[1/4] Generating generated.hpp
+[2/4] Building CXX object CMakeFiles/jls.dir/src/other.cpp.o
+[3/4] Building CXX object CMakeFiles/jls.dir/src/main.cpp.o
+[4/4] Linking CXX executable jls
+Existing objects verified: True
+Imported 7 tasks into /tmp/tmpug08t9le/jls-native-build.plan
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 17 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 15 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[##############------]  71% BUILD CMakeFiles/jls.dir/src/other.cpp.o (5/7)
+[#################---]  85% OK CMakeFiles/jls.dir/src/other.cpp.o (6/7)
+[#################---]  85% BUILD jls (6/7)
+[####################] 100% OK jls (7/7)
+
+[OK] 2 executadas | 2 cache | 102 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 16 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[--------------------]   0% BUILD generated.hpp (0/7)
+[##------------------]  14% OK generated.hpp (1/7)
+[##############------]  71% BUILD CMakeFiles/jls.dir/src/main.cpp.o (5/7)
+[#################---]  85% OK CMakeFiles/jls.dir/src/main.cpp.o (6/7)
+[#################---]  85% BUILD jls (6/7)
+[####################] 100% OK jls (7/7)
+
+[OK] 3 executadas | 1 cache | 340 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 15 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[STATUS] 0 pendentes | 4 cache | 15 ms
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[##############------]  71% BUILD CMakeFiles/jls.dir/src/other.cpp.o (5/7)
+[ERRO] CMakeFiles/jls.dir/src/other.cpp.o (1)
+/tmp/tmpug08t9le/src/other.cpp:3:1: error: ‘broken’ does not name a type
+    3 | broken syntax
+      | ^~~~~~
+
+Log: /tmp/tmpug08t9le/build/.jls-native/53896801331687b5.log
+JLScript 7
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[##############------]  71% BUILD CMakeFiles/jls.dir/src/other.cpp.o (5/7)
+[#################---]  85% OK CMakeFiles/jls.dir/src/other.cpp.o (6/7)
+[#################---]  85% BUILD jls (6/7)
+[####################] 100% OK jls (7/7)
+
+[OK] 2 executadas | 2 cache | 98 ms
+JLScript 7
+[BUILD] Arquivos de compilacao adicionados/removidos: atualize o grafo e reimporte o plano (nenhum arquivo sera omitido).
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 16 ms
+JLScript 7
+
+[UPDATE] test
+JLScript 7
+
+[UPDATE] site
+
+[UPDATE] installer
+[OK] Atualizacao solicitada concluida. Nenhuma publicacao remota automatica.
+
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+
+[OK] 0 executadas | 4 cache | 16 ms
+JLScript 7
+
+[UPDATE] test
+[UPDATE] Testes falharam; atualizacao interrompida
+PASS: native graph, cache, dependencies, error handling, inventory, local release hooks.

@@ -1,0 +1,41 @@
+[INFO] Nenhum projeto compilavel neste diretorio. Nenhuma alteracao.
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+DISPATCH dist /tmp/tmpuny3rpke/alpha/app.jls --target wasm 
+[OK] /tmp/tmpuny3rpke/alpha/dist
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+[CACHE] Sem mudancas; distribuicao preservada
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+DISPATCH dist /tmp/tmpuny3rpke/alpha/app.jls --target wasm 
+[OK] /tmp/tmpuny3rpke/alpha/dist
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+[BUILD] Backend dist falhou
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+DISPATCH dist /tmp/tmpuny3rpke/alpha/app.jls --target wasm 
+[OK] /tmp/tmpuny3rpke/alpha/dist
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+DISPATCH dist /tmp/tmpuny3rpke/alpha/app.jls --target wasm 
+[OK] /tmp/tmpuny3rpke/alpha/dist
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+[CACHE] Sem mudancas; distribuicao preservada
+[PROJECT] /tmp/tmpuny3rpke/beta | disc | release
+DISPATCH disc /tmp/tmpuny3rpke/beta/app.jls --target windows-x64 --release 
+[OK] /tmp/tmpuny3rpke/beta/disc
+[PROJECT] /tmp/tmpuny3rpke/alpha | dist | release
+[CACHE] Sem mudancas; distribuicao preservada
+[PROJECT] /tmp/tmpuny3rpke/beta | disc | release
+[CACHE] Sem mudancas; distribuicao preservada
+[PROJECT] /tmp/tmpuny3rpke/beta | disc | release
+DISPATCH disc /tmp/tmpuny3rpke/beta/app.jls --target windows-x64 --release 
+[OK] /tmp/tmpuny3rpke/beta/disc
+[BUILD] PackageConfigError: security: politicas personalizadas ainda nao sao aplicadas pelo runtime; build bloqueado
+[BUILD] PackageConfigError: caminho fora do projeto: ../alpha/app.jls
+[BUILD] Entrada vazia: /tmp/tmpuny3rpke/beta/app.jls
+PASS: universal orchestration (fixture backend)
+[AUTO] Monitorando; Ctrl+C encerra. Alteracoes agrupadas por estabilidade de conteudo.
+[PROJECT] /tmp/tmpz_j2spjh | dist | release
+DISPATCH dist /tmp/tmpz_j2spjh/app.jls --target wasm 
+[OK] /tmp/tmpz_j2spjh/dist
+[PROJECT] /tmp/tmpz_j2spjh | dist | release
+DISPATCH dist /tmp/tmpz_j2spjh/app.jls --target wasm 
+[OK] /tmp/tmpz_j2spjh/dist
+PASS foreground watcher

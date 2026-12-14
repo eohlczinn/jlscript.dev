@@ -1,0 +1,86 @@
+import [#ui, #style]
+
+va app = ui.janela()
+app.titulo("JLScript - UI e StyleSheet")
+
+va cliques = 0
+func entrar(evento) {
+    cliques = cliques + 1
+    mostrar("UI_CLICK_REAL")
+    mostrar(evento.id)
+    mostrar(cliques)
+}
+func digitou(evento) {
+    mostrar("UI_INPUT_REAL")
+    mostrar(evento.value)
+}
+
+app.ui({
+    main(class="pagina") {
+        header {
+            h1(id="titulo", class="logo") = "JLScript"
+                text(class="descricao") = "Interface nativa, com a sua sintaxe."
+            }
+            section {
+                img(src="../tests/assets/jlscript-vscode-real.png", alt="Imagem real do JLScript",
+                    width=120, height=80)
+                label="Seu e-mail"
+                input(id="email", class="campo", type="email", placeholder="nome@exemplo.com",
+                    input=digitou)
+                label="Sua senha"
+                input(id="senha", class="campo", type="password", placeholder="Senha")
+                button(id="entrar", class="botao primario", click=entrar) = "Entrar"
+                button(class="primario", disabled) = "Indisponivel"
+            }
+            footer {
+                small="JLScript - codigo que fala a sua lingua."
+            }
+        }
+    })
+
+// Legacy window configuration remains valid beside a scoped StyleSheet.
+app.style({ width: 680px, height: 720px, padding: 0px, gap: 8px })
+app.style({
+    main {
+        largura=100 %
+            altura=100 %
+            padding=24px
+            fundo="#101010"
+            cor="#ffffff"
+        }
+        h1 {
+            tamanhoFonte=30px
+        }
+        #titulo {
+            cor="#ff3030"
+        }
+        .descricao {
+            tamanhoFonte=16px; cor="#cccccc"
+        }
+        .campo {
+            altura=42px; raio=8px
+        }
+        button {
+            altura=44px; raio=8px; cursor="pointer"
+        }
+        .botao {
+            cor="#ffffff"
+        }
+        .primario {
+            fundo="#ff3030"
+            cor="#ffffff"
+            hover {
+                fundo="#ff5050"; escala=1.02
+            }
+            active {
+                escala=0.98
+            }
+            disabled {
+                opacidade=0.5
+            }
+        }
+    })
+
+app.abrir()
+mostrar("UI_STYLESHEET_CLOSED")
+mostrar(cliques)

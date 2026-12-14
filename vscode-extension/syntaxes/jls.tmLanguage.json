@@ -1,0 +1,400 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "JLScript",
+  "scopeName": "source.jls",
+  "patterns": [
+    {
+      "name": "keyword.control.async.jls",
+      "match": "\\b(fluxo|async)(?=\\s+func\\b)|\\b(aguarda|await)\\b|\\b(tenta)(?=\\s*\\{)|\\b(pegar)(?=\\s*\\()|\\b(fim)(?=\\s*\\{)|\\b(lanca|throw)\\b"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#ui-block"
+    },
+    {
+      "include": "#style-block"
+    },
+    {
+      "include": "#imports"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#properties"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.jls"
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.jls"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "'''",
+          "end": "'''",
+          "name": "string.quoted.multi.single.jls",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jls"
+            }
+          ]
+        },
+        {
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "name": "string.quoted.multi.double.jls",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jls"
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.jls",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jls"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.jls",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jls"
+            }
+          ]
+        },
+        {
+          "begin": "`",
+          "end": "`",
+          "name": "string.quoted.other.jls",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jls"
+            }
+          ]
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "match": "\\b(import|como)\\b",
+          "name": "keyword.control.import.jls"
+        },
+        {
+          "match": "(#[A-Za-z_][A-Za-z0-9_]*)",
+          "name": "entity.name.namespace.jls"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "match": "\\b(va|let|ins)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.jls"
+            },
+            "2": {
+              "name": "variable.other.readwrite.jls"
+            }
+          }
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(func)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.jls"
+            },
+            "2": {
+              "name": "entity.name.function.jls"
+            }
+          }
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.boolean.jls"
+        },
+        {
+          "match": "\\bnull\\b",
+          "name": "constant.language.null.jls"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_])([0-9]+(?:\\.[0-9]*)?)\\s*(milissegundo|milissegundos|millisecond|milliseconds|ms|segundo|segundos|seg|second|seconds|sec|minuto|minutos|minute|minutes|min|hora|horas|hour|hours|hr|hrs|dia|dias|day|days)\\b",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.jls"
+            },
+            "2": {
+              "name": "constant.other.duration.jls"
+            }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])[0-9]+(?:\\.[0-9]*)?(?:px|em|rem|vh|vw|%)",
+          "name": "constant.numeric.dimension.jls"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])[0-9]+(?:\\.[0-9]*)?",
+          "name": "constant.numeric.jls"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(va|let|ins|func|retorne|return|if|se|else|senao|switch|escolha|case|caso|default|padrao|while|enquanto|for|para|break|pare|parar|continue|continuar|pular|infinito|try|tente|catch|capture|finally|finalmente|import|como|as)\\b",
+          "name": "keyword.control.jls"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.jls",
+          "match": "\\b(standardDeviation|decimalAleatorio|inteiroAleatorio|produtoVetorial|mostrarSucesso|produtoEscalar|randomDecimal|randomInteger|valoresObjeto|chavesObjeto|desvioPadrao|determinante|mostrarAviso|objectValues|produtoLista|determinant|mostrarErro|multiplicar|arredondar|carregando|ehBooleano|identidade|isFunction|normalizar|objectKeys|raizCubica|requisitar|transposta|aleatorio|atangente|confirmar|converter|distancia|ehInteiro|intervalo|isBoolean|isInteger|normalize|progresso|remainder|somaLista|transpose|variancia|absoluto|acosseno|booleano|comparar|criarApi|distance|ehFinito|ehFuncao|ehNumero|ehObjeto|formatar|identity|isFinite|isNumber|isObject|isString|multiply|potencia|radianos|subtract|subtrair|tangente|variance|boolean|confirm|cosseno|decimal|degrees|display|dividir|ehLista|ehTexto|esperar|integer|inteiro|inversa|inverse|limitar|mediana|mostrar|product|radians|tamanho|truncar|clonar|copiar|divide|ehNulo|exibir|format|isList|isNull|limpar|matrix|matriz|maximo|median|minimo|padrao|pausar|random|tipoDe|titulo|typeOf|vector|aseno|cross|error|float|floor|graus|log10|media|range|resto|round|senha|somar|trunc|vazio|vetor|acos|asin|atan|bool|cbrt|ceil|chat|erro|mean|moda|mode|piso|raiz|seno|show|sqrt|teto|wait|abs|add|api|cos|dot|exp|int|ler|log|max|min|pow|sin|str|sum|tan)\\b(?=\\s*\\()"
+        },
+        {
+          "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.member.jls"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.jls"
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*",
+          "name": "variable.other.property.jls"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)",
+          "name": "variable.other.property.jls"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "<<<|>>>|!=|%=|&&|\\*=|\\+\\+|\\+=|--|-=|->|/=|<<|<=|==|>=|>>|\\|\\||!|%|&|\\*|\\+|-|/|<|=|>|\\?|\\^|\\|",
+          "name": "keyword.operator.jls"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\{",
+          "name": "punctuation.section.block.begin.jls"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.block.end.jls"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.jls"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.jls"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.jls"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.jls"
+        },
+        {
+          "match": "[;,:.]",
+          "name": "punctuation.separator.jls"
+        }
+      ]
+    },
+    "ui-block": {
+      "begin": "\\.\\s*(ui)\\s*\\(\\s*\\{",
+      "end": "\\}\\s*\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.member.jls"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#ui-body"
+        }
+      ]
+    },
+    "ui-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "name": "entity.other.attribute-name.jls",
+          "match": "\\b(reproducaoAutomatica|descricaoAcessivel|teclaPressionada|ariaDescribedby|ariaDescription|espacoReservado|rotuloAcessivel|ariaLabelledby|autocapitalize|focoAutomatico|somenteLeitura|ariaControls|ariaExpanded|autocomplete|carregamento|desabilitado|enterkeyhint|alternativo|ariaCurrent|ariaPressed|mouseEntrar|obrigatorio|placeholder|selecionado|ariaAtomic|ariaHidden|mouseenter|mouseleave|spellcheck|teclaSolta|ariaLabel|autofocus|controles|draggable|indiceTab|inputmode|maxlength|minlength|mouseSair|ariaLive|autoplay|controls|datetime|disabled|download|multiple|multiplo|readonly|readOnly|required|selected|tabIndex|aceitar|alterar|checked|colspan|desfoco|entrada|invalid|keydown|largura|loading|marcado|pattern|preload|repetir|rowspan|sandbox|srclang|aberto|accept|action|altura|change|classe|clique|enviar|estilo|height|hidden|maximo|method|minimo|oculto|poster|submit|target|titulo|volume|allow|class|click|color|focus|fonte|input|keyup|label|lista|media|muted|passo|style|title|valor|value|width|blur|cols|foco|href|kind|lang|list|loop|mudo|name|nome|open|role|rota|rows|size|step|tipo|type|alt|dir|for|max|min|rel|src|id|ir)\\b(?=\\s*=)"
+        },
+        {
+          "name": "entity.name.tag.jls",
+          "match": "\\b(modelSelector|promptInput|blockquote|breadcrumb|figcaption|scrollArea|codeBlock|dashboard|separator|artifact|checkbox|colgroup|datalist|fieldset|noscript|optgroup|progress|skeleton|statCard|template|textarea|thinking|address|article|caption|details|loading|message|picture|section|sidebar|summary|toolbar|tooltip|button|canvas|column|dialog|figure|footer|header|hgroup|iframe|legend|navbar|object|option|output|pagina|script|search|select|source|strong|switch|aside|audio|badge|embed|image|input|label|meter|panel|radio|small|split|stack|style|table|tbody|tfoot|thead|title|toast|track|video|abbr|area|base|body|card|chat|cite|code|data|dock|form|head|html|icon|link|main|mark|math|menu|meta|samp|slot|span|tabs|text|time|bdi|bdo|btn|col|del|dfn|div|img|ins|kbd|map|nav|pre|row|sub|sup|svg|tab|var|wbr|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|td|th|tr|ul|a|b|i|p|q|s|u)\\b(?=\\s*(?:[({=;}]|$))"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#ui-body"
+            }
+          ]
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "style-block": {
+      "begin": "\\.\\s*(style)\\s*(?:\\(\\s*)?\\{",
+      "end": "\\}\\s*\\)?",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.member.jls"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#style-body"
+        }
+      ]
+    },
+    "style-body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "name": "constant.other.color.rgb-value.jls",
+          "match": "#[0-9A-Fa-f]{3,8}\\b(?!\\s*(?::[A-Za-z_-][A-Za-z0-9_-]*\\s*)?\\{)"
+        },
+        {
+          "name": "entity.other.attribute-name.pseudo-class.jls",
+          "match": ":(desabilitado|disabled|active|ativo|focus|hover|foco)\\b(?=\\s*\\{)"
+        },
+        {
+          "name": "support.type.property-name.jls",
+          "match": "\\b(containIntrinsicInlineSize|containIntrinsicBlockSize|overscrollBehaviorInline|scrollPaddingInlineStart|transitionTimingFunction|animationIterationCount|animationTimingFunction|borderBottomRightRadius|overscrollBehaviorBlock|scrollMarginInlineStart|scrollPaddingBlockStart|textDecorationThickness|borderBottomLeftRadius|borderInlineStartColor|borderInlineStartStyle|borderInlineStartWidth|borderStartStartRadius|containIntrinsicHeight|fontSynthesisSmallCaps|scrollMarginBlockStart|scrollPaddingInlineEnd|borderBlockStartColor|borderBlockStartStyle|borderBlockStartWidth|containIntrinsicWidth|fontVariantAlternates|fontVariationSettings|scrollMarginInlineEnd|scrollPaddingBlockEnd|textDecorationSkipInk|textUnderlinePosition|animationComposition|backgroundAttachment|borderEndStartRadius|borderInlineEndColor|borderInlineEndStyle|borderInlineEndWidth|borderStartEndRadius|borderTopRightRadius|containIntrinsicSize|fontLanguageOverride|fontVariantEastAsian|fontVariantLigatures|scrollMarginBlockEnd|textEmphasisPosition|animationRangeStart|backgroundBlendMode|backgroundPositionX|backgroundPositionY|borderBlockEndColor|borderBlockEndStyle|borderBlockEndWidth|borderTopLeftRadius|espacamentoPalavras|fontFeatureSettings|fontSynthesisWeight|fontVariantPosition|gridTemplateColumns|origemTransformacao|overscrollBehaviorX|overscrollBehaviorY|scrollPaddingBottom|scrollPaddingInline|shapeImageThreshold|textDecorationColor|textDecorationStyle|textUnderlineOffset|animationDirection|animationPlayState|backfaceVisibility|backgroundPosition|borderEndEndRadius|boxDecorationBreak|fontSynthesisStyle|fontVariantNumeric|hangingPunctuation|hyphenateCharacter|overflowClipMargin|overscrollBehavior|paddingInlineStart|scrollMarginBottom|scrollMarginInline|scrollPaddingBlock|scrollPaddingRight|scrollTimelineAxis|scrollTimelineName|textCombineUpright|textDecorationLine|transitionBehavior|transitionDuration|transitionProperty|viewTransitionName|whiteSpaceCollapse|animationDuration|animationFillMode|animationRangeEnd|animationTimeline|borderBottomColor|borderBottomStyle|borderBottomWidth|borderImageOutset|borderImageRepeat|borderImageSource|borderInlineColor|borderInlineStart|borderInlineStyle|borderInlineWidth|contentVisibility|espacamentoLetras|fontOpticalSizing|forcedColorAdjust|gridTemplateAreas|listStylePosition|marginInlineStart|paddingBlockStart|perspectiveOrigin|raioBaixoEsquerdo|scrollMarginBlock|scrollMarginRight|scrollPaddingLeft|textEmphasisColor|textEmphasisStyle|viewTimelineInset|backgroundOrigin|backgroundRepeat|borderBlockColor|borderBlockStart|borderBlockStyle|borderBlockWidth|borderImageSlice|borderImageWidth|borderRightColor|borderRightStyle|borderRightWidth|counterIncrement|gridTemplateRows|imageOrientation|insetInlineStart|marginBlockStart|paddingInlineEnd|printColorAdjust|raioBaixoDireito|raioTopoEsquerdo|scrollMarginLeft|scrollPaddingTop|strokeDashoffset|strokeMiterlimit|transbordamentoX|transbordamentoY|transformarTexto|viewTimelineAxis|viewTimelineName|alinharConteudo|backgroundColor|backgroundImage|borderInlineEnd|borderLeftColor|borderLeftStyle|borderLeftWidth|columnRuleColor|columnRuleStyle|columnRuleWidth|eventosPonteiro|fontVariantCaps|gridAutoColumns|gridColumnStart|insetBlockStart|marginInlineEnd|paddingBlockEnd|paddingEsquerda|raioTopoDireito|scrollbarGutter|scrollMarginTop|scrollSnapAlign|strokeDasharray|textOrientation|transbordamento|transformOrigin|transitionDelay|animationDelay|animationRange|backdropFilter|backgroundClip|backgroundSize|borderBlockEnd|borderCollapse|borderTopColor|borderTopStyle|borderTopWidth|fontSizeAdjust|imageRendering|insetInlineEnd|justifyContent|listStyleImage|margemEsquerda|marginBlockEnd|objectPosition|offsetDistance|offsetPosition|overflowAnchor|paddingDireita|scrollbarColor|scrollbarWidth|scrollBehavior|scrollSnapStop|scrollSnapType|scrollTimeline|selecaoUsuario|somenteLeitura|strokeLinejoin|textDecoration|textSizeAdjust|transformStyle|animationName|bordaEsquerda|borderSpacing|containerName|containerType|flexDirection|fontSynthesis|gridColumnEnd|initialLetter|insetBlockEnd|larguraMaxima|larguraMinima|letterSpacing|listStyleType|margemDireita|maskComposite|maxInlineSize|minInlineSize|outlineOffset|paddingBottom|paddingInline|pointerEvents|preenchimento|quebraPalavra|redimensionar|scrollPadding|strokeLinecap|strokeOpacity|textAlignLast|textRendering|textTransform|textWrapStyle|verticalAlign|alignContent|alturaMaxima|alturaMinima|bordaDireita|bordaLargura|borderBottom|borderInline|borderRadius|counterReset|desabilitado|espacoBranco|focusVisible|gridAutoFlow|gridAutoRows|gridRowStart|gridTemplate|justifyItems|larguraBorda|marginBottom|marginInline|maskPosition|maxBlockSize|minBlockSize|mixBlendMode|offsetAnchor|offsetRotate|outlineColor|outlineStyle|outlineWidth|overflowWrap|paddingBaixo|paddingBlock|paddingRight|placeContent|posicaoFundo|quadrosChave|repetirFundo|rubyPosition|scrollMargin|shapeOutside|tamanhoFonte|tamanhoFundo|textEmphasis|textOverflow|textWrapMode|transformBox|viewTimeline|visibilidade|accentColor|alignTracks|alinhamento|alinharSelf|alturaLinha|ariaInvalid|aspectRatio|autoColumns|bordaEstilo|borderBlock|borderColor|borderImage|borderRight|borderStyle|borderWidth|breakBefore|breakInside|captionSide|colorScheme|columnCount|columnWidth|estiloFonte|fieldSizing|fillOpacity|focusWithin|fontKerning|fontPalette|fontStretch|fontVariant|gridColumns|imagemFundo|insetInline|justifySelf|margemBaixo|marginBlock|marginRight|modeloCaixa|paddingLeft|paddingTopo|perspective|quebrarFlex|selecionado|shapeMargin|sombraTexto|strokeWidth|tableLayout|textJustify|touchAction|unicodeBidi|wordSpacing|writingMode|alignItems|appearance|background|bordaBaixo|borderLeft|breakAfter|brightness|caretColor|columnFill|columnRule|columnSpan|counterSet|emptyCells|firstChild|flexShrink|fontFamily|fontWeight|gridColumn|gridRowEnd|inlineSize|insetBlock|justificar|lineHeight|margemTopo|marginLeft|marginTrim|maskOrigin|maskRepeat|maxLargura|minLargura|offsetPath|paddingTop|paintOrder|placeItems|quebraFlex|responsive|responsivo|sublinhado|textIndent|textShadow|transition|translateX|translateY|userSelect|visibility|whiteSpace|willChange|alignSelf|animation|blockSize|bordaTopo|borderTop|boxShadow|boxSizing|columnGap|container|contraste|decoracao|direction|flexBasis|fontStyle|gapColuna|isolation|keyframes|lastChild|lineBreak|lineClamp|listStyle|marginTop|maskImage|maxAltura|maxHeight|minAltura|minHeight|objectFit|opacidade|overflowX|overflowY|pesoFonte|placeSelf|raioBorda|rubyAlign|saturacao|textAlign|transform|transicao|translate|underline|wordBreak|animacao|autoFlow|autoRows|baseFlex|bordaCor|clipPath|contrast|corBorda|corFundo|disabled|encolher|esquerda|fillRule|flexGrow|flexWrap|fontSize|gapLinha|gridArea|gridRows|invalido|maskClip|maskMode|maskSize|maskType|maxWidth|minWidth|nthChild|overflow|position|readonly|readOnly|required|rotation|saturate|selected|textWrap|alinhar|aspecto|checked|columns|colunas|contain|content|crescer|direcao|direita|display|gridRow|hyphens|invalid|italico|largura|marcado|negrito|opacity|orphans|outline|padding|posicao|rotacao|tabSize|active|altura|border|bottom|brilho|cursor|escala|filter|filtro|height|italic|layout|linhas|margem|margin|moverX|moverY|offset|quotes|resize|rotate|rowGap|sombra|stroke|widows|zIndex|areas|ativo|baixo|borda|color|empty|focus|fonte|fundo|hover|inset|mover|ordem|order|right|scale|theme|valid|width|blur|bold|fill|flex|foco|font|grid|left|mask|raio|tema|topo|zoom|cor|gap|top)\\b(?=\\s*[:=({])"
+        },
+        {
+          "name": "entity.other.attribute-name.class.jls",
+          "match": "[.#][A-Za-z_][A-Za-z0-9_-]*"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#style-body"
+            }
+          ]
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    }
+  }
+}

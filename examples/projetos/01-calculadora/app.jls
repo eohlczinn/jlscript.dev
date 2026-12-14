@@ -1,0 +1,26 @@
+func calcular(a, b, op) {
+    se (op == "+") {
+        retorne a + b
+    }
+    se (op == "-") {
+        retorne a - b
+    }
+    se (op == "*") {
+        retorne a * b
+    }
+    se (op == "/") {
+        se (b == 0) {
+            retorne "Erro: divisão por zero"
+        }
+        retorne a / b
+    }
+    retorne "Operação desconhecida"
+}
+va a = chat("Primeiro número: ")
+va b = chat("Segundo número: ")
+va op = chat("Operação (+, -, *, /): ")
+se (a.eInteiro() && b.eInteiro()) {
+    mostrar(calcular(int(a), int(b), op))
+} senao {
+    mostrar("Digite números inteiros válidos.")
+}

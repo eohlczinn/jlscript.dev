@@ -1,0 +1,37 @@
+// Contador em uma janela desktop com estilos e evento de clique.
+
+import [#ui, #style]
+
+va app = ui.janela()
+va total = 0
+
+func aumentar() {
+    total = total + 1
+    app.texto("total", str(total))
+}
+
+app.ui({
+    main(classe="pagina") {
+        h1="Ola, JLScript"
+            p(id="total") = total
+            button(click=aumentar) = "Aumentar"
+        }
+    })
+
+app.style({
+    .pagina {
+        fundo="#101010"
+            cor="#FFFFFF"
+            padding=24px
+        }
+        button {
+            fundo="#7C3AED"
+            cor="#FFFFFF"
+            padding=15px
+            hover {
+                fundo="#9333EA"
+            }
+        }
+    })
+
+app.abrir()

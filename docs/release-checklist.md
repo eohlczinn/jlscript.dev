@@ -1,0 +1,21 @@
+# Checklist de release
+
+- [ ] Versao/tag e changelog conferidos
+- [ ] Build Debug limpo passou
+- [ ] Build Release limpo com hardening passou
+- [ ] Testes unitarios, integracao e seguranca passaram
+- [ ] Warnings e analise estatica revisados
+- [ ] Dependencias e vulnerabilidades revisadas
+- [ ] SBOM CycloneDX gerado
+- [ ] Artefato portatil e instalador gerados com nomes padrao
+- [ ] Binarios assinados antes do empacotamento
+- [ ] Instalador assinado com timestamp RFC 3161
+- [ ] Authenticode retornou `Valid`
+- [ ] `SHA256SUMS.txt` foi gerado depois da assinatura
+- [ ] `scripts/verify-release.ps1 -RequireSignature` passou
+- [ ] Instalacao em Windows limpo com Defender ativo passou
+- [ ] PATH, `JLScript.Source`, duplo clique seguro e verbo Executar conferidos
+- [ ] `jls --version`, `jls run`, `jls build` e `jls verify-bytecode` passaram fora do repositorio
+- [ ] Atualizacao valida, hash incorreto, assinatura invalida e downgrade foram testados
+- [ ] Desinstalacao removeu apenas componentes JLScript
+- [ ] Release notes e hashes foram publicados via HTTPS

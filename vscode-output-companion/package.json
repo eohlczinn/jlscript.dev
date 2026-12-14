@@ -1,0 +1,29 @@
+{
+  "name": "jls-output-workflow",
+  "displayName": "JLScript Output Workflow",
+  "description": "Run JLScript and WASM previews using the Output panel instead of terminal tasks.",
+  "version": "0.1.0",
+  "publisher": "jlscripter-local",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onCommand:jlsOutput.run", "onCommand:jlsOutput.preview", "onCommand:jlsOutput.stop"],
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "contributes": {
+    "commands": [
+      {"command": "jlsOutput.run", "title": "JLScript: Executar no Output"},
+      {"command": "jlsOutput.preview", "title": "JLScript: Preview WASM no Output", "icon": "$(globe)"},
+      {"command": "jlsOutput.stop", "title": "JLScript: Parar execução no Output", "icon": "$(debug-stop)"}
+    ],
+    "menus": {"editor/title": [
+      {"command": "jlsOutput.preview", "when": "resourceExtname == .jls || resourceExtname == .jlb", "group": "navigation@30"},
+      {"command": "jlsOutput.stop", "when": "jlsOutput.running", "group": "navigation@31"}
+    ]},
+    "configuration": {"title": "JLScript Output", "properties": {
+      "jlsOutput.executable": {"type": "string", "default": "jls", "scope": "machine", "description": "Caminho do jls.exe atualizado ou jls no PATH."},
+      "jlsOutput.port": {"type": "string", "default": "auto", "description": "Porta do preview: auto ou 1024 a 65535."},
+      "jlsOutput.enableIA": {"type": "boolean", "default": false, "description": "Ativa explicitamente o perfil do jls model use para preview."},
+      "jlsOutput.openBrowser": {"type": "boolean", "default": true, "description": "Abre o endereço local informado pelo preview."}
+    }}
+  }
+}

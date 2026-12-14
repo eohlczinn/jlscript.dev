@@ -1,0 +1,15 @@
+// API JLScript real, interoperavel com os clientes native_*.jls.
+// Encerre pelo terminal com Ctrl+C.
+va app = api.server({ host: "127.0.0.1", port: 8787 })
+app.get("/users", func(req, res) {
+    res.json([ { nome: "Lucas", id: 1 }])
+    })
+app.get("/api/users", func(req, res) {
+    res.json([ { nome: "Lucas", id: 1 }])
+    })
+app.post("/users", func(req, res) {
+    va usuario=req.json()
+        res.status(201)
+        res.json({ id: 2, nome: usuario.nome, email: usuario.email })
+    })
+app.listen()

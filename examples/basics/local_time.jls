@@ -1,0 +1,4 @@
+mostrar(tempo.agora())
+va hora = tempo.agora(hr)
+mostrar(hora)
+mostrar(time.now(hr))

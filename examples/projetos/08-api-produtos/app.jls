@@ -1,0 +1,23 @@
+va app = api.server({ host: "127.0.0.1", port: 8787 })
+va produtos = [ { id: 1, nome: "Teclado", preco: 100 }, { id: 2, nome: "Mouse", preco: 50 }]
+app.get("/produtos", func(req, res) {
+    res.json(produtos)
+    })
+app.post("/pedido", func(req, res) {
+    va pedido=req.json()
+        va encontrados=produtos.filtrar(func(p) {
+            retorne p.id == pedido.produto
+            })
+        se (encontrados.tamanho() == 0 || pedido.quantidade <= 0) {
+            res.status(400)
+            res.json({ erro: "Produto ou quantidade inválida" })
+        } senao {
+            res.status(201)
+            res.json({
+                produto: encontrados[0].nome,
+                quantidade: pedido.quantidade,
+                total: encontrados[0].preco * pedido.quantidade
+            })
+        }
+    })
+app.listen()

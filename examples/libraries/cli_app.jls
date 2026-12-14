@@ -1,0 +1,15 @@
+import #cli
+
+va app = cli.criar({ nome: "saudacao", versao: "1.0.0", descricao: "Exemplo de CLI em JLScript" })
+va comando = app.comando({ nome: "dizer", descricao: "Mostra uma saudação", aliases: ["say"] })
+comando.arg("nome", { obrigatorio: true, tipo: "texto" })
+comando.opcao("--prefixo", { alias: "-p", tipo: "texto", valorPadrao: "Olá" })
+comando.flag("--maiusculo", { alias: "-m" })
+comando.executar(func(ctx) {
+    va mensagem=ctx.opcoes.prefixo + ", " + ctx.args.nome + "!"
+        se (ctx.flags.maiusculo) {
+            mensagem=mensagem.maiusculo()
+        }
+        cli.escrever(mensagem)
+    })
+app.iniciar()

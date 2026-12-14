@@ -1,0 +1,9 @@
+import #calc
+mostrar(calc.potenciaModular(2, 100, 1009))
+mostrar(calc.inversoModular(3, 11))
+mostrar(calc.fibonacci(100))
+mostrar(calc.unidades.converter(180, "deg", "rad"))
+mostrar(calc.constante("h"))
+mostrar([10, 20, 30]
+    >> calc.estatistica.media
+    >> multiplicar(2))

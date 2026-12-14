@@ -1,0 +1,90 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp3wrveb90/build
+ninja: Entering directory `build'
+[1/2] Building CXX object CMakeFiles/jls.dir/src/main.cpp.o
+[2/2] Linking CXX executable jls
+Existing objects verified: True
+Imported 3 tasks into /tmp/tmp3wrveb90/jls-native-build.plan
+[RELEASE] installer | /tmp/tmp3wrveb90/installer | /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer /tmp/tmp3wrveb90/installer/setup.iss
+[RELEASE] site | /tmp/tmp3wrveb90/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 167 hashes calculados | 0 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 17 ms
+JLScript fixture
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+[RUN] /tmp/tmp3wrveb90/build/jls test
+JLScript fixture
+[OK] test local concluido.
+[RELEASE] installer | /tmp/tmp3wrveb90/installer | /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer /tmp/tmp3wrveb90/installer/setup.iss
+[RUN] /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer/run-r6t80e5r /tmp/tmp3wrveb90/installer/setup.iss
+[ARTIFACT] /tmp/tmp3wrveb90/build/native-release/installer/run-r6t80e5r/setup.exe
+[OK] installer local concluido.
+[RELEASE] site | /tmp/tmp3wrveb90/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RUN] /opt/nvm/versions/node/v22.16.0/bin/npm run build
+
+> local-site@1.0.0 build
+> node build.js
+
+[ARTIFACT] /tmp/tmp3wrveb90/site/dist/index.html
+[OK] site local concluido.
+[OK] Atualizacao solicitada concluida. Nenhuma publicacao remota automatica.
+[RELEASE] installer | /tmp/tmp3wrveb90/installer | /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer /tmp/tmp3wrveb90/installer/setup.iss
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 167 hashes calculados | 0 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 17 ms
+JLScript fixture
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+[RUN] /tmp/tmp3wrveb90/build/jls test
+JLScript fixture
+[OK] test local concluido.
+[RELEASE] installer | /tmp/tmp3wrveb90/installer | /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer /tmp/tmp3wrveb90/installer/setup.iss
+[RUN] /tmp/tmp3wrveb90/installer/iscc-fixture /O/tmp/tmp3wrveb90/build/native-release/installer/run-5zimaffh /tmp/tmp3wrveb90/installer/setup.iss
+[RELEASE ERROR] processo falhou: 9
+[UPDATE] Acao falhou: installer
+[RELEASE] site | /tmp/tmp3wrveb90/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 167 hashes calculados | 0 reutilizados | verificacao de conteudo
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 29 ms
+JLScript fixture
+[RELEASE] test | /tmp/tmp3wrveb90 | /tmp/tmp3wrveb90/build/jls test
+[RUN] /tmp/tmp3wrveb90/build/jls test
+JLScript fixture
+[OK] test local concluido.
+[RELEASE] site | /tmp/tmp3wrveb90/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RUN] /opt/nvm/versions/node/v22.16.0/bin/npm run build
+
+> local-site@1.0.0 build
+> node build.js
+
+no build
+[ARTIFACT] /tmp/tmp3wrveb90/site/dist/index.html
+[RELEASE ERROR] npm terminou sem atualizar as saidas; confira scripts.build ou configure allowUnchangedOutputs para builds incrementais
+[UPDATE] Acao falhou: site
+[RELEASE ERROR] site nao identificado de forma unica; defina site.directory em jls-native-release.json: []
+[UPDATE] Preflight falhou: site
+PASS release05: actual npm build; installer command fixture, artifact check, rollback and preflight. Not a real Inno Setup build.

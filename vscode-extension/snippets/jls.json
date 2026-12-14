@@ -1,0 +1,679 @@
+{
+  "Variável": {
+    "prefix": "va",
+    "body": [
+      "va ${1:nome} = ${2:null}"
+    ],
+    "description": "Declara uma variável mutável no escopo atual."
+  },
+  "Variável Local": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name} = ${2:null}"
+    ],
+    "description": "Declara uma variável mutável no escopo atual."
+  },
+  "Constante": {
+    "prefix": "ins",
+    "body": [
+      "ins ${1:NOME} = ${2:null}"
+    ],
+    "description": "Declara um vínculo que não aceita reatribuição."
+  },
+  "Função": {
+    "prefix": "func-short",
+    "body": [
+      "${1:nome}(${2}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Forma curta real de declaração de função JLScript."
+  },
+  "Função explícita": {
+    "prefix": "func",
+    "body": [
+      "func ${1:nome}(${2}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Declara uma função nomeada; parâmetros padrão usam =."
+  },
+  "Função anônima": {
+    "prefix": "func-anonima",
+    "body": [
+      "func(${1}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Expressão de função; use como valor de variável ou callback."
+  },
+  "Função com Retorno": {
+    "prefix": "func-retorne",
+    "body": [
+      "func ${1:nome}(${2}) {",
+      "\tretorne ${3:null}",
+      "}"
+    ],
+    "description": "Retorno em português; equivalente a return."
+  },
+  "Function with return": {
+    "prefix": "func-return",
+    "body": [
+      "func ${1:name}(${2}) {",
+      "\treturn ${3:null}",
+      "}"
+    ],
+    "description": "English function return; equivalent to retorne."
+  },
+  "Retornar": {
+    "prefix": "retorne",
+    "body": [
+      "retorne ${1:null}"
+    ],
+    "description": "Retorna da função atual."
+  },
+  "Return": {
+    "prefix": "return",
+    "body": [
+      "return ${1:null}"
+    ],
+    "description": "Return a value from the current function."
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if (${1:true}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Condicional em inglês."
+  },
+  "if-else": {
+    "prefix": "if-else",
+    "body": [
+      "if (${1:true}) {",
+      "\t${2}",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Condicional completa em inglês."
+  },
+  "if-else-if": {
+    "prefix": "if-else-if",
+    "body": [
+      "if (${1:true}) {",
+      "\t${2}",
+      "} else if (${3:false}) {",
+      "\t${4}",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Mantém if/else no mesmo idioma."
+  },
+  "se": {
+    "prefix": "se",
+    "body": [
+      "se (${1:true}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Condicional em português."
+  },
+  "se-senao": {
+    "prefix": "se-senao",
+    "body": [
+      "se (${1:true}) {",
+      "\t${2}",
+      "} senao {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Condicional completa em português."
+  },
+  "se-senao-se": {
+    "prefix": "se-senao-se",
+    "body": [
+      "se (${1:true}) {",
+      "\t${2}",
+      "} senao se (${3:false}) {",
+      "\t${4}",
+      "} senao {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Mantém se/senao no mesmo idioma."
+  },
+  "Para": {
+    "prefix": "for",
+    "body": [
+      "for (let ${1:i} = 0; ${1:i} < ${2:10}; ${1:i}++) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Laço for de três cláusulas; não existe for-in."
+  },
+  "Para em português": {
+    "prefix": "para",
+    "body": [
+      "para (va ${1:i} = 0; ${1:i} < ${2:10}; ${1:i}++) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Laço para de três cláusulas."
+  },
+  "Enquanto": {
+    "prefix": "while",
+    "body": [
+      "while (${1:false}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Laço enquanto a condição for verdadeira."
+  },
+  "Enquanto em português": {
+    "prefix": "enquanto",
+    "body": [
+      "enquanto (${1:false}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Laço enquanto a condição for verdadeira."
+  },
+  "Continuar": {
+    "prefix": "continue",
+    "body": [
+      "continue"
+    ],
+    "description": "Pula a iteração atual; somente dentro de laços."
+  },
+  "Continuar em português": {
+    "prefix": "continuar",
+    "body": [
+      "continuar"
+    ],
+    "description": "Pula a iteração atual; somente dentro de laços."
+  },
+  "Pular iteração": {
+    "prefix": "pular",
+    "body": ["pular"],
+    "description": "Pula a iteração atual de um laço."
+  },
+  "Interromper": {
+    "prefix": "break",
+    "body": [
+      "break"
+    ],
+    "description": "Interrompe o laço atual."
+  },
+  "Interromper em português": {
+    "prefix": "pare",
+    "body": [
+      "pare"
+    ],
+    "description": "Interrompe o laço atual."
+  },
+  "Parar laço": {
+    "prefix": "parar",
+    "body": ["parar"],
+    "description": "Interrompe o laço ou escolha atual."
+  },
+  "switch": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:0}) {",
+      "\tcase ${2:0} {",
+      "\t\t${3}",
+      "\t}",
+      "\tdefault {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "JLScript usa blocos case/default com chaves, nunca case: de JavaScript."
+  },
+  "escolha": {
+    "prefix": "escolha",
+    "body": [
+      "escolha (${1:0}) {",
+      "\tcaso ${2:0} {",
+      "\t\t${3}",
+      "\t}",
+      "\tpadrao {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Blocos caso/padrao da JLScript em português."
+  },
+  "try": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1}",
+      "} catch (${2:error}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Captura um erro real de execução."
+  },
+  "try-finally": {
+    "prefix": "try-finally",
+    "body": [
+      "try {",
+      "\t${1}",
+      "} catch (${2:error}) {",
+      "\t${3}",
+      "} finally {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Finalização garantida em inglês."
+  },
+  "tente": {
+    "prefix": "tente",
+    "body": [
+      "tente {",
+      "\t${1}",
+      "} capture (${2:erro}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Captura um erro real de execução em português."
+  },
+  "tente-finalmente": {
+    "prefix": "tente-finalmente",
+    "body": [
+      "tente {",
+      "\t${1}",
+      "} capture (${2:erro}) {",
+      "\t${3}",
+      "} finalmente {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Finalização garantida em português."
+  },
+  "Array": {
+    "prefix": "lista",
+    "body": [
+      "va ${1:nome} = [${2}]"
+    ],
+    "description": "Lista nativa JLScript."
+  },
+  "Objeto": {
+    "prefix": "objeto",
+    "body": [
+      "va ${1:nome} = {",
+      "\t${2:chave}: ${3:null}",
+      "}"
+    ],
+    "description": "Objeto literal nativo."
+  },
+  "Objeto nomeado": {
+    "prefix": "objeto-nomeado",
+    "body": [
+      "${1:nome} {",
+      "\t${2:chave}: ${3:null}",
+      "}"
+    ],
+    "description": "Forma de objeto nomeado aceita pelo parser atual."
+  },
+  "Comentário": {
+    "prefix": "//",
+    "body": [
+      "// ${1:comentário}"
+    ],
+    "description": "Comentário de linha."
+  },
+  "Comentário em Bloco": {
+    "prefix": "/*",
+    "body": [
+      "/*",
+      " * ${1:comentário}",
+      " */"
+    ],
+    "description": "Comentário em bloco."
+  },
+  "Importar módulo": {
+    "prefix": "import",
+    "body": [
+      "import #${1:calc}"
+    ],
+    "description": "Importa um módulo oficial; # é obrigatório."
+  },
+  "Importar módulo com alias": {
+    "prefix": "import-como",
+    "body": [
+      "import #${1:calc} como ${2:matematica}"
+    ],
+    "description": "O alias substitui o nome local original."
+  },
+  "Import module with alias": {
+    "prefix": "import-as",
+    "body": [
+      "import #${1:calc} as ${2:matematica}"
+    ],
+    "description": "English alias syntax; equivalent to como."
+  },
+  "Importar módulos": {
+    "prefix": "import-list",
+    "body": [
+      "import [#${1:ui}, #${2:style}]"
+    ],
+    "description": "Lista de módulos oficiais."
+  },
+  "Aplicação de linha de comando": {
+    "prefix": "jls-cli-app",
+    "body": [
+      "import #cli",
+      "",
+      "va ${1:app} = cli.criar({nome: \"${2:meu-cli}\", versao: \"${3:1.0.0}\", descricao: \"${4:Minha CLI em JLScript}\"})",
+      "va ${5:comando} = ${1:app}.comando({nome: \"${6:ola}\", descricao: \"${7:Mostra uma saudação}\"})",
+      "${5:comando}.executar(func(ctx) {",
+      "\tctx.escrever(\"${8:Olá do JLScript!}\")",
+      "})",
+      "",
+      "${1:app}.executar()$0"
+    ],
+    "description": "Cria uma CLI real com #cli; o callback recebe CliContext."
+  },
+  "Comando CLI": {
+    "prefix": "jls-cli-command",
+    "body": [
+      "va ${1:comando} = ${2:app}.comando({nome: \"${3:acao}\", descricao: \"${4:Descrição do comando}\"})",
+      "${1:comando}.executar(func(ctx) {",
+      "\t$0",
+      "})"
+    ],
+    "description": "Registra um comando sem executá-lo durante o registro."
+  },
+  "Contexto de CLI": {
+    "prefix": "jls-cli-context",
+    "body": [
+      "va ${1:nome} = ctx.texto(\"${2:nome}\", \"${3:visitante}\")",
+      "ctx.escrever(${1:nome})$0"
+    ],
+    "description": "Lê argumento textual e escreve usando CliContext."
+  },
+  "Esperar duração": {
+    "prefix": "jls-tempo-wait",
+    "body": [
+      "esperar(${1:100} ${2|ms,segundo,segundos,minuto,minutos,hora,horas,dia,dias|})"
+    ],
+    "description": "Pausa usando uma duração nativa."
+  },
+  "Executar depois": {
+    "prefix": "jls-tempo-depois",
+    "body": [
+      "tempo.depois(${1:100} ms, func() {",
+      "\t$0",
+      "})"
+    ],
+    "description": "Callback única do namespace global tempo."
+  },
+  "Executar a cada intervalo": {
+    "prefix": "jls-tempo-cada",
+    "body": [
+      "tempo.cada(${1:1000} ms, func() {",
+      "\t$0",
+      "})"
+    ],
+    "description": "Callback periódica real; guarde o handle para cancelar quando necessário."
+  },
+  "API JLScript": {
+    "prefix": "jls-api-server",
+    "body": [
+      "import #api",
+      "",
+      "va ${1:app} = api.servidor(${2:3000})",
+      "${1:app}.get(\"${3:/}\", func(req, res) {",
+      "\tres.json({status: \"${4:online}\"})",
+      "})",
+      "${1:app}.iniciar()"
+    ],
+    "description": "Servidor HTTP real; só aparece ao solicitar explicitamente o template jls-."
+  },
+  "API oficial cliente": {
+    "prefix": "jls-api-client",
+    "body": [
+      "import #api",
+      "va ${1:resposta} = api.obter(\"${2:http://127.0.0.1:3000/status}\")",
+      "mostrar(${1:resposta})"
+    ],
+    "description": "Cliente HTTP oficial; requer servidor disponível no endereço informado."
+  },
+  "Conectar Android por USB": {
+    "prefix": "jls-connector-usb",
+    "body": [
+      "import [#connector, #mobile]",
+      "va ${1:conexao} = connector.usb()",
+      "va ${2:celular} = mobile.conectar(${1:conexao})",
+      "mostrar(${2:celular}.estatisticas())"
+    ],
+    "description": "Requer Android real autorizado no ADB."
+  },
+  "Conectar Android por ADB": {
+    "prefix": "jls-connector-adb",
+    "body": [
+      "import [#connector, #mobile]",
+      "let ${1:connection} = connector.adb(\"${2:192.168.1.25}\", ${3:37641}, timeout = ${4:5} seconds)",
+      "show(${1:connection}.state())",
+      "let ${5:phone} = mobile.connect(${1:connection})",
+      "show(${5:phone}.stats())"
+    ],
+    "description": "Requer a porta de conexão atual da Depuração sem fio."
+  },
+  "Parear Android por IP": {
+    "prefix": "jls-connector-pair",
+    "body": [
+      "import #connector",
+      "show(connector.adbPair(\"${1:192.168.1.2}\", ${2:37123}, \"${3:123456}\", { timeout: ${4:10} seconds }))",
+      "let ${5:connection} = connector.adb(\"${1:192.168.1.2}\", ${6:39857}, timeout = ${4:10} seconds)",
+      "show(${5:connection}.state())"
+    ],
+    "description": "Pareamento real; porta de pareamento é diferente da porta de conexão."
+  },
+  "Conexão TCP genérica": {
+    "prefix": "jls-connector-ip",
+    "body": [
+      "import #connector",
+      "let ${1:connection} = connector.ip(\"${2:127.0.0.1}\", ${3:8080}, timeout = ${4:2} seconds)",
+      "show(${1:connection}.state())"
+    ],
+    "description": "Socket TCP real; não assume que o destino é Android."
+  },
+  "Listar dispositivos ADB": {
+    "prefix": "jls-connector-devices",
+    "body": [
+      "import #connector",
+      "show(connector.adbDevices())"
+    ],
+    "description": "Lista dispositivos reais retornados pelo ADB."
+  },
+  "Listar dispositivos": {
+    "prefix": "jls-connector-list",
+    "body": [
+      "import #connector",
+      "mostrar(connector.${1|usb,bluetooth|}.listar())"
+    ],
+    "description": "Lista dispositivos reais disponíveis no transporte escolhido."
+  },
+  "SQLite oficial": {
+    "prefix": "jls-database-sqlite",
+    "body": [
+      "import #database como db",
+      "va ${1:banco} = db.sqlite(\"${2:app.db}\")",
+      "${1:banco}.executar(\"CREATE TABLE IF NOT EXISTS itens (id INTEGER PRIMARY KEY, nome TEXT)\")",
+      "${1:banco}.fechar()"
+    ],
+    "description": "Cria banco SQLite e fecha sua conexão explicitamente."
+  },
+  "Teste oficial": {
+    "prefix": "jls-test",
+    "body": [
+      "import #test como teste",
+      "teste(\"${1:comportamento esperado}\", func() {",
+      "\tteste.igual(${2:1}, ${3:1})",
+      "})"
+    ],
+    "description": "Caso executável pelo test runner real."
+  },
+  "Janela UI nativa": {
+    "prefix": "jls-ui-window",
+    "body": [
+      "import [#ui, #style]",
+      "va ${1:app} = ui.janela()",
+      "${1:app}.dispositivo(\"mobile\", sistema=\"windows\", largura=390, altura=844)",
+      "${1:app}.titulo(\"${2:Meu App}\")",
+      "${1:app}.ui({",
+      "\tmain(class=\"app\") {",
+      "\t\th1(\"${3:Bem-vindo}\")",
+      "\t\tbutton(\"${4:Entrar}\", class=\"entrar\")",
+      "\t}",
+      "})",
+      "${1:app}.style({ width: ${5:800px}, height: ${6:600px}, padding: 20px })",
+      "style.class(\"entrar\", { width: 100%, height: 48px })",
+      "${1:app}.abrir()"
+    ],
+    "description": "UI declarativa real no backend Windows, com estilo por classe."
+  },
+  "Estilo estruturado": {
+    "prefix": "jls-style",
+    "body": [
+      "import #style",
+      "va ${1:estilo} = style({",
+      "\tlargura: ${2:320},",
+      "\tfundo: \"${3:#18181b}\",",
+      "\tpadding: [${4:8}, ${5:16}],",
+      "\traio: \"${6:8px}\"",
+      "})"
+    ],
+    "description": "Objeto de estilo nativo validado por #style."
+  },
+  "Arquivo nativo PT": {
+    "prefix": "jls-file-pt",
+    "body": [
+      "arquivo.escrever(\"${1:dados.txt}\", \"${2:Olá JLScript}\")",
+      "va ${3:conteudo} = arquivo.ler(\"${1:dados.txt}\")",
+      "mostrar(${3:conteudo})"
+    ],
+    "description": "Leitura e escrita nativas em português, sem import."
+  },
+  "Native file EN": {
+    "prefix": "jls-file-en",
+    "body": [
+      "file.write(\"${1:data.txt}\", \"${2:Hello JLScript}\")",
+      "let ${3:content} = file.read(\"${1:data.txt}\")",
+      "show(${3:content})"
+    ],
+    "description": "Native file read/write with English aliases; no import required."
+  },
+  "Filesystem oficial": {
+    "prefix": "jls-fs",
+    "body": [
+      "import #fs",
+      "fs.folder.create(\"${1:dados}\")"
+    ],
+    "description": "Biblioteca #fs oficial para os recursos avançados de filesystem."
+  },
+  "API GET assíncrono": {
+    "prefix": [
+      "api-get",
+      "api-get-pt"
+    ],
+    "body": [
+      "fluxo func ${1:carregar}() {",
+      "    tenta {",
+      "        va res = aguarda api.get(\"${2:http://127.0.0.1:8787/users}\")",
+      "        mostrar(res.dados)",
+      "    } pegar(e) {",
+      "        mostrar(e.mensagem)",
+      "    }",
+      "}",
+      "${1:carregar}()"
+    ],
+    "description": "GET nativo real com erro estruturado e JSON automático."
+  },
+  "Async API POST": {
+    "prefix": "api-post-en",
+    "body": [
+      "async func ${1:send}() {",
+      "    try {",
+      "        let res = await api.post(\"${2:http://127.0.0.1:8787/users}\", {name: \"${3:Lucas}\"})",
+      "        show(res.data)",
+      "    } catch(e) {",
+      "        show(e.message)",
+      "    }",
+      "}",
+      "${1:send}()"
+    ],
+    "description": "Native asynchronous HTTP POST with JSON."
+  },
+  "API Pipeline": {
+    "prefix": "api-pipeline",
+    "body": [
+      "api(\"${1:http://127.0.0.1:8787/users}\").get()",
+      "    .entao(func(res) { mostrar(res.dados) })",
+      "    .pegar(func(e) { mostrar(e.mensagem) })",
+      "    .fim(func() { mostrar(\"Finalizado\") })"
+    ],
+    "description": "Pipeline de resultado, erro e limpeza."
+  },
+  "Pipeline Native Core": {
+    "prefix": "pipeline",
+    "body": [
+      "va ${1:resultado} = ${2:10}",
+      "    >> somar(${3:5})",
+      "    >> multiplicar(${4:2})"
+    ],
+    "description": "Pipeline nativo >>: entrada como primeiro argumento, da esquerda para a direita."
+  },
+  "Extrair objeto": {
+    "prefix": "extract-object",
+    "body": [
+      "va { ${1:nome}, ${2:idade} } << ${3:usuario}"
+    ],
+    "description": "Extração atômica de campos de um objeto."
+  },
+  "Extrair lista": {
+    "prefix": "extract-list",
+    "body": [
+      "va [${1:primeiro}, ${2:segundo}] << ${3:lista}"
+    ],
+    "description": "Extração de posições base zero sem alterar a lista."
+  },
+  "Fundação Calc": {
+    "prefix": "jls-calc-info",
+    "body": [
+      "import #calc",
+      "mostrar(calc.info())"
+    ],
+    "description": "Fundação Calc 0.1.0; matemática atual também está disponível sem import."
+  },
+  "Collections V2 substituir intervalo": {
+    "prefix": "jls-list-splice",
+    "body": [
+      "va removidos = ${1:lista}.substituirEm(${2:inicio}, ${3:quantidade}, ${4:valor})"
+    ],
+    "description": "Substitui intervalo atomicamente e retorna a lista de elementos removidos."
+  },
+  "Collections V2 atualizacao por pares": {
+    "prefix": "jls-list-update",
+    "body": [
+      "${1:lista}.atualizarEm([",
+      "    [${2:indice}, ${3:valor}]",
+      "])"
+    ],
+    "description": "Atualiza varias posicoes base zero; valida todo o lote antes de modificar."
+  },
+  "Calc expressao matematica": {
+    "prefix": "jls-calc-evaluate",
+    "body": [
+      "import #calc",
+      "mostrar(calc.avaliar(\"${1:2 * (5 + 3)^2}\"))"
+    ],
+    "description": "Avaliacao pelo parser matematico seguro do Calc."
+  }
+}

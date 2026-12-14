@@ -1,0 +1,136 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpm_c92s84/build
+ninja: Entering directory `build'
+[1/4] Generating generated.hpp
+[2/4] Building CXX object CMakeFiles/jls.dir/src/other.cpp.o
+[3/4] Building CXX object CMakeFiles/jls.dir/src/main.cpp.o
+[4/4] Linking CXX executable jls
+Existing objects verified: True
+Imported 7 tasks into /tmp/tmpm_c92s84/jls-native-build.plan
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 17 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 15 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[##############------]  71% BUILD other.cpp (5/7) | 0s
+[#################---]  85% OK other.cpp (6/7) | 0s
+[#################---]  85% BUILD jls (6/7) | 0s
+[####################] 100% OK jls (7/7) | 0s
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 2 executadas | 2 cache | 178 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 15 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[--------------------]   0% BUILD generated.hpp (0/7) | 0s
+[##------------------]  14% OK generated.hpp (1/7) | 0s
+[##############------]  71% BUILD main.cpp (5/7) | 0s
+[#################---]  85% OK main.cpp (6/7) | 0s
+[#################---]  85% BUILD jls (6/7) | 0s
+[####################] 100% OK jls (7/7) | 0s
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 3 executadas | 1 cache | 501 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 17 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+
+[STATUS] 0 pendentes | 4 cache | 17 ms
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[##############------]  71% BUILD other.cpp (5/7) | 0s
+
+[ERRO] other.cpp | codigo: 1
+Regra: CXX_COMPILER__jls_unscanned_
+Saida: CMakeFiles/jls.dir/src/other.cpp.o
+Fonte: /tmp/tmpm_c92s84/src/other.cpp
+/tmp/tmpm_c92s84/src/other.cpp:3:1: error: ‘broken’ does not name a type
+    3 | broken syntax
+      | ^~~~~~
+
+Log: /tmp/tmpm_c92s84/build/.jls-native/ed420b70d70d6ad6.log
+Comando: /usr/bin/c++  -I/tmp/tmpm_c92s84/build  -MD -MT CMakeFiles/jls.dir/src/other.cpp.o -MF CMakeFiles/jls.dir/src/other.cpp.o.d -o CMakeFiles/jls.dir/src/other.cpp.o -c /tmp/tmpm_c92s84/src/other.cpp
+[FALHA] 1 tarefa(s) falharam | 0 executadas | 2 cache | 0s. Build interrompido.
+JLScript 7
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[##############------]  71% BUILD other.cpp (5/7) | 0s
+[#################---]  85% OK other.cpp (6/7) | 0s
+[#################---]  85% BUILD jls (6/7) | 0s
+[####################] 100% OK jls (7/7) | 0s
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 2 executadas | 2 cache | 181 ms
+JLScript 7
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[BUILD] Arquivos de compilacao adicionados/removidos: atualize o grafo e reimporte o plano (nenhum arquivo sera omitido).
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 16 ms
+JLScript 7
+
+[UPDATE] test
+JLScript 7
+
+[UPDATE] site
+
+[UPDATE] installer
+[OK] Atualizacao solicitada concluida. Nenhuma publicacao remota automatica.
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 7
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 1 cabecalhos...
+[####################] 100% | 7/7 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 16 ms
+JLScript 7
+
+[UPDATE] test
+[UPDATE] Testes falharam; atualizacao interrompida
+PASS: native graph, cache, dependencies, error handling, inventory, local release hooks.

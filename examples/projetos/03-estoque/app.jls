@@ -1,0 +1,22 @@
+va produtos = [
+    { nome: "Teclado", quantidade: 8, preco: 100 },
+    { nome: "Mouse", quantidade: 2, preco: 50 },
+    { nome: "Monitor", quantidade: 4, preco: 600 }
+]
+va minimo = 3
+va reposicao = produtos.filtrar(func(p) {
+    retorne p.quantidade < minimo
+    })
+va valor = produtos.reduzir(func(total, p) {
+    retorne total + p.quantidade * p.preco
+    }, 0)
+va busca = chat("Buscar produto (nome): ").aparar()
+va encontrados = produtos.filtrar(func(p) {
+    retorne p.nome.maiusculo() == busca.maiusculo()
+    })
+mostrar(encontrados)
+va relatorio = "Valor em estoque: R$ " + str(valor) + "\nReposição: " + reposicao.mapear(func(p) {
+    retorne p.nome
+    }).juntar(", ")
+mostrar(relatorio)
+arquivo.escrever("estoque-relatorio.txt", relatorio)

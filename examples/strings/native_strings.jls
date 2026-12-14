@@ -1,0 +1,28 @@
+// Preparar nomes e comandos para uma ferramenta de CLI.
+va nome = "   lucas    aguiel   ".normalizarEspacos().titulo()
+mostrar("Usuário: {}".formatar(nome))
+
+va comando = "   jls    build    app.jls   ".normalizarEspacos()
+va argumentos = comando.palavras()
+va pedido = { programa: argumentos[0], acao: argumentos[1], arquivo: argumentos[2] }
+mostrar("Comando: {} {} {}".formatar(pedido.programa, pedido.acao, pedido.arquivo))
+
+// CSV simples: aspas e delimitadores escapados precisam de um parser de CSV.
+va campos = "Lucas,19,Brasilia".dividir(",")
+mostrar("Cadastro: {} / {}".formatar(campos[0], campos[2]))
+
+va numero = "150"
+se (numero.eInteiro()) {
+    mostrar("Total: {}".formatar(numero.paraInt() + 50))
+}
+
+// Os aliases em inglês usam o mesmo código interno.
+va arquivo = "relatorio.final.pdf"
+if (arquivo.endsWith(".pdf")) {
+    mostrar("Arquivo PDF: {}".format(arquivo.removeSuffix(".pdf")))
+}
+
+va codigo = "" "va nome = " Lucas "
+mostrar(nome)" ""
+mostrar("Código: {} linhas".formatar(codigo.linhas().tamanho()))
+mostrar("Unicode: {} caracteres".formatar("ação😀".tamanho()))

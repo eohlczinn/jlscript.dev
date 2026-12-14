@@ -1,0 +1,84 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp2v3ite7z/build
+ninja: Entering directory `build'
+[1/4] Building C object CMakeFiles/jls_sqlite.dir/src/sqlite.c.o
+[2/4] Building CXX object CMakeFiles/jls.dir/src/main.cpp.o
+[3/4] Linking C static library libjls_sqlite.a
+[4/4] Linking CXX executable jls
+Existing objects verified: True
+Imported 6 tasks into /tmp/tmp2v3ite7z/jls-native-build.plan
+[OK] libjls_sqlite.a
+[PLAN] 1 alteradas; 0 com CMake: 
+[PLAN] 0 alteradas; 0 com CMake: 
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 6
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[#############-------]  66% BUILD libjls_sqlite.a (4/6) | 0s
+[################----]  83% OK libjls_sqlite.a (5/6) | 0s
+[################----]  83% BUILD jls (5/6) | 0s
+[####################] 100% OK jls (6/6) | 0s
+[CACHE] 6 hashes calculados | 4 reutilizados | verificacao de conteudo
+[####################] 100% | 6/6 tarefas verificadas
+
+[OK] 2 executadas | 2 cache | 163 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 6
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[##########----------]  50% BUILD sqlite.c (3/6) | 0s
+[#############-------]  66% OK sqlite.c (4/6) | 0s
+[#############-------]  66% BUILD libjls_sqlite.a (4/6) | 0s
+[################----]  83% OK libjls_sqlite.a (5/6) | 0s
+[################----]  83% BUILD jls (5/6) | 0s
+[####################] 100% OK jls (6/6) | 0s
+[CACHE] 6 hashes calculados | 6 reutilizados | verificacao de conteudo
+[####################] 100% | 6/6 tarefas verificadas
+
+[OK] 3 executadas | 1 cache | 244 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 6
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[CACHE] 6 hashes calculados | 1 reutilizados | verificacao de conteudo
+[####################] 100% | 6/6 tarefas verificadas
+
+[OK] 0 executadas | 4 cache | 1 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 6
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[################----]  83% BUILD jls (5/6) | 0s
+[|] 83% | 2s | Ativos: jls  
+[####################] 100% OK jls (6/6) | 3s
+[CACHE] 6 hashes calculados | 3 reutilizados | verificacao de conteudo
+[####################] 100% | 6/6 tarefas verificadas
+
+[OK] 1 executadas | 3 cache | 3128 ms
+=== JLScript Native Build ===
+Target: jls | Perfil: release | Processos: 2 | Tarefas: 6
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[#############-------]  66% BUILD libjls_sqlite.a (4/6) | 0s
+
+[ERRO] libjls_sqlite.a | codigo: 1
+Regra: C_STATIC_LIBRARY_LINKER__jls_sqlite_
+Saida: libjls_sqlite.a
+
+Log: /tmp/tmp2v3ite7z/build/.jls-native/c5530d84e5209b8a.log
+Comando: @jls-native archive 6c69626a6c735f73716c6974652e61 2f7573722f62696e2f72616e6c6962 2f62696e2f66616c7365 7163 434d616b6546696c65732f6a6c735f73716c6974652e6469722f7372632f73716c6974652e632e6f
+[FALHA] 1 tarefa(s) falharam | 0 executadas | 2 cache | 0s. Build interrompido.
+PASS: Windows archive parsing; native static library; strict mode; existing plan upgrade; heartbeat; failed archive preserved.

@@ -1,0 +1,31 @@
+﻿va numeros = [10, 20, 30, 40, 50];
+va usuario = { nome: "Lucas" };
+va texto = "Olá, JLScript!";
+
+mostrar("=== NATIVE CORE V2 ===");
+
+mostrar(tamanho(numeros));
+mostrar(vazio(numeros));
+mostrar(limitar(150, 0, 100));
+mostrar(converter("150", "inteiro"));
+
+mostrar("=== LISTAS ===");
+
+mostrar(numeros.mediana());
+mostrar(numeros.variancia());
+mostrar(numeros.desvioPadrao());
+mostrar(numeros.rotacionar(2));
+
+mostrar("=== STRINGS ===");
+
+mostrar(texto.semAcentos());
+mostrar(texto.slug());
+mostrar(texto.ocorrencias("a"));
+
+mostrar("=== OBJETOS ===");
+
+mostrar(usuario.obterOu("idade", 19));
+mostrar(usuario.diferencas({
+    nome: "Lucas",
+    idade: 19
+    }));

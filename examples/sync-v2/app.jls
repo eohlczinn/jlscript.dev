@@ -1,0 +1,34 @@
+import [#ui, #style]
+va app = ui.janela();
+func testar() {
+    va nums = [1, 2, 3, 4];
+    app.texto("resultado", str(nums.mediana()));
+    app.acrescentarTexto("resultado", "|" + str(nums.variancia()));
+    nums.mover(0, 3);
+    app.acrescentarTexto("resultado", "|" + nums.juntar(","));
+    app.acrescentarTexto("resultado", "|" + nums.rotacionar(1).juntar(","));
+    app.estado("dados", { valor: 73 });
+    va dados = app.estado("dados");
+    app.progresso("barra", dados.valor);
+    app.ocultar("painel");
+    app.desabilitar("entrada");
+    app.limpar("entrada");
+    app.remover("removivel");
+    app.acrescentarTexto("resultado", "|" + str(app.existe("removivel")));
+}
+func restaurar() {
+    app.mostrar("painel");
+    app.habilitar("entrada");
+}
+app.ui({
+    main {
+        p(id="resultado") = "Pronto"
+            p(id="painel") = "Painel"
+            p(id="removivel") = "Remover"
+            input(id="entrada", value="texto")
+            progress(id="barra", max=100, value=0)
+            button(id="testar", click=testar) = "Testar"
+            button(id="restaurar", click=restaurar) = "Restaurar"
+        }
+    });
+app.abrir();

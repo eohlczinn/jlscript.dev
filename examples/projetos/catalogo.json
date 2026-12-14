@@ -1,0 +1,101 @@
+[
+  {
+    "id": "01-calculadora",
+    "titulo": "Calculadora interativa",
+    "descricao": "Calcula as quatro operações a partir dos dados digitados, com tratamento de divisão por zero.",
+    "nivel": "Iniciante",
+    "entrada": "projetos/01-calculadora/app.jls",
+    "guia": "projetos/01-calculadora/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "02-orcamento",
+    "titulo": "Controle de orçamento",
+    "descricao": "Calcula despesas, saldo disponível e percentual comprometido do orçamento. Não usa serviços externos.",
+    "nivel": "Iniciante",
+    "entrada": "projetos/02-orcamento/app.jls",
+    "guia": "projetos/02-orcamento/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "03-estoque",
+    "titulo": "Controle de estoque",
+    "descricao": "Consulta produtos, calcula o valor total em estoque e identifica itens abaixo do limite mínimo. Exporta relatório em arquivo de texto.",
+    "nivel": "Intermediário",
+    "entrada": "projetos/03-estoque/app.jls",
+    "guia": "projetos/03-estoque/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "04-tarefas",
+    "titulo": "Gerenciador de tarefas persistente",
+    "descricao": "Adiciona tarefas, lista pendências e conclui itens por posição. Salva o estado em JSON local entre execuções.",
+    "nivel": "Intermediário",
+    "entrada": "projetos/04-tarefas/app.jls",
+    "guia": "projetos/04-tarefas/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "05-agenda",
+    "titulo": "Agenda de contatos local",
+    "descricao": "Cadastra e busca contatos fictícios em um JSON persistente. Não envia mensagens nem usa rede.",
+    "nivel": "Intermediário",
+    "entrada": "projetos/05-agenda/app.jls",
+    "guia": "projetos/05-agenda/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "06-relatorio-vendas",
+    "titulo": "Relatório de vendas",
+    "descricao": "Lê um arquivo CSV de vendas simples, calcula faturamento e exporta um relatório. Demonstra processamento de dados reais em arquivo.",
+    "nivel": "Intermediário",
+    "entrada": "projetos/06-relatorio-vendas/app.jls",
+    "guia": "projetos/06-relatorio-vendas/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "07-notas",
+    "titulo": "Boletim escolar",
+    "descricao": "Calcula média de avaliações e classifica estudantes segundo a regra de aprovação definida no exemplo.",
+    "nivel": "Iniciante",
+    "entrada": "projetos/07-notas/app.jls",
+    "guia": "projetos/07-notas/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "08-api-produtos",
+    "titulo": "API HTTP de catálogo",
+    "descricao": "Servidor HTTP local com consulta de catálogo e cálculo de pedido por POST. Inclui cliente JLScript e testes PowerShell.",
+    "nivel": "Avançado",
+    "entrada": "projetos/08-api-produtos/app.jls",
+    "guia": "projetos/08-api-produtos/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "09-tarefas-ui",
+    "titulo": "Painel visual de tarefas",
+    "descricao": "Aplicativo desktop com campo de texto, botão de adicionar, contador e listagem de tarefas da sessão.",
+    "nivel": "Avançado",
+    "entrada": "projetos/09-tarefas-ui/app.jls",
+    "guia": "projetos/09-tarefas-ui/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "10-cli-ferramentas",
+    "titulo": "Ferramenta de conversão CLI",
+    "descricao": "Aplicativo de terminal com #cli, subcomandos, parâmetros e aliases. Converte quilômetros em metros e horas em minutos.",
+    "nivel": "Intermediário",
+    "entrada": "projetos/10-cli-ferramentas/app.jls",
+    "guia": "projetos/10-cli-ferramentas/README.md",
+    "validacao": "pendente-runtime"
+  },
+  {
+    "id": "11-painel-web",
+    "titulo": "Painel web de orçamento",
+    "descricao": "Interface declarativa de orçamento com dados da sessão, cálculo de saldo e atualização por clique. Exemplo voltado ao fluxo de exportação WASM.",
+    "nivel": "Avançado",
+    "entrada": "projetos/11-painel-web/app.jls",
+    "guia": "projetos/11-painel-web/README.md",
+    "validacao": "pendente-runtime"
+  }
+]

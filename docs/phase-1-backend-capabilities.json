@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "backends": [
+    "interpreter",
+    "cpp",
+    "bytecode",
+    "wasm",
+    "distStatic",
+    "nativeUi",
+    "disc"
+  ],
+  "resources": {
+    "applicationExecution": {
+      "label": "Execução da aplicação no alvo",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "implemented",
+        "bytecode": "unavailable",
+        "wasm": "implemented",
+        "distStatic": "unavailable",
+        "nativeUi": "partial",
+        "disc": "implemented"
+      },
+      "evidence": [
+        "smoke",
+        "disc",
+        "ui"
+      ],
+      "notes": "Standalone C++ requer EXE; WASM requer host; DIST estático é exportação. UI nativa renderiza por meio do runtime."
+    },
+    "basicSyntax": {
+      "label": "Sintaxe básica, aritmética e funções com retorno",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "implemented",
+        "bytecode": "partial",
+        "wasm": "partial",
+        "distStatic": "partial",
+        "nativeUi": "unverified",
+        "disc": "implemented"
+      },
+      "evidence": [
+        "smoke",
+        "core",
+        "disc"
+      ],
+      "notes": "C++ verificado em duas fixtures. Bytecode valida a emissão, não prova execução; WASM e exportador têm subconjuntos diferentes."
+    },
+    "pipelineExtraction": {
+      "label": "Pipeline e extração (>> e <<)",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unavailable",
+        "bytecode": "unavailable",
+        "wasm": "unavailable",
+        "distStatic": "partial",
+        "nativeUi": "unverified",
+        "disc": "unverified"
+      },
+      "evidence": [
+        "smoke",
+        "cpp",
+        "bytecode",
+        "wasm"
+      ],
+      "notes": "Pipeline executado no interpretador; C++, JLSB e WASM o rejeitaram. Sem execução dinâmica em DIST estático."
+    },
+    "asyncExceptions": {
+      "label": "Async/await, exceções e recuperação",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unverified",
+        "bytecode": "unavailable",
+        "wasm": "partial",
+        "distStatic": "unavailable",
+        "nativeUi": "unverified",
+        "disc": "unverified"
+      },
+      "evidence": [
+        "core",
+        "bytecode",
+        "wasm"
+      ],
+      "notes": "JLSB rejeita async/try/throw nesta via. WASM tem callbacks assíncronos em APIs específicas, não garantia de paridade da linguagem."
+    },
+    "standardLibraries": {
+      "label": "Bibliotecas nativas, aliases e métodos de coleção",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "partial",
+        "bytecode": "partial",
+        "wasm": "partial",
+        "distStatic": "partial",
+        "nativeUi": "partial",
+        "disc": "partial"
+      },
+      "evidence": [
+        "core",
+        "cpp",
+        "bytecode",
+        "wasm",
+        "disc"
+      ],
+      "notes": "Presença no catálogo não garante disponibilidade no alvo. C++ e WASM têm seleção própria; JLSB não tem executor público."
+    },
+    "jlbTextManifest": {
+      "label": "JLB textual (entradas e imports locais)",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unverified",
+        "bytecode": "unverified",
+        "wasm": "implemented",
+        "distStatic": "partial",
+        "nativeUi": "unverified",
+        "disc": "partial"
+      },
+      "evidence": [
+        "smoke",
+        "wasm",
+        "disc"
+      ],
+      "notes": "JLB vinculado retornou 50 no interpretador; server.jlb alimentou WASM/PWA. DISC passa pelos recursos, sem paridade de todos os campos comprovada."
+    },
+    "namespacedModules": {
+      "label": "JLS Module com namespace e dependências",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unverified",
+        "bytecode": "unverified",
+        "wasm": "unavailable",
+        "distStatic": "unverified",
+        "nativeUi": "unverified",
+        "disc": "implemented"
+      },
+      "evidence": [
+        "mod",
+        "wasm",
+        "disc"
+      ],
+      "notes": "Módulos transitivos verificados no runtime e em execução DISC. O mecanismo local de imports WASM não resolve esses namespaces."
+    },
+    "uiTree": {
+      "label": "Árvore declarativa de UI e CSS básico",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unverified",
+        "bytecode": "unavailable",
+        "wasm": "implemented",
+        "distStatic": "partial",
+        "nativeUi": "partial",
+        "disc": "partial"
+      },
+      "evidence": [
+        "style",
+        "ui",
+        "dist",
+        "wasm"
+      ],
+      "notes": "Win32 tem layout próprio. WebView2 e WASM usam navegador. DIST estático gera HTML/CSS e recusa capacidades que exigem runtime."
+    },
+    "uiEvents": {
+      "label": "Eventos e atualização de estado de UI",
+      "states": {
+        "interpreter": "implemented",
+        "cpp": "unverified",
+        "bytecode": "unavailable",
+        "wasm": "implemented",
+        "distStatic": "unavailable",
+        "nativeUi": "partial",
+        "disc": "partial"
+      },
+      "evidence": [
+        "ui",
+        "dist",
+        "smoke"
+      ],
+      "notes": "WASM executou callbacks oficiais com DOM simulado. DIST estático recusa callbacks da aplicação; desktop depende das capacidades do renderer."
+    },
+    "cssAdvanced": {
+      "label": "CSS avançado, responsividade, calc e animações",
+      "states": {
+        "interpreter": "partial",
+        "cpp": "unverified",
+        "bytecode": "unavailable",
+        "wasm": "partial",
+        "distStatic": "partial",
+        "nativeUi": "partial",
+        "disc": "partial"
+      },
+      "evidence": [
+        "ui",
+        "style",
+        "wasm"
+      ],
+      "notes": "Validar valores, exportar CSS e renderizar são etapas distintas. Win32 não equivale a HTML/CSS; limites detalhados em docs/UI_COMPATIBILITY.md."
+    },
+    "jlsb": {
+      "label": "Emissão e validação do bytecode binário JLSB",
+      "states": {
+        "interpreter": "unavailable",
+        "cpp": "unavailable",
+        "bytecode": "implemented",
+        "wasm": "unavailable",
+        "distStatic": "unavailable",
+        "nativeUi": "unavailable",
+        "disc": "unavailable"
+      },
+      "evidence": [
+        "smoke",
+        "bytecode"
+      ],
+      "notes": "JLSB foi gerado e validado nos dois exemplos. jls run não o aceita como manifesto."
+    },
+    "packaging": {
+      "label": "Artefato de distribuição do alvo",
+      "states": {
+        "interpreter": "unavailable",
+        "cpp": "implemented",
+        "bytecode": "unverified",
+        "wasm": "implemented",
+        "distStatic": "implemented",
+        "nativeUi": "unavailable",
+        "disc": "implemented"
+      },
+      "evidence": [
+        "smoke",
+        "dist",
+        "disc"
+      ],
+      "notes": "C++ gera EXE standalone; WASM/PWA gera .wasm/loader/manifesto; DIST estático gera HTML/CSS; DISC leva runtime e dependências."
+    },
+    "compilerLdk": {
+      "label": "LDK de linguagens personalizadas, Stage 1",
+      "states": {
+        "interpreter": "experimental",
+        "cpp": "unverified",
+        "bytecode": "unverified",
+        "wasm": "unverified",
+        "distStatic": "unverified",
+        "nativeUi": "unverified",
+        "disc": "unverified"
+      },
+      "evidence": [
+        "ldk"
+      ],
+      "notes": "Uso experimental documentado, sem garantia de compilação entre alvos."
+    }
+  },
+  "evidence": {
+    "smoke": "artifacts/fase1-20261211-214244/phase-1-compatibility-smoke.json: fixtures C++, JLSB, JLB, WASM/PWA e pipeline.",
+    "core": "artifacts/fase1-20261211-214244/new-core_consistency.log: 25 regressões, incluindo async, try/catch, aliases, coleções e escopos.",
+    "mod": "artifacts/fase1-20261211-214244/new-modules.log: 12 testes; imports com namespace, grafo transitivo, restauração offline e execução DISC.",
+    "dist": "artifacts/fase1-20261211-214244/new-phase1-with-cache.log, complements-static.log e complements-wasm.log: CSS estático, cache DISC, recusa de callbacks estáticos e build WASM do Complements AI.",
+    "ui": "artifacts/fase1-20261211-214244/vscode-jlshell.log e new-diagnostic_engine_v2.log: UI aberta e encerrada em sessão real; exemplo Web Engine; limite de CSS de Win32.",
+    "style": "artifacts/fase1-20261211-214244/new-style_v3.log, src/std/style/style_schema.cpp e src/std/ui/ui_renderer.cpp: valores tipados e limites por renderer.",
+    "bytecode": "src/compiler/bytecode_compiler.cpp e src/application/cli/jls_cli_build.cpp: JLSB tem emissão/validação e não tem execução pública; JLB textual é outro formato.",
+    "cpp": "src/compiler/cpp_generator.cpp: geração standalone e rejeições explícitas, fora do empacotador DISC.",
+    "wasm": "src/application/cli/wasm_dist.hpp, wasm_ui_generator.hpp e docs/WASM-WEB-ENGINE-V2.md: subconjuntos de UI, coleções, importação local e CSS; loader testado com WebAssembly real e DOM simulado.",
+    "disc": "src/tooling/build/build_manager.cpp: pré-verificação do Inspector e pacote do runtime, recursos e dependências para Windows x64.",
+    "ldk": "docs/COMPILER_LDK.md: Stage 1 explicitamente experimental."
+  }
+}
+

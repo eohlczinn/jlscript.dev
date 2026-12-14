@@ -1,0 +1,17 @@
+// Pipeline simples e encadeado. Execute com jls run.
+
+func dobrar(n) {
+    retorne n * 2
+}
+
+func incrementar(n) {
+    retorne n + 1
+}
+
+va simples = 10 >> dobrar()
+mostrar(simples)
+
+va composto = 10
+>> dobrar()
+>> incrementar()
+mostrar(composto)

@@ -1,0 +1,5 @@
+va usuarios = api("https://api.github.com")
+
+mostrar(usuarios.sucesso)
+mostrar(usuarios.dados.statusHttp)
+mostrar(usuarios.estado)

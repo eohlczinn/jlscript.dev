@@ -1,0 +1,14 @@
+api("http://127.0.0.1:8787/users")
+.get()
+.entao(func(res) {
+    retorne res.dados
+    })
+.entao(func(dados) {
+    mostrar(dados)
+    })
+.pegar(func(falha) {
+    mostrar(falha.mensagem)
+    })
+.fim(func() {
+    mostrar("Finalizado")
+    })

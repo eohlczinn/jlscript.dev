@@ -1,0 +1,12 @@
+// Inicie uma API local na porta 8787 antes de executar este arquivo.
+fluxo func carregar() {
+    tenta {
+        va res = aguarda api("http://127.0.0.1:8787/users").get()
+        mostrar(res.status)
+        mostrar(res.dados)
+    }
+    pegar(falha) {
+        mostrar(falha.mensagem)
+    }
+}
+carregar()

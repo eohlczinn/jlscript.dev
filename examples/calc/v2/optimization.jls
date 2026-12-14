@@ -1,0 +1,3 @@
+import #calc
+mostrar(calc.raizNumerica("cos(x)-x", "x", { inicio: 0, fim: 1 }))
+mostrar(calc.otimizar.minimo("(x-3)^2+2", "x", { inicio: - 10, fim: 10 }))

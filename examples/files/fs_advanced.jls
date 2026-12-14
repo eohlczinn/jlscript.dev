@@ -1,0 +1,9 @@
+import #fs
+
+// Recursos reais preservados da biblioteca anterior.
+fs.folder.create("fs-demo")
+fs.write("fs-demo/original.txt", "Arquivo real da biblioteca #fs")
+va buffer = fs.readBytes("fs-demo/original.txt")
+fs.writeBytes("fs-demo/copia.bin", buffer)
+mostrar(fs.folder.list("fs-demo"))
+mostrar(file.equals("fs-demo/original.txt", "fs-demo/copia.bin"))

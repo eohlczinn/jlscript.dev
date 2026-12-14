@@ -1,0 +1,26 @@
+// Variáveis, funções nomeadas, funções de seta e conversões nativas.
+
+va nome = "Lucas"
+va idade = 19
+va ativo = true
+
+mostrar(nome)
+mostrar(idade)
+mostrar(ativo)
+
+func soma(a, b) {
+    retorne a + b
+}
+
+mostrar(soma(10, 20))
+
+va dobro =(n)->n * 2
+mostrar(dobro(21))
+
+va inteiro = int("42")
+va decimal = float("3.14")
+va texto = str(inteiro)
+
+mostrar(inteiro)
+mostrar(decimal)
+mostrar(texto)

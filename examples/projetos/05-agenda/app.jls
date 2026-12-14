@@ -1,0 +1,31 @@
+import [#json, #fs]
+va caminho = "agenda-local.json"
+va contatos = []
+se (arquivo.existe(caminho)) {
+    contatos = json.ler(fs.ler(caminho))
+}
+va acao = chat("1 - Cadastrar | 2 - Buscar | 3 - Listar: ")
+se (acao == "1") {
+    va nome = chat("Nome: ").aparar()
+    va email = chat("Email: ").aparar()
+    se (!nome.vazio() && email.contem("@")) {
+        contatos.adicionar({ nome: nome, email: email })
+        fs.escrever(caminho, json.texto(contatos, { formatado: true }))
+        mostrar("Contato salvo")
+    } senao {
+        mostrar("Dados inválidos")
+    }
+} senao {
+    se (acao == "2") {
+        va termo = chat("Nome: ").aparar().maiusculo()
+        mostrar(contatos.filtrar(func(c) {
+            retorne c.nome.maiusculo().contem(termo)
+            }))
+    } senao {
+        se (acao == "3") {
+            mostrar(contatos)
+        } senao {
+            mostrar("Opção inválida")
+        }
+    }
+}

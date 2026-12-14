@@ -1,0 +1,63 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp8pm0q0ch/build
+ninja: Entering directory `build'
+[1/2] Building CXX object CMakeFiles/jls.dir/src/main.cpp.o
+[2/2] Linking CXX executable jls
+Existing objects verified: True
+Imported 3 tasks into /tmp/tmp8pm0q0ch/jls-native-build.plan
+[RELEASE] installer | /tmp/tmp8pm0q0ch/installer | /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer /tmp/tmp8pm0q0ch/installer/setup.iss
+[RELEASE] site | /tmp/tmp8pm0q0ch/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RELEASE] test | /tmp/tmp8pm0q0ch | /tmp/tmp8pm0q0ch/build/jls test
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 16 ms
+JLScript fixture
+[RELEASE] test | /tmp/tmp8pm0q0ch | /tmp/tmp8pm0q0ch/build/jls test
+[RUN] /tmp/tmp8pm0q0ch/build/jls test
+JLScript fixture
+[OK] test local concluido.
+[RELEASE] installer | /tmp/tmp8pm0q0ch/installer | /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer /tmp/tmp8pm0q0ch/installer/setup.iss
+[RUN] /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer/run-f402y72b /tmp/tmp8pm0q0ch/installer/setup.iss
+[ARTIFACT] /tmp/tmp8pm0q0ch/build/native-release/installer/run-f402y72b/setup.exe
+[OK] installer local concluido.
+[RELEASE] site | /tmp/tmp8pm0q0ch/site | /opt/nvm/versions/node/v22.16.0/bin/npm run build
+[RUN] /opt/nvm/versions/node/v22.16.0/bin/npm run build
+
+> local-site@1.0.0 build
+> node build.js
+
+[ARTIFACT] /tmp/tmp8pm0q0ch/site/dist/index.html
+[OK] site local concluido.
+[OK] Atualizacao solicitada concluida. Nenhuma publicacao remota automatica.
+[RELEASE] installer | /tmp/tmp8pm0q0ch/installer | /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer /tmp/tmp8pm0q0ch/installer/setup.iss
+[RELEASE] test | /tmp/tmp8pm0q0ch | /tmp/tmp8pm0q0ch/build/jls test
+=== JLScript Native Build ===
+Target: jls | Processos: 2 | Tarefas: 3
+[PREP] Verificando inventario e configuracao...
+[PREP] Verificando 0 cabecalhos...
+[####################] 100% | 3/3 tarefas verificadas
+
+[OK] 0 executadas | 2 cache | 24 ms
+JLScript fixture
+[RELEASE] test | /tmp/tmp8pm0q0ch | /tmp/tmp8pm0q0ch/build/jls test
+[RUN] /tmp/tmp8pm0q0ch/build/jls test
+JLScript fixture
+[OK] test local concluido.
+[RELEASE] installer | /tmp/tmp8pm0q0ch/installer | /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer /tmp/tmp8pm0q0ch/installer/setup.iss
+[RUN] /tmp/tmp8pm0q0ch/installer/iscc-fixture /O/tmp/tmp8pm0q0ch/build/native-release/installer/run-8ywipu5z /tmp/tmp8pm0q0ch/installer/setup.iss
+[RELEASE ERROR] processo falhou: 9
+[UPDATE] Acao falhou: installer
+[RELEASE ERROR] site nao identificado de forma unica; defina site.directory em jls-native-release.json: []
+[UPDATE] Preflight falhou: site
+PASS release05: actual npm build; installer command fixture, artifact check, rollback and preflight. Not a real Inno Setup build.

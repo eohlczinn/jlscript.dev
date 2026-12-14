@@ -1,0 +1,15 @@
+{
+  "name": "meu-app",
+  "version": "1.0.0",
+  "jlscript": {
+    "entry": "app.jls",
+    "app": {
+      "name": "Meu App",
+      "id": "com.jlscripter.meuapp"
+    },
+    "build": {
+      "target": "disc",
+      "profile": "release"
+    }
+  }
+}

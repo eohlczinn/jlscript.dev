@@ -1,0 +1,63 @@
+const fs = require("fs");
+const path = require("path");
+const { SmartJLScriptRunner } = require("./smart-runner");
+
+function trustedWorkspace(vscode) {
+  if (vscode.workspace.isTrusted !== false) return true;
+  vscode.window.showWarningMessage("Autorize este workspace no VS Code para executar JLScript.");
+  return false;
+}
+
+async function prepareDocument(vscode, resolveInterpreter) {
+  if (!trustedWorkspace(vscode)) return null;
+  const document = vscode.window.activeTextEditor?.document;
+  if (!document) {
+    vscode.window.showErrorMessage("Abra um arquivo .jls para executar.");
+    return null;
+  }
+  if (!["jls", "jlscript"].includes(document.languageId) && path.extname(document.fileName).toLowerCase() !== ".jls") {
+    vscode.window.showErrorMessage("Este comando só executa arquivos .jls.");
+    return null;
+  }
+  if (document.isUntitled) {
+    vscode.window.showErrorMessage("Salve o arquivo antes de executar.");
+    return null;
+  }
+  if (document.isDirty && !await document.save()) {
+    vscode.window.showErrorMessage("Não foi possível salvar o arquivo antes da execução.");
+    return null;
+  }
+  const executable = resolveInterpreter();
+  if (path.isAbsolute(executable) && !fs.existsSync(executable)) {
+    vscode.window.showErrorMessage(`Interpretador não encontrado: ${executable}`);
+    return null;
+  }
+  return document;
+}
+
+function register(vscode, context, resolveInterpreter) {
+  const output = vscode.window.createOutputChannel("JLScript");
+  const runner = new SmartJLScriptRunner(vscode, resolveInterpreter, output);
+  context.subscriptions.push(output, runner);
+  context.subscriptions.push(vscode.commands.registerCommand("jls.executar", async () => {
+    try {
+      const document = await prepareDocument(vscode, resolveInterpreter);
+      if (!document) return;
+      const mode = vscode.workspace.getConfiguration("jlscript").get("runMode", "auto");
+      return await runner.execute(document, { forceTerminal: mode === "terminal" });
+    } catch (error) {
+      vscode.window.showErrorMessage(error.message);
+      return { failed: true };
+    }
+  }));
+  context.subscriptions.push(vscode.commands.registerCommand("jls.parar", async () => {
+    const stopped = await runner.stop();
+    output.appendLine(stopped ? "Execução JLS interrompida." : "Aguardando o encerramento da execução JLS.");
+    return stopped;
+  }));
+  context.subscriptions.push(vscode.commands.registerCommand("jls.ajuda", () =>
+    vscode.commands.executeCommand("markdown.showPreview", vscode.Uri.file(path.join(context.extensionPath || path.dirname(__dirname), "README.md")))
+  ));
+}
+
+module.exports = { register, prepareDocument, trustedWorkspace };

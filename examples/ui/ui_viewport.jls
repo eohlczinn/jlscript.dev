@@ -1,0 +1,32 @@
+import [#ui, #style]
+
+va app = ui.janela()
+app.titulo("JLScript - Documento e Viewport")
+func entrou() {
+    mostrar("VIEWPORT_CLICK_REAL")
+}
+func escreveu(evento) {
+    mostrar(evento.value)
+}
+app.ui({
+    h1(id="titulo") = "JLScript"
+        text(class="descricao") = "Um documento nativo, na sua linguagem."
+        input(id="nome", placeholder="Digite aqui; o preview preserva o texto", input=escreveu)
+        button(id="entrar", class="primario", click=entrou) = "Entrar"
+    })
+app.style({
+    #titulo {
+        cor="#ff3030"
+        }
+        .descricao {
+            cor="#555555"
+        }
+        .primario {
+            fundo="#ff3030"; cor="white"; raio=8px
+        }
+    })
+// Use o menu ... para mudar defaults, viewport, orientação e zoom.
+// Descomente para substituir os defaults pelo estilo da aplicação:
+// app.style({ body { margem = 0px; padding = 24px } })
+app.abrir()
+mostrar("VIEWPORT_CLOSED")

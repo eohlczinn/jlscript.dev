@@ -1,0 +1,17 @@
+va backend = api("http://127.0.0.1:8787/api")
+backend.cfg({
+    timeout: 5000,
+    headers: {
+        "Accept": "application/json"
+        },
+        query: {
+            pagina: 1
+        }
+    })
+backend.get("/users")
+.entao(func(res) {
+    mostrar(res.dados)
+    })
+.pegar(func(falha) {
+    mostrar(falha.mensagem)
+    })

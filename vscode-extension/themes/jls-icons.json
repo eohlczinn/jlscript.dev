@@ -1,0 +1,15 @@
+{
+  "iconDefinitions": {
+    "_jls": {
+      "iconPath": "../images/jls-extension-logo.png"
+    }
+  },
+  "fileExtensions": {
+    "jls": "_jls",
+    "jlb": "_jls"
+  },
+  "languageIds": {
+    "jls": "_jls",
+    "jlscript": "_jls"
+  }
+}

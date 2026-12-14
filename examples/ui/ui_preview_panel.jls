@@ -1,0 +1,28 @@
+import [#ui, #style]
+
+va app = ui.janela()
+app.titulo("JLScript — Preview")
+func entrar() {
+    mostrar("PREVIEW_PANEL_CLICK_REAL")
+}
+app.ui({
+    h1(id="marca") = "JLScript"
+        text(id="saudacao") = "Olá mundo"
+        button(id="entrar", click=entrar) = "Entrar  →"
+    })
+app.style({
+    body {
+        margem=0px; padding=0px; fundo="white"; alinhar="centro"
+        }
+        #marca {
+            posicao="absoluta"; topo=32vh; largura=100 %; tamanhoFonte=9vw; pesoFonte=800; cor="#ff0031"; alinhamento="center"
+        }
+        #saudacao {
+            posicao="absoluta"; topo=51vh; largura=100 %; tamanhoFonte=32px; cor="#1c1f25"; alinhamento="center"
+        }
+        #entrar {
+            posicao="absoluta"; topo=64vh; largura=210px; altura=64px; fundo="#ff0031"; cor="white"; tamanhoFonte=24px; pesoFonte="bold"; raio=10px; bordaCor="#ff0031"
+        }
+    })
+app.abrir()
+mostrar("PREVIEW_PANEL_CLOSED")

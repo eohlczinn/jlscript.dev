@@ -1,0 +1,42 @@
+import #connector
+import #mobile
+
+mostrar("Dispositivos Android encontrados:")
+mostrar(connector.usb.listar())
+
+va conexao = connector.usb({ timeout: 5 segundos })
+va celular = mobile.conectar(conexao)
+
+mostrar("")
+mostrar("=== Informações do Android ===")
+mostrar("Marca: " + celular.marca())
+mostrar("Modelo: " + celular.modelo())
+mostrar("Sistema: " + celular.sistema())
+mostrar("Versão: " + celular.versao())
+mostrar("CPU: " + celular.cpu())
+mostrar("IP: " + celular.ip())
+
+va bateria = celular.bateria()
+mostrar("")
+mostrar("=== Bateria ===")
+mostrar("Nível: " + bateria.nivel + "%")
+mostrar("Carregando: " + bateria.carregando)
+mostrar("Temperatura: " + bateria.temperatura + " °C")
+
+va armazenamento = celular.armazenamento()
+mostrar("")
+mostrar("=== Armazenamento ===")
+mostrar("Total: " + armazenamento.total / 1024 / 1024 + " MB")
+mostrar("Usado: " + armazenamento.usado / 1024 / 1024 + " MB")
+mostrar("Livre: " + armazenamento.livre / 1024 / 1024 + " MB")
+
+va memoria = celular.memoria()
+mostrar("")
+mostrar("=== Memória RAM ===")
+mostrar("Total: " + memoria.total / 1024 / 1024 + " MB")
+mostrar("Usada: " + memoria.usada / 1024 / 1024 + " MB")
+mostrar("Livre: " + memoria.livre / 1024 / 1024 + " MB")
+
+mostrar("")
+mostrar("Capacidades:")
+mostrar(celular.capacidades())

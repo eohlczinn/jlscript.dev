@@ -1,0 +1,29 @@
+// Nativo: nao exige import de bibliotecas de colecoes.
+va tarefas = [
+    { nome: "Scanner", pronto: true },
+    { nome: "Parser", pronto: true },
+    { nome: "CLI em JLScript", pronto: false }
+]
+va prontas = tarefas.filtrar(func(tarefa) {
+    retorne tarefa.pronto
+    })
+mostrar(prontas.mapear(func(tarefa) {
+    retorne tarefa.nome
+    }).juntar(", "))
+
+// EN aliases execute the same native implementations.
+va pendentes = tarefas.filter(func(task) {
+    return!task.pronto
+    })
+mostrar(pendentes.map(func(task) {
+    return task.nome
+    }).join(", "))
+
+va config = { projeto: { nome: "JLScript", versao: "3.2.0" } }
+va copia = config.clonarProfundo()
+copia.definirCaminho("projeto.nome", "Meu CLI")
+mostrar(config.projeto.nome)
+mostrar(copia.obterCaminho("projeto.nome"))
+mostrar([1, 2, 3, 4].reduzir(func(total, n) {
+    retorne total + n
+    }, 0))

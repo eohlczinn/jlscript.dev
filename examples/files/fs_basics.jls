@@ -1,0 +1,14 @@
+import #fs
+
+va pasta = fs.pastaTemporaria()
+tenta {
+    va arquivo = fs.juntar(pasta, "notas.txt")
+    fs.criarArquivo(arquivo)
+    fs.escrever(arquivo, "JLScript")
+    fs.adicionar(arquivo, " + FS")
+    mostrar(fs.ler(arquivo))
+    mostrar(fs.info(arquivo).tamanho)
+    mostrar(fs.listar(pasta, { extensao: ".txt" }).tamanho())
+} finalmente {
+    fs.removerPasta(pasta, { recursivo: true })
+}

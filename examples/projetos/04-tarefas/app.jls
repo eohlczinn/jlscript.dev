@@ -1,0 +1,51 @@
+import [#json, #fs]
+va caminho = "tarefas-local.json"
+va tarefas = []
+se (arquivo.existe(caminho)) {
+    tarefas = json.ler(fs.ler(caminho))
+}
+func listar() {
+    se (tarefas.tamanho() == 0) {
+        mostrar("Nenhuma tarefa")
+    }
+    for (va i = 0; i < tarefas.tamanho(); i = i + 1) {
+        va status = "pendente"
+        se (tarefas[i].pronto) {
+            status = "concluída"
+        }
+        mostrar(str(i + 1) + ". " + tarefas[i].nome + " [" + status + "]")
+    }
+}
+mostrar("1 - Adicionar | 2 - Listar | 3 - Concluir")
+va acao = chat("Escolha: ")
+se (acao == "1") {
+    va nome = chat("Nova tarefa: ").aparar()
+    se (!nome.vazio()) {
+        tarefas.adicionar({ nome: nome, pronto: false })
+        fs.escrever(caminho, json.texto(tarefas, { formatado: true }))
+        mostrar("Tarefa salva")
+    }
+} senao {
+    se (acao == "3") {
+        listar()
+        va entrada = chat("Número da tarefa: ")
+        se (entrada.eInteiro()) {
+            va i = int(entrada) - 1
+            se (i >= 0 && i < tarefas.tamanho()) {
+                tarefas[i].pronto = true
+                fs.escrever(caminho, json.texto(tarefas, { formatado: true }))
+                mostrar("Tarefa concluída")
+            } senao {
+                mostrar("Número inválido")
+            }
+        } senao {
+            mostrar("Número inválido")
+        }
+    } senao {
+        se (acao == "2") {
+            listar()
+        } senao {
+            mostrar("Opção inválida")
+        }
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "version": "0.2.0",
+
+    "configurations": [
+
+        {
+            "name": "🚀 JLScript Extension",
+            "type": "extensionHost",
+            "request": "launch",
+
+            "runtimeExecutable": "${execPath}",
+
+            "args": [
+                "--extensionDevelopmentPath=${workspaceFolder}"
+            ],
+
+            "outFiles": [
+                "${workspaceFolder}/**/*.js"
+            ],
+
+            "sourceMaps": true,
+
+            "preLaunchTask": "npm: package",
+
+            "internalConsoleOptions": "neverOpen"
+        },
+
+        {
+            "name": "▶ Executar Interpretador (jls.exe)",
+            "type": "cppdbg",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/build/jls.exe",
+
+            "args": [
+                "${file}"
+            ],
+
+            "cwd": "${workspaceFolder}",
+
+            "stopAtEntry": false,
+
+            "externalConsole": false,
+
+            "environment": [],
+
+            "MIMode": "gdb",
+
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+
+            "preLaunchTask": "C/C++: Build jls.exe"
+        },
+
+        {
+            "name": "🐞 Anexar ao jls.exe",
+            "type": "cppdbg",
+            "request": "attach",
+
+            "processId": "${command:pickProcess}",
+
+            "MIMode": "gdb",
+
+            "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe"
+        },
+
+        {
+            "name": "🧪 Extension Tests",
+            "type": "extensionHost",
+            "request": "launch",
+
+            "runtimeExecutable": "${execPath}",
+
+            "args": [
+                "--extensionDevelopmentPath=${workspaceFolder}",
+                "--extensionTestsPath=${workspaceFolder}/test"
+            ],
+
+            "outFiles": [
+                "${workspaceFolder}/**/*.js"
+            ]
+        }
+
+    ],
+
+    "compounds": [
+
+        {
+            "name": "🔥 Desenvolver JLScript",
+
+            "configurations": [
+                "🚀 JLScript Extension",
+                "▶ Executar Interpretador (jls.exe)"
+            ],
+
+            "stopAll": true
+        }
+
+    ]
+}

@@ -1,0 +1,17 @@
+import #watch
+
+va respostaApi = watch.api("https://api.github.com")
+mostrar(respostaApi.dados.statusHttp)
+mostrar(respostaApi.estado)
+
+wikipedia {
+    url: "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia",
+    filtro: "wikipedia",
+    limite: 300
+}
+
+va pagina = watch.site(wikipedia)
+mostrar(pagina.dados.statusHttp)
+mostrar(pagina.dados.encontrado)
+mostrar(pagina.dados.ocorrencias)
+mostrar(pagina.dados.filtrado)

@@ -1,0 +1,90 @@
+import [#ui, #style]
+va app = ui.janela()
+app.motor("web")
+app.titulo("JLScript UI V3 — Navegação")
+func inicio(evento) {
+    app.texto("titulo", "Início");
+    app.texto("conteudo", "Sua aplicação pode organizar páginas com estado JLScript.")
+}
+func projetos(evento) {
+    app.texto("titulo", "Projetos");
+    app.texto("conteudo", "Organize código, bibliotecas e interfaces em um projeto.")
+}
+func ajustes(evento) {
+    app.texto("titulo", "Preferências");
+    app.texto("conteudo", "A navegação desta janela não abre sites externos.")
+}
+app.ui({
+    main(class="shell page") {
+        aside(class="card") {
+            h2="JLScript"; nav {
+                p {
+                    button(click=inicio) = "Início"
+                    }
+                    p {
+                        button(click=projetos) = "Projetos"
+                    }
+                    p {
+                        button(click=ajustes) = "Preferências"
+                    }
+                }
+            }
+            section(class="card") {
+                h1(id="titulo") = "Início"; p(id="conteudo") = "Sua aplicação pode organizar páginas com estado JLScript."
+            }
+        }
+    })
+style.classe("shell", {
+    layout: "grid",
+    colunas: "minmax(180px,240px) minmax(0,1fr)",
+    gap: 24px,
+    responsivo: { celular: { colunas: "1fr" } }
+    })
+
+app.style({
+    body {
+        margem: 0px; fundo: "#0b0c10"; cor: "#ececf4"; fonte: "Segoe UI, sans-serif"; tamanhoFonte: 16px; alturaLinha: 1.5em
+        }
+        .page {
+            largura: 90 %; maxLargura: 1160px; margem: [30px, "auto"]; padding: 20px
+        }
+        h1 {
+            tamanhoFonte: 2.5rem; margem: [0px, 0px, 8px, 0px]
+        }
+        h2 {
+            tamanhoFonte: 1.4rem
+        }
+        p {
+            cor: "#b8bbce"
+        }
+        .card {
+            fundo: "#171923"; borda: "1px solid #2b2f40"; raio: 18px; padding: 24px; sombra: "0 12px 36px rgba(0,0,0,0.18)"
+        }
+        button {
+            fundo: "#bd93f9"; cor: "#161022"; borda: "0px solid transparent"; raio: 10px; padding: [
+                12px,
+                20px
+            ]; pesoFonte: 600; cursor: "pointer"; transicao: "background 160ms ease, transform 160ms ease"
+        }
+        button: hover {
+            fundo: "#d0b1ff"; transform: "translateY(-2px)"
+        }
+        button: focus {
+            borda: "2px solid #8be9fd"
+        }
+        input {
+            largura: 100 %; padding: 12px; margem: [
+                8px,
+                0px,
+                16px,
+                0px
+            ]; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        textarea {
+            largura: 100 %; padding: 12px; fundo: "#0d1018"; cor: "#ffffff"; borda: "1px solid #464b62"; raio: 10px; boxSizing: "border-box"
+        }
+        .muted {
+            cor: "#8990a8"; tamanhoFonte: 0.9rem
+        }
+    })
+app.abrir()

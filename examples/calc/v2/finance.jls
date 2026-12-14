@@ -1,0 +1,5 @@
+import #calc
+mostrar(calc.financeiro.valorFuturo({ capital: "100", taxa: "0.1", periodos: 2 }))
+mostrar(calc.financeiro.vpl([- 100, 110], "0.1"))
+mostrar(calc.financeiro.tir([- 100, 110]))
+mostrar(calc.financeiro.sac({ capital: "1200", taxa: "0.01", periodos: 12 }))

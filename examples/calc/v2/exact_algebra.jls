@@ -1,0 +1,6 @@
+import #calc
+mostrar(calc.somar(calc.decimal("0.1"), calc.decimal("0.2")))
+mostrar(calc.fatorar("x^2+5*x+6"))
+mostrar(calc.coletar("x*y+x*z+2*x^2", "x"))
+mostrar(calc.equivalente("(x+y)^2", "x^2+2*x*y+y^2"))
+mostrar(calc.equacao("x^3-6*x^2+11*x-6=0").solutions)
