@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "name": "@jls/core",
+      "version": "1.0.0",
+      "type": "module",
+      "integratesWith": "",
+      "description": "Funções reutilizáveis para valores e intervalos",
+      "author": "",
+      "license": "",
+      "jlsVersion": ">=4.2.0",
+      "entry": "src/index.jls",
+      "platforms": [
+        "any"
+      ],
+      "architectures": [
+        "any"
+      ],
+      "modules": [
+        "@jls/core"
+      ],
+      "dependencies": {},
+      "provides": [],
+      "exports": {
+        ".": "src/index.jls"
+      },
+      "dist": {
+        "url": "core.zip",
+        "sha256": "50e310290afab4c29ebf74c0bf81954fe8022a5c5b81316e243ce0f2f9798a6e",
+        "size": 1306
+      }
+    },
+    {
+      "name": "@jls/style",
+      "version": "1.0.0",
+      "type": "module",
+      "integratesWith": "",
+      "description": "Paletas e estilos reutilizáveis para JLScript",
+      "author": "",
+      "license": "",
+      "jlsVersion": ">=4.2.0",
+      "entry": "src/index.jls",
+      "platforms": [
+        "any"
+      ],
+      "architectures": [
+        "any"
+      ],
+      "modules": [
+        "@jls/style"
+      ],
+      "dependencies": {},
+      "provides": [],
+      "exports": {
+        ".": "src/index.jls"
+      },
+      "dist": {
+        "url": "style.zip",
+        "sha256": "2fde2593ed0d08849742cc8eb33a4013f74e8ddd24723e5525365544542a1540",
+        "size": 1247
+      }
+    },
+    {
+      "name": "@jls/components",
+      "version": "1.0.0",
+      "type": "module",
+      "integratesWith": "",
+      "description": "Componentes que atualizam controles do #ui",
+      "author": "",
+      "license": "",
+      "jlsVersion": ">=4.2.0",
+      "entry": "src/index.jls",
+      "platforms": [
+        "any"
+      ],
+      "architectures": [
+        "any"
+      ],
+      "modules": [
+        "@jls/components"
+      ],
+      "dependencies": {
+        "@jls/core": "1.0.0",
+        "@jls/style": "1.0.0"
+      },
+      "provides": [],
+      "exports": {
+        ".": "src/index.jls"
+      },
+      "dist": {
+        "url": "components.zip",
+        "sha256": "6146c69fe70c30b353b17fd1b91099993aeafa56803cfcab4ac3a1546aae867b",
+        "size": 1387
+      }
+    }
+  ]
+}
